@@ -1,0 +1,14 @@
+# Acceptance environment: the versions that produced every lock (Python 3.13.5). Install with:
+#   python -m pip install -r requirements-acceptance.txt
+# then `python -m pip install -e .[dev]`. CPU-only torch comes from the PyTorch CPU index.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+pandas==3.1.1
+pyarrow==26.0.1
+PyTDC==0.3.6
+requests==2.34.2
+rdkit==2026.9.2
+ogb==1.3.6
