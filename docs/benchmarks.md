@@ -28,14 +28,16 @@ AA is Adamic–Adar, RA is resource allocation and LR is logistic regression.
 
 ## Published comparisons
 
+The Amethyst Collab score is archived, and its split has no verified match to the one behind the published scores. Do not read that row as a head-to-head comparison.
+
 | Task | Metric | Amethyst | Published #1 | Published #2 |
 | --- | --- | ---: | --- | --- |
 | ogbl-ddi | Hits@20 | 0.688<!--A1:Hits@20 test--> | HyperFusion 0.9972 | ELGNN 0.9777 |
 | ogbl-biokg | MRR | 0.804<!--A14:MRR--> | RelEns 0.9618 | ComplEx² 0.8583 |
-| ogbl-collab | Hits@50 | 0.6202† | HyperFusion 0.7129 | GIDN@YITU 0.7096 |
+| ogbl-collab | Hits@50 | 0.6202† (split match unverified) | HyperFusion 0.7129 | GIDN@YITU 0.7096 |
 | hERG | AUROC | 0.894<!--B1:hERG TINY4 AUROC mean s1-5--> | MapLight + GNN 0.880 | CFA 0.875 |
 
-† Archived result from a later temporal study with private inputs and its own sealed split ledger. No public stage reproduces it, and this checkout does not show that its split matches the one behind the published Collab scores.
+† Archived result from a later temporal study with private inputs and its own sealed split ledger. No public stage reproduces it.
 
 The published columns give reference values for two leading models per task from the [OGB link prediction leaderboards](https://ogb.stanford.edu/docs/leader_linkprop/) and [TDC hERG leaderboard](https://tdcommons.ai/benchmark/admet_group/20herg/). Open the boards for current standings. Snapshot dates recorded in this checkout are 4 December 2026 for HyperFusion on DDI and RelEns on BioKG, 2 December for HyperFusion on Collab and 27 November for MapLight + GNN on hERG. No retrieval date is recorded for ELGNN, ComplEx², GIDN@YITU or CFA. Competitors were not rerun under matched conditions. The numerical hERG lead is unsubmitted and carries the replay caveat above. Across 21 scaffold-resplit comparisons with tuned conventional models, Amethyst had zero wins, six losses and 15 underpowered comparisons.
 
@@ -78,4 +80,4 @@ Amethyst values are the recorded scaffold-test means. The published columns use 
 
 ## Verification
 
-The recorded acceptance checks contain 35 strict-failure rows, or 28 unique numerical pairs. Rows with the same expected and computed values count once, so 28 is not a count of separate measurements. Fresh independent acceptance has yet to be established. The tests and examples provided with the code exercise the interfaces on generated inputs.
+The recorded acceptance checks contain 35 strict-failure rows, or 28 unique numerical pairs. Rows with the same expected and computed values count once and take the first row's verdict, so 28 is not a count of separate measurements. The [claim-to-evidence index](../paper/evidence.md#count-the-historical-audit-rows) shows how to reproduce both counts from the CSV. Fresh independent acceptance has yet to be established. The tests and examples provided with the code exercise the interfaces on generated inputs.

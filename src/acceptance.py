@@ -1193,8 +1193,9 @@ def crashed(rows):
 
 
 def distinct(rows):
-    """One row per distinct measurement: rows that repeat the same (expected, got) pair (TDC3 per-seed rows repeat
-    TDC2, B1/B5 repeat B-TDC2/B-TDC3 values) count once; rows without an expected value count by (id, metric)."""
+    """One row per unique numerical (expected, got) pair, plus each row without one by (id, metric, dataset). The first
+    row with a pair sets its verdict. Equal pairs can carry different criteria (D4 has a strict value check and a sign
+    check on the same numbers), so the result is not a count of separate measurements."""
     seen, out = set(), []
     for r in rows:
         key = (r.id, r.metric, r.dataset) if r.expected is None or r.got is None else (r.expected, r.got)
@@ -1206,6 +1207,10 @@ def distinct(rows):
 
 STRICT = ("EXACT", "PASS_TOL", "FLOAT_NOISE", "INFO", "FAIL", "NOT RUN")
 VERDICTS = STRICT + ("HW_NOISE", "REF_ISA")
+UNIQUE_LABEL = "unique numerical pairs and unpaired rows"
+COUNT_NOTE = ("A unique numerical pair is one (expected, computed) value pair. The first row with a pair sets its verdict, "
+              "even if a later row applies another criterion to the same numbers. Unpaired rows lack an expected or "
+              "computed value and count by id, metric and dataset. These are not counts of separate measurements.")
 
 
 def totals(rows, verdict=lambda r: r.verdict):
@@ -1216,16 +1221,16 @@ def totals(rows, verdict=lambda r: r.verdict):
 
 
 def totals_table(rows):
-    """Strict and amended totals side by side, strict first, by distinct measurement and by row."""
+    """Strict and amended totals side by side, strict first, by unique numerical pair (see `distinct`) and by row."""
     unique, old = distinct(rows), [r for r in rows if (r.id, r.metric) not in ADDED_IN_V3]
     lines = ["| Count | Column | " + " | ".join(VERDICTS) + " |", "|---|---|" + "---:|" * len(VERDICTS)]
-    for label, part in ((f"{len(unique)} distinct measurements", unique), (f"{len(rows)} rows", rows),
+    for label, part in ((f"{len(unique)} {UNIQUE_LABEL}", unique), (f"{len(rows)} rows", rows),
                         (f"{len(old)} rows of the v2 basis", old)):
         for column, verdict in (("**Strict**", lambda r: r.verdict), ("Amended", amended)):
             counts = totals(part, verdict)
             cells = ["–" if column != "Amended" and v not in STRICT else str(counts[v]) for v in VERDICTS]
             lines.append(f"| {label} | {column} | " + " | ".join(cells) + " |")
-    return lines
+    return [*lines, "", COUNT_NOTE]
 
 
 def fmt(x, digits=10):

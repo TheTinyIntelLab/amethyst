@@ -458,10 +458,11 @@ def _accuracy_summary(run, rows):
     lines = ["## Accuracy", ""]
     if run.acceptance_rows:
         unique, body = acceptance.distinct(run.acceptance_rows), []
-        for label, part in (("distinct measurements", unique), ("rows", run.acceptance_rows), ("offline checks", run.offline)):
+        for label, part in ((acceptance.UNIQUE_LABEL, unique), ("rows", run.acceptance_rows), ("offline checks", run.offline)):
             for column, verdict in (("Strict", lambda r: r.verdict), ("Amended", acceptance.amended)):
                 body.append([f"{len(part)} {label}", column, *acceptance.totals(part, verdict).values()])
         lines += _table(["Acceptance", "Column", *acceptance.VERDICTS], body)
+        lines += [acceptance.COUNT_NOTE, ""]
     families = {}
     for r in rows:
         families.setdefault(r["case"], []).append(r)

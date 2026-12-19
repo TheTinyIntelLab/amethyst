@@ -143,11 +143,36 @@ The converged logistic refit (0.1253, 0.1314, 0.0591, 0.0624) and the size of th
 | Tuned DDI preset state: 17.1 MB adjacency plus 0.92 MB index | CSV `memory` rows for `ogbl-ddi`, `amethyst-ddi` | Matches the reference run: 17,103,648 and 922,472 bytes, plus 17,068 bytes of row sums, 18,043,188 in total. The `default` preset is a different state, with a 1,919,296-byte index and 19,040,012 in total. A historical 17.1 MB plus 1.9 MB figure has no confirmed preset, so the preprint no longer reports it |
 | Loaded-CPU timings, such as 10.8 ms per DDI query | Historical run | Archived only. CSV latencies come from a different run |
 | Research fresh clone matched 26 of 26 checks | Research audit | Archived only. Its Signal check used the earlier features |
-| 35 strict-failure rows, 28 unique numerical pairs | Acceptance rows in the CSV | The counts match. Amended causes by unique pair: 23 hardware noise, 3 reference kernel, 2 unresolved |
-| Windows build: 334 exact, 12 within tolerance, one informational, counted as unique numerical pairs | Build audit and acceptance rows in the CSV | The CSV gives the same totals. The build audit itself is archived only |
+| 35 strict-failure rows, 28 unique numerical pairs | The 466 [historical audit rows](#count-the-historical-audit-rows) in the CSV | The counts match. Amended causes by unique pair: 23 hardware noise, 3 reference kernel, 2 unresolved |
+| Windows build: 334 exact, 12 within tolerance, one informational, counted as unique numerical pairs | Build audit and the same 466 rows | The CSV gives the same totals. The build audit itself is archived only |
 | Linux AVX-512 matched 80 of 80 prediction arrays | Reference environment record | Archived only. Private inputs |
 
-A unique numerical pair is one (expected, computed) value pair, as `distinct` in [`acceptance.py`](../src/acceptance.py) groups them. Separate measurements with identical values merge. Rows lacking a numerical pair count by identifier. These totals are therefore not counts of separate measurements.
+A unique numerical pair is one (expected, computed) value pair, as `distinct` in [`acceptance.py`](../src/acceptance.py) groups them. Rows lacking a numerical pair count by identifier. The first row with a pair sets its verdict, even when a later row applies another criterion to the same numbers. This happens twice in `d4`: the degree-matched and structural rows fail the strict value check, and their sign and four-decimal checks pass. The unique totals keep the failures. These totals are therefore not counts of separate measurements.
+
+### Count the historical audit rows
+
+The CSV has 469 rows whose `source` starts with `acceptance`. Three are exact-edit checks on the offline `fixture-huri400` graph, on lines 23 to 25, which are not part of the historical audit. Excluding them leaves 466. Run this from the checkout root. It needs only the Python standard library.
+
+```python
+import csv
+from collections import Counter
+
+with open("benchmarks/reference_results/i7-14700K/results.csv", encoding="utf-8", newline="") as file:
+    rows = [r for r in csv.DictReader(file)
+            if r["source"].startswith("acceptance ") and r["method"] != "fixture-huri400 (default)"]
+
+unique = {}
+for r in rows:
+    paired = r["expected"] and r["value"]
+    key = (float(r["expected"]), float(r["value"])) if paired else (r["source"], r["metric"], r["method"])
+    unique.setdefault(key, r)  # the first row sets the verdict
+
+for name, part in (("rows", rows), ("unique", unique.values())):
+    for column in ("verdict", "amended"):
+        print(name, len(part), column, dict(Counter(r[column] for r in part)))
+```
+
+It reports 466 rows with 35 `FAIL`, and 375 unique entries: 334 `EXACT`, 12 `PASS_TOL`, one `INFO` and 28 `FAIL`. In the `amended` column those 28 split into 23 `HW_NOISE`, 3 `REF_ISA` and 2 `FAIL`.
 
 ## Published leaderboard figures
 
@@ -159,7 +184,7 @@ The repository also reports two later results. Neither has a public replay stage
 
 | Figure | Where it appears | Status |
 | --- | --- | --- |
-| Collab default preset, Hits@50 0.6202 | [README](../README.md#results) | Later temporal study with its own sealed split ledger. `d1` and `d2` do not reproduce it. Archived only, private inputs |
+| Collab default preset, Hits@50 0.6202 | [README](../README.md#results) | Later temporal study with its own sealed split ledger. No verified match to the published leaderboard split. `d1` and `d2` do not reproduce it. Archived only, private inputs |
 | 21 scaffold-resplit comparisons: 0 wins, 6 losses, 15 underpowered | [Benchmark report](../docs/benchmarks.md#published-comparisons) | Separate fits and predictions. Archived only |
 
 The handoff's replay of 220 CONF-TDC3 metrics rescores saved predictions from the earlier fixed test. It does not refit a model, and it is not evidence for the scaffold-resplit study.

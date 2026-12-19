@@ -67,18 +67,20 @@ Use `PropertyPredictor` with labelled training molecules and `SignalModel` with 
 
 ## Results
 
-![Amethyst compared with the top two published models on OGB DDI, BioKG and Collab, and TDC hERG. The Amethyst Collab score is archived and has no public replay. Scores and source links follow in the table.](images/frontier-results.svg)
+The Amethyst Collab score below, 0.6202, is archived, and its split has no verified match to the one behind the published Collab scores. Do not read it as a head-to-head comparison.
+
+![Amethyst and the top two published models on OGB DDI, BioKG and TDC hERG. The OGB Collab panel charts only the two published models and lists Amethyst's archived score separately, with its split match unverified. Scores and source links follow in the table.](images/frontier-results.svg)
 
 | Benchmark | Metric | Amethyst | Published #1 | Published #2 |
 | --- | --- | ---: | --- | --- |
 | [OGB DDI](https://ogb.stanford.edu/docs/leader_linkprop/#ogbl-ddi) | Hits@20 | 0.688 | HyperFusion 0.9972 | ELGNN 0.9777 |
 | [OGB BioKG](https://ogb.stanford.edu/docs/leader_linkprop/#ogbl-biokg) | MRR | 0.804 | RelEns 0.9618 | ComplEx² 0.8583 |
-| [OGB Collab](https://ogb.stanford.edu/docs/leader_linkprop/#ogbl-collab) | Hits@50 | 0.6202† | HyperFusion 0.7129 | GIDN@YITU 0.7096 |
+| [OGB Collab](https://ogb.stanford.edu/docs/leader_linkprop/#ogbl-collab) | Hits@50 | 0.6202† (split match unverified) | HyperFusion 0.7129 | GIDN@YITU 0.7096 |
 | [TDC hERG](https://tdcommons.ai/benchmark/admet_group/20herg/) | AUROC | 0.894 | MapLight + GNN 0.880 | CFA 0.875 |
 
-† Archived result from a later temporal study with private inputs and its own sealed split ledger. The public `d1` and `d2` stages do not reproduce it, and this checkout does not show that its split matches the one behind the published Collab scores.
+† Archived result from a later temporal study with private inputs and its own sealed split ledger. The public `d1` and `d2` stages do not reproduce it.
 
-The published OGB scores are higher than Amethyst's on all three graph tasks. Amethyst's hERG score is numerically higher than the two published references, but it is unsubmitted and missed its strict replay tolerance.
+The published scores are higher than Amethyst's on DDI and BioKG. The published Collab scores are also higher than 0.6202, subject to the unverified split match. Amethyst's hERG score is numerically higher than the two published references, but it is unsubmitted and missed its strict replay tolerance.
 
 The published numbers are reference values from the linked leaderboards, evaluated separately from Amethyst. This checkout records snapshot dates for HyperFusion on DDI and RelEns on BioKG (4 December 2026), HyperFusion on Collab (2 December) and MapLight + GNN on hERG (27 November). It records no retrieval date for ELGNN, ComplEx², GIDN@YITU or CFA.
 
