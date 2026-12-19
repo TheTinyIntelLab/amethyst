@@ -19,6 +19,6 @@ amethyst rank --edges edges.csv --num-nodes 6 --head 0 -k 3
 amethyst explain --edges edges.csv --num-nodes 6 --head 0 --tail 4
 ```
 
-Install `.[tdc]` for molecular properties or `.[signal]` for the adverse-event reader. Supply your own permitted training inputs. The molecular reader keeps training fingerprints and labels. The signal reader requires a feature matrix with the same feature definitions at training and prediction time. The historical Signal evaluation also needs a knowledge base and reconstruction inputs that are unavailable in the distribution folder.
+Install `.[tdc]` for molecular properties or `.[signal]` for the adverse-event reader. Supply your own permitted training inputs. The molecular reader keeps training fingerprints and labels. The signal reader requires the same feature definitions at training and prediction time. For the historical Signal evaluation, see the [private handoff instructions](../benchmarks/README.md#use-the-private-research-handoff).
 
 For local changes, install `.[dev]` and run `python -m pytest`. The [reproduction guide](../benchmarks/README.md) lists the benchmark commands, datasets and archive dependencies.
