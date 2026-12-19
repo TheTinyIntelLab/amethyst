@@ -1,0 +1,22 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e ".[dev,bench]"
+      - run: python -m pytest
+      - run: python examples/graph_ranking.py
+      - run: python examples/graph_types_and_updates.py
+      - run: python examples/add_node.py
+      - run: python examples/cli_rank_and_explain.py
+      - run: python -m amethyst bench --suite scaling --tier offline --quick
