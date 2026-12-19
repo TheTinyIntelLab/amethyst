@@ -1,0 +1,384 @@
+\section{Historical experiments and registered decisions}\label{app:history}
+The lineage runs from attention gating in NGTA to the editable \texttt{ngta\_ki} interface, then to the analogy compiler and Amethyst. The origin manuscript is \emph{NGTA: An Auditable Neurosymbolic Interface for Clinical Transformers with Incomplete Inputs}, by Arjun Vijay Prakash. The old project README reports NeSy 2026 acceptance. The research dossier did not independently verify that statement. Venue, acknowledgment wording and any formal leaderboard submission remain author decisions. The current repository uses Apache 2.0, superseding the dossier's earlier license recommendation.
+
+\paragraph{Why the attention experiment failed.}
+The 103,298-parameter tabular transformer had 16 input tokens and a classification token. Training used unconditioned binary cross-entropy. The inference audit found a back-solved deduction step that reproduced the hand-set rule confidence, revision of judgments that described different statements, and a monotone gate that discarded frequency. The classifier therefore had no way to use the sign of the symbolic evidence. Median neural confidence was .9915, the tenth percentile was .961, and confidence changed by at most .004 at the 99th percentile. In more than 90\% of cells it did not change. The largest patient-level probability change relative to MC-only scoring was .004. The rule predicates were recoverable from the original features by a tree probe with $R^2$ values .95, .99, .99 and .96. The APACHE-IVa input alone reached .854 AUROC. The diagnosis found no hospital split leakage. These retrospective findings describe a model audit.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}@{}}
+\caption{Historical gate audit on 14,225 held-out patients at 8.7\% prevalence. Lower Brier and ECE are better. Matched memory and latency were not recorded in this table.}\\
+\toprule model (median imputation) & params & AUROC & Brier & ECE\\ \midrule
+\endfirsthead
+\toprule model (median imputation) & params & AUROC & Brier & ECE\\ \midrule
+\endhead
+Transformer, gate off & 103,298 & 0.8737 \ensuremath{\pm} 0.0012 & 0.05823 \ensuremath{\pm} 0.00011 & 0.0086\\
+MC-only gate & 103,298 & 0.8737 & 0.05822 & 0.0083\\
+NARS gate (v2) & 103,298 & 0.8737 & 0.05822 & 0.0084\\
+NARS, rules shuffled across patients & 103,298 & 0.8737 & 0.05822 & 0.0083\\
+NARS, random rule truth values & 103,298 & 0.8737 & 0.05822 & 0.0083\\
+NARS, rule frequency reversed (1\ensuremath{-}f) & 103,298 & identical to NARS (\ensuremath{\Delta} = 0 exactly) &  & \\
+Learned 3-param scalar gate (no rules; fit on val) & 103,301 & 0.8736 & 0.05817 & 0.0080\\
+HistGradientBoosting & ~17k nodes & 0.8752 \ensuremath{\pm} 0.0004 & 0.05765 & 0.0062\\
+Logistic regression & 17 & 0.8577 & 0.06094 & 0.0082\\
+\bottomrule\end{longtable}}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.06\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.63\linewidth}@{}}
+\caption{Historical knowledge-interface and NAL studies. Synthetic findings, retrospective replays and subsequent confound checks are identified in the result column. Comparable resource figures were not recorded for this roster.}\\
+\toprule \# & Experiment & Result in one line\\ \midrule
+\endfirsthead
+\toprule \# & Experiment & Result in one line\\ \midrule
+\endhead
+1 & v3 pilot (synthetic drug world + real PhysioNet patients) & Knowledge *interface* helps zero-shot (\ensuremath{-}14.5\% vs GBM, \ensuremath{-}12.6\% vs same-size transformer given raw evidence); NAL-specific parts FAIL\\
+2 & v3 grid (8 cells \ensuremath{\times} 5 seeds) & Only revision under conflict passes (\ensuremath{-}1.35\% Brier); NAL ties the Bayes compiler\\
+3 & Suite 1 & Stamps = deduplication; plain deduction discards negative knowledge; 20-label HierBayes beats NAL\\
+4 & Suite 2 & NAL\_\allowbreak{}sym with zero labels within 2--4\% of 20-label HierBayes, but label-free Beta(\ensuremath{\kappa}=1) beats it by 3.4\%\\
+5 & PV-NAL real data (OnSIDES label additions; FAERS, ATC, Hetionet) & All key NAL hypotheses FAIL. NAL\_\allowbreak{}sym AUPRC .0015 vs HierBayes .0066 (chance .00055). Causes: ignorance e = \ensuremath{1/2} on rare events; choice rule discards sibling evidence\\
+6 & PV-NAL-2 & Base-rate prior helps NAL (+12--21\%), HierBayes best on both windows\\
+7--8 & Suites 3--4 & Budgeted NAL beat heuristic Bayes by 11--25\%; replicates on 40 fresh seeds (\ensuremath{-}10 to \ensuremath{-}23\%) via NAL's per-hop confidence cap; reverses (+34\% worse) when routes are weak; synthetic only\\
+9 & PV-NAL-3 & FAIL; real routes are weak and low-frequency\\
+10--15 & KI-1, KI-2, KI-3, NEG-1, KI-2C, KI-3C & The interface wins big: 0-label edits beat fine-tuning/refits on 1,000 labels by 18--30\% (KI-1) and 50--56\% (KI-2C). What matters is compiled truth values recomputed from the edited KB at inference time; raw-evidence tokens fail. NAL\_\allowbreak{}sym vs hierarchical edges not confirmed on fresh seeds\\
+16 & KI-R (real knowledge structure, 1,105 drugs) & Interface \ensuremath{-}63.5\% vs GBM refit@200; NAL\_\allowbreak{}sym \ensuremath{\gg} hier (\ensuremath{-}27\%) but with a token-confidence confound\\
+18 & KI-RC (fresh seeds) & The KI-R NAL advantage was a token-design artefact; hier-Bayes with an informative confidence channel beats NAL\_\allowbreak{}sym by 36\% on real edits and 24\% zero-shot\\
+19 & KI-F fair rematch & NAL with the same evidence channels as hier-Bayes ties\\
+20 & KI-E (eICU demo AKI) & Label nephrotoxicity knowledge adds no AKI discrimination after severity adjustment: \ensuremath{\Delta}AUC \ensuremath{-}.003 [\ensuremath{-}.009, .004]\\
+22 & KI-T (temporal, real outcomes) & Negative: fresh KB no better than stale (\ensuremath{\Delta}AUPRC \ensuremath{-}.0002 [\ensuremath{-}.0006, .0000])\\
+25--26 & CONF, CONF2 & Tiny readers \ensuremath{\approx} ensembles; provenance helps at 30\% noise, not at 18\%; NAL \ensuremath{\approx} Bayes\\
+27 & KI-R real outcomes (FAERS new signals) & Knowledge adds over FAERS (+7\% AUPRC); KB updates give no gain\\
+\bottomrule\end{longtable}}
+
+The distilled interface used 388 parameters, with error .917 times that of the 1,940-parameter ensemble and edit slope .972. The small edit-local hybrid effect was $+.0016$ in log loss with interval $[+.0006,+.0029]$ for one OnSIDES update. The EDIT2 slope is unverified in the Amethyst release, where the recorded value differs from the research log. The earlier synthesis found that symmetric deduction retained negative conclusions that strong deduction discarded, while a derivation confidence cap helped informative synthetic routes and reversed on weak ones.
+
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.41\linewidth}@{}}
+\caption{Experiment chronology. Round identifiers name the research records. The historical engineering readiness verdict and strict numerical reproduction are separate.}\\
+\toprule Round (date, IST) & What was done & Outcome\\ \midrule
+\endfirsthead
+\toprule Round (date, IST) & What was done & Outcome\\ \midrule
+\endhead
+v2 audit (Nov 2026) & Diagnosed NGTA v2 gate & Null result; root causes in Section 2.2\\
+v3 pilot \ensuremath{\to} CONF/CONF2 (24--26 Nov) & Knowledge-level suites, PV-NAL, KI interface & Interface wins; no NAL-specific advantage confirmed\\
+t15u (26 Nov) \ensuremath{\to} v0.7.0 & Real-outcome KB editing & Small edit-local effect with hybrid rule (EDIT2 \ensuremath{\beta} UNVERIFIED in release)\\
+t19u/t20u (27 Nov) & v0.8 plan: NAL analogy; public benches & CONF-DDI PASS (.6613); CONF-TDC partial (15/191 Holm wins); CONF-ANA FAIL on kir4\\
+t21u (27 Nov) & Deep dive: kir4 diagnosis, DDI ablations & CONF-DDI2 PASS: jac8k20 .6823 vs cos16 .6613, +.0210 [+.0193, +.0227]; gate fix helps LR, not tiny NGTA on kir4\\
+t22u (27 Nov) & Literature survey; borrowed ideas on validation & CONF-DDI3 FAIL (z-ensemble +0.0000 [\ensuremath{-}0.0006, +0.0007]); CONF-TDC2 PASS 10/22 Holm, 18/22 mean-better\\
+t23u & Prevalence sweep, ogbl-collab, hERG 10 seeds, NAL operators & Prevalence law (AUPRC benefit decays); collab negative (no lock); hERG10 0.8968 \ensuremath{\pm} 0.0085 PASS (seen test); CONF-ANA3: operators help LR, tiny NGTA fails on kir4\\
+t24u (2 Dec) & Handoff package for new repo & BEST\_\allowbreak{}MODEL, HANDOFF, reference\\
+t28u (2 Dec) & Amethyst: max out every bench & CONF-DDI4 cos-mix 0.6880 PASS; CONF-TDC3 4/13 Holm (3 adopted); collab degree-exponent plateau; Signal reweighting negative\\
+t29u (2 Dec) & Deeper negatives, push positives & CONF-SIGNAL-GBM locked win (later corrected as-of); CONF-COLLAB locked negative; CONF-TDC4 locked negative\\
+t30u (3 Dec) & Collab stress test, small-TDC noise floor, TWOSIDES & CONF-TWOSIDES win; CONF-HIA negative; DDI cos-mix at validation ceiling\\
+t31u (3 Dec) & HuRI protein--protein & CONF-HURI win\\
+t32u (3 Dec) & DisGeNET, miRTarBase (bipartite) & Hits@20 wins, AUROC losses (bipartite boundary)\\
+t33u (3 Dec) & DrugBank typed DDI & CONF-DRUGBANK win\\
+t34u (3 Dec) & ogbl-biokg 45-relation slice & CONF-BIOKG win (MRR .7428 vs AA .6856)\\
+t35u (3 Dec) & Ceiling and stress round & CONF-DEFAULT 7/7; CONF-HARDNEG 8/8; CONF-BIPFIX 4/4; CONF-COLLABFIX fail; eps-gate discovery\\
+t36u (3 Dec) & Close-out and deep audit & biokg symmetrisation 0.7496; DisGeNET per-query negative; CW split; COLDFIX negative; DrugBank conservative\\
+t39u (4 Dec) & Official evaluator, stability, efficiency, reranker, full biokg & CONF-BIOKG-FULL 0.8036 PASS; STAB 5/5; DDI joint-bootstrap correction; CONF-RERANK HuRI pass, ddi not robust\\
+t38u-A (4 Dec) & Fresh-clone reproduction & 26/26 EXACT\\
+t38u-B (4 Dec) & Re-audit of TDC and Signal & TDC clean; Signal leakage found and corrected as-of\\
+Build v1--v4 (10--11 Dec) & Independent reimplementation by Arjun's coding agent on Windows & v4 accepted as release-ready (Section 6)\\
+Missing artifacts (19 Dec) & Research staged FAERS KB builder, Collab/scaffold records, fixtures, reference environment & Reproduction gaps closable\\
+\bottomrule\end{longtable}}
+
+\section{Evidence rules and preset registry}
+For a truth value $(f,c)$, total evidence is $\kappa c/(1-c)$ and positive evidence is $f$ times that total. Its interval form is $[fc,1-c(1-f)]$. With premise truth values $(f_i,c_i)$, deduction yields $(f_1f_2,f_1f_2c_1c_2)$, analogy yields $(f_1f_2,f_2c_1c_2)$, and resemblance replaces the latter factor $f_2$ with $f_1+f_2-f_1f_2$. Induction, abduction, exemplification and comparison share positive evidence $f_1f_2c_1c_2$. Their total evidence is respectively $f_2c_1c_2$, $f_1c_1c_2$, $f_1f_2c_1c_2$ and $(f_1+f_2-f_1f_2)c_1c_2$. See the NAL specification and the dossier's Second Edition Appendix C notes \cite{wangnal,wangabduction}. These rules motivate the features. They do not make the practical graph score a general-purpose NARS reasoner.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+
+\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.036\linewidth}>{\raggedright\arraybackslash}p{0.046\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.06\linewidth}>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.115\linewidth}@{}}
+\caption{Frozen graph presets. Symmetry on a typed relation requires equal endpoint types and equality of its observed adjacency and transpose. The slice has 41 of 45 symmetric relations. The full graph has 46 of 51.}\\
+\toprule preset id & graph kind & sim & q & k & pool / eps & dtype & self\_\allowbreak{}in\_\allowbreak{}knn & sym & locked in\\ \midrule
+\endfirsthead
+\toprule preset id & graph kind & sim & q & k & pool / eps & dtype & self\_\allowbreak{}in\_\allowbreak{}knn & sym & locked in\\ \midrule
+\endhead
+default & uni, bi, multiplex & jaccard & 2 & 50 & mean, eps lock & f32 & no & uni, multiplex yes & CONF-DEFAULT (t35u)\\
+amethyst-ddi & uni & cosmix 0.35/0.65 & 10 & 20 & mean, eps lock & f32 & no & yes & CONF-DDI4 (t28u)\\
+legacy-ddi-jac8k20 & uni & jaccard & 8 & 20 & mean, eps lock & f32 & no & yes & CONF-DDI2 (t21u)\\
+bipartite-auroc & bi & jaccard & 2 & all & mean, eps free & f64 & no & n/a & CONF-BIPFIX (t35u)\\
+bipartite-topk & bi & jaccard & 2 & all & CW = w\ensuremath{{}^+}/(w+1) & f64 & no & n/a & CONF-CONFW (t36u)\\
+typed-kg & typed & jaccard & 2 & 50 & mean, eps lock, per relation & f32 & yes & same-type symmetric relations & CONF-ABLATE-BIOKG + CONF-BIOKG-FULL\\
+legacy-huri & uni & jaccard & 4 & 50 & mean, eps lock & f32 & no & yes & CONF-HURI\\
+legacy-twosides & uni & jaccard & 8 & 50 & mean, eps lock & f32 & no & yes & CONF-TWOSIDES\\
+legacy-disgenet & bi & jaccard & 4 & 50 & mean, eps lock & f32 & no & n/a & CONF-DISGENET\\
+legacy-mirtar & bi & jaccard & 12 & 10 & mean, eps lock & f32 & no & n/a & CONF-MIRTAR (depends on eps)\\
+legacy-drugbank & multiplex & jaccard & 8 & 50 & mean, eps lock & f32 & no & yes & CONF-DRUGBANK\\
+legacy-biokg & typed & jaccard & 4 & 50 & mean, eps lock & f32 & yes & no & CONF-BIOKG (t34u)\\
+\bottomrule\end{longtable}}
+
+The older hierarchical reader walks the class tree with posterior mean $(w^++2m)/(w+2)$, where $m$ is its parent mean. The symmetric NAL alternative revises own evidence with evidence derived from a parent whose confidence is discounted by $c\max(f,1-f)c_{\mathrm{tax}}$, with $c_{\mathrm{tax}}=.9$. The token contains log odds and the confidence channels. KI-RC and KI-F showed why those channels must be held constant in a test of the inference rule.
+
+Molecular inputs comprise 2,048-bit radius-two Morgan, 512-bit Avalon, 167-bit MACCS, 315-dimensional ErG and 36 RDKit descriptors for the original recipe. Similarity is Tanimoto on Morgan and Avalon and cosine on ErG and standardised descriptors. The original reader uses logistic regression with a 3,000-iteration limit or ridge with unit regularization. TINY6ap and TINY6ft use seven fitted parameters, TINY8 uses nine and TINYbig uses twelve. The expanded features include count Morgan, FCFP, atom pairs, torsions and RDKit fingerprints. The Signal operator bank uses $q=8$, $k=25$ and the logit $\log((v+10^{-4})/(1-v+10^{-4}))$ for the nonlog features.
+
+
+\section{Graph results at recorded precision}
+The tables below retain the precision and scope of the archived records. Separate resource measurements follow in Appendix~\ref{app:resources}. Baseline memory, latency or parameters are NR where the dossier has no paired observation for that score. Archived leaderboard context is descriptive.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}@{}}
+\caption{Official DDI results. The longer decimal for each of the two leading Amethyst rows identifies its archived score; these graph methods have no fitted weights. See Appendix~\ref{app:resources} for stored state.}\\
+\toprule Method & params & Test Hits@20 & Val Hits@20\\ \midrule
+\endfirsthead
+\toprule Method & params & Test Hits@20 & Val Hits@20\\ \midrule
+\endhead
+Amethyst-DDI (cos-mix q10 k20) & 0 & 0.688034 (0.6880342200480939) & 0.715520\\
+legacy jac8k20 & 0 & 0.6822734457520845 & 0.6963\\
+Amethyst default (J q2 k50) & 0 & 0.573216 & 0.619197\\
+Adamic-Adar & 0 & 0.186075 & 0.09661\\
+Common Neighbours & 0 & 0.177296 & 0.09467\\
+Resource Allocation & 0 & 0.062267 & 0.07246\\
+\bottomrule\end{longtable}}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.075\linewidth}>{\raggedright\arraybackslash}p{0.075\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}@{}}
+\caption{Per-graph tuned results, under their named locks. The DrugBank row uses the original negative sampler. The typed BioKG slice omits the function relations.}\\
+\toprule Graph (domain, structure) & Config & Metric & Amethyst & AA & Diff [95\% CI] & Lock\\ \midrule
+\endfirsthead
+\toprule Graph (domain, structure) & Config & Metric & Amethyst & AA & Diff [95\% CI] & Lock\\ \midrule
+\endhead
+TWOSIDES (drug--drug, dense, density 0.306) & J q8 k50 & AUROC & 0.9630 & 0.9178 & +0.0452 [+0.0414, +0.0492] & CONF-TWOSIDES\\
+ &  & Hits@50 & 0.5394 & 0.4055 &  & \\
+HuRI (protein--protein, sparse, density 0.00153) & J q4 k50 & AUROC & 0.8915 & 0.7648 & +0.1270 [+0.1174, +0.1366] & CONF-HURI\\
+ &  & Hits@20 & 0.3414 & 0.1225 &  & \\
+DisGeNET (gene--disease, bipartite) & J q4 k50 & Hits@20 & 0.4853 & 0.4038 & +0.0813 [+0.0648, +0.0990] PASS & CONF-DISGENET\\
+ &  & AUROC & 0.8257 & 0.8969 & \ensuremath{-}0.0712 [\ensuremath{-}0.0790, \ensuremath{-}0.0635] FAIL & \\
+miRTarBase (miRNA--target, bipartite) & J q12 k10 (eps-dependent) & Hits@20 & 0.4503 & 0.0914 & +0.3588 [+0.3514, +0.3667] PASS & CONF-MIRTAR\\
+ &  & AUROC & 0.8945 & 0.9389 & \ensuremath{-}0.0444 [\ensuremath{-}0.0469, \ensuremath{-}0.0418] FAIL & \\
+DrugBank DDI typed (86 relation types, 1,706 drugs, 191,808 triples; 25 relations \ensuremath{\geq}500 train edges) & per-relation J q8 k50 & pooled AUROC & 0.9808 & 0.8309 & +0.1498 [+0.1460, +0.1538] & CONF-DRUGBANK\\
+ &  & MRR / Hits@1 & 0.8109 / 0.7099 & 0.4085 / 0.2485 &  & \\
+ogbl-biokg 45-relation slice & per-relation J q4 k50 & official MRR & 0.7428 & 0.6856 & +0.0572 [+0.0560, +0.0584] & CONF-BIOKG\\
+ &  & Hits@1 / Hits@10 & 0.6603 / 0.9039 & 0.5894 / 0.8795 & wins 41/45 relations, all 6 entity-type pairs & \\
+\bottomrule\end{longtable}}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}@{}}
+\caption{Fixed default on the seven registered graph comparisons. Differences use the result precision in the dossier.}\\
+\toprule Graph & Metric & default & AA & default \ensuremath{-} AA\\ \midrule
+\endfirsthead
+\toprule Graph & Metric & default & AA & default \ensuremath{-} AA\\ \midrule
+\endhead
+ogbl-ddi & Hits@20 & 0.5732 & 0.1861 & +0.3871\\
+HuRI & AUROC & 0.8915 & 0.7648 & +0.1267\\
+TWOSIDES & AUROC & 0.9604 & 0.9178 & +0.0426\\
+DisGeNET & Hits@20 & 0.4796 & 0.4038 & +0.0758\\
+miRTarBase & Hits@20 & 0.4114 & 0.0914 & +0.3200\\
+DrugBank & AUROC & 0.9795 & 0.8309 & +0.1485\\
+ogbl-biokg (slice) & MRR & 0.7396 & 0.6856 & +0.0540 [+0.0527, +0.0552]\\
+\bottomrule\end{longtable}}
+
+DDI achieved .4682/.7875/.8428 Hits@10/50/100 with the tuned preset and .5003/.6573/.7552 with the default. The positives-only standard deviation of the tuned Hits@20 was .0013, compared with .044 when the shared negatives were also resampled. The default joint standard deviation was .028, and its joint gain over Adamic--Adar was $+.385\,[+.335,+.443]$. The research log's tuned joint interval was [.587,.742]. The initial DDI lock reached .6613 against .1349 and .5987 for two older readers. The second lock improved to .6823, while the z-ensemble lock was null. Validation-only pointwise readers, degree weighting, Katz, PageRank, completion and diffusion did not reliably beat the tuned baseline. In particular, direct analogy with revision reached .3670 and its expectation-scored variant .6519, compared with .6963 for the mean-pooled edge vote. A rank-128 SVD validation result of .7315 was not a NAL result.
+
+For the December 4, 2026 OGB snapshot \cite{ogbleaders}, the tuned DDI point fell between MAD Learning .6781 and LRGA+GCN(N2V) .7385. In the November 27 snapshot, PLNLP .9088, NCN .8232, ELPH .7704, BUDDY .7654, GraphSAGE .5390, GCN .3707 and SEAL .3056 are descriptive references. The NCNC paper table uses its own report and includes both untrained and trained rows \cite{ncn,buddy}. It is not the source of the official resource-allocation score used here.
+
+\paragraph{Stability and bipartite metrics.}
+Five subsequent random splits gave means and SDs of .8894$\pm$.0027 on HuRI against .7714$\pm$.0019, and .9614$\pm$.0021 on TWOSIDES against .9170$\pm$.0019. The DisGeNET and miRTarBase Hits@20 results were .5270$\pm$.0262 versus .4280$\pm$.0210 and .4349$\pm$.0190 versus .0981$\pm$.0092. DrugBank AUROC was .9790$\pm$.0005 versus .8298$\pm$.0015. Removing truncation gave DisGeNET AUROC .899029 and Hits@20 .465143, and miRTarBase .966252 and .424594. Confidence weighting improved Hits@20 to .507810 and .470882. Its relative AUROC change was small on DisGeNET and $-.0032$ on miRTarBase, with the registered .005 noninferiority margin. Resource allocation still beat the untruncated mean on DisGeNET AUROC by .0012.
+
+\paragraph{Typed graphs and hard negatives.}
+The BioKG records list 4,762,678 training triples, 162,886 validation triples and 162,886 test triples, with 500 head and 500 tail negatives per triple. Full MRR was .803596, with Hits@1/3/10 of .740956/.845021/.920719. Validation was .8052. The no-symmetry default gave .787436, and Adamic--Adar, resource allocation and common neighbours gave .614407, .683106 and .593745. The function and non-function subsets gave .8556 and .7495 versus Adamic--Adar's .5459 and .6856. The slice lock was .7428. Later tuned slice reruns gave .743155 and the discrepancy remains unexplained. Per-relation scoring also beat relation-blind scoring on the DrugBank and BioKG validation runs.
+
+The DEG/STRUCT MRR gains against Adamic--Adar were +.283/+.292 on HuRI, +.187/+.239 on miRTarBase, +.555/+.547 on DrugBank and +.023/+.046 on BioKG, with eight Holm passes. TWOSIDES gave +.1009 [+.087,+.113] and +.0357 [+.030,+.042]. Query-level DisGeNET instead gave -.0470, -.0277 and -.0123 against Adamic--Adar for RAND, DEG and STRUCT. For BioKG resource allocation the audit found 26 discrepant tied queries. The lock was correct against the tie criterion on 12, the API on five, and neither on nine. MRR was .6831057 locked, .6831046 in the API and .6831047 in float64. The strict test still failed.
+
+The registered HGB reranker improved HuRI AUROC from .8915 to .9516, but reduced Hits@20 from .341 to .305 and used 5,800 tree nodes. On DDI its .6915 versus .6880 comparison used 3,364 tree nodes, and its joint interval [$-.055$,$+.043$] crossed zero. Correcting DrugBank's edge orientation in the post-hoc audit gave .9930/.9547 AUROC/MRR for the tuned scorer and .8435/.5059 for Adamic--Adar. The locked evaluation stays in the record.
+
+\paragraph{Sensitivity of the graph index.}
+On the BioKG slice, replacing mean pooling with max pooling cost .1152 MRR, using raw common-neighbour counts cost .0590, making weights uniform cost .0375, using $q=1$ cost .0122, and removing the cutoff cost .0093. Self-inclusion changed MRR by -.00004. On miRTarBase, the historical $q=12$ recipe placed 31\% of query rows below a weight sum of $10^{-9}$. Removing that denominator offset changed Hits@20 from .4503 to .3019. The default did not show this dependence in the precision audit. On Collab the degree-exponent plateau and density-invariant stacker were validation and stress-test observations. The locked test losses remain the comparison of record.
+
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}@{}}
+\caption{Adopted TDC recipes. The table gives the learned parameter counts inside the method column and seed-averaged fixed-scaffold scores at archive precision. SD is sample SD where given, except the labelled LD50 case. Per-task deployment memory and latency are NR in this roster.}\\
+\toprule Task & Metric & Adopted method (params) & Test mean \ensuremath{\pm} SD\\ \midrule
+\endfirsthead
+\toprule Task & Metric & Adopted method (params) & Test mean \ensuremath{\pm} SD\\ \midrule
+\endhead
+caco2\_\allowbreak{}wang & MAE & TINYbig (12) & 0.3719 (CONF-TDC3; CONF-TDC2 TINY4 0.4294 \ensuremath{\pm} 0.0106)\\
+hia\_\allowbreak{}hou & AUROC & ENS\_\allowbreak{}rev4fp\_\allowbreak{}q8 (0) & 0.9786 \ensuremath{\pm} 0.0018\\
+pgp\_\allowbreak{}broccatelli & AUROC & TINY4 (5) & 0.9202 \ensuremath{\pm} 0.0019\\
+bioavailability\_\allowbreak{}ma & AUROC & TINY4 (5) & 0.6958 \ensuremath{\pm} 0.0223\\
+lipophilicity\_\allowbreak{}astrazeneca & MAE & TINYbig (12) & 0.6748 (CONF-TDC3; CONF-TDC2 0.7097 \ensuremath{\pm} 0.0040)\\
+solubility\_\allowbreak{}aqsoldb & MAE & TINY6ap (7) & 1.0112 (CONF-TDC3; CONF-TDC2 1.0441 \ensuremath{\pm} 0.0346)\\
+bbb\_\allowbreak{}martins & AUROC & TINY4 (5) & 0.9074 \ensuremath{\pm} 0.0040\\
+ppbr\_\allowbreak{}az & MAE & TINY4 (5) & 9.0532 \ensuremath{\pm} 0.0994\\
+vdss\_\allowbreak{}lombardo & Spearman & MULTI\_\allowbreak{}avg4\_\allowbreak{}q8 (0) & 0.5835 \ensuremath{\pm} 0.0136\\
+cyp2c9\_\allowbreak{}veith & AUPRC & TINY4 (5) & 0.7493 \ensuremath{\pm} 0.0026\\
+cyp2d6\_\allowbreak{}veith & AUPRC & TINY4 (5) & 0.6476 \ensuremath{\pm} 0.0041\\
+cyp3a4\_\allowbreak{}veith & AUPRC & TINY4 (5) & 0.8402 \ensuremath{\pm} 0.0009\\
+cyp2c9\_\allowbreak{}substrate\_\allowbreak{}carbonmangels & AUPRC & ANA\_\allowbreak{}q8 (0) & 0.3963 \ensuremath{\pm} 0.0300\\
+cyp2d6\_\allowbreak{}substrate\_\allowbreak{}carbonmangels & AUPRC & ENS\_\allowbreak{}rev4fp\_\allowbreak{}q8 (0) & 0.6744 \ensuremath{\pm} 0.0083\\
+cyp3a4\_\allowbreak{}substrate\_\allowbreak{}carbonmangels & AUROC & MULTI\_\allowbreak{}avg4\_\allowbreak{}q8 (0) & 0.6326 \ensuremath{\pm} 0.0118\\
+half\_\allowbreak{}life\_\allowbreak{}obach & Spearman & ANA\_\allowbreak{}q8 (0) & 0.4038 \ensuremath{\pm} 0.0191\\
+clearance\_\allowbreak{}hepatocyte\_\allowbreak{}az & Spearman & ENS\_\allowbreak{}rev4fp\_\allowbreak{}q8 (0) & 0.4283 \ensuremath{\pm} 0.0149\\
+clearance\_\allowbreak{}microsome\_\allowbreak{}az & Spearman & TINY4 (5) & 0.5690 \ensuremath{\pm} 0.0092\\
+ld50\_\allowbreak{}zhu & MAE & ANA\_\allowbreak{}q8 (0) (forced; TINY4 0.5964 \ensuremath{\pm} 0.0059 is worse) & 0.5676; SD 0.014 is ddof=0\\
+herg & AUROC & TINY4 (5) & 0.8941 \ensuremath{\pm} 0.0085 (10-seed 0.8968 \ensuremath{\pm} 0.0085)\\
+ames & AUROC & ENS\_\allowbreak{}rev4fp\_\allowbreak{}q8 (0) & 0.8300 \ensuremath{\pm} 0.0046\\
+dili & AUROC & MULTI\_\allowbreak{}avg4\_\allowbreak{}q8 (0) & 0.8953 \ensuremath{\pm} 0.0294\\
+\bottomrule\end{longtable}}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.41\linewidth}@{}}
+\caption{TDC board snapshot, 27 November 2026 cite{tdcboard}. Ranks are descriptive placements of recorded scores, with no submission. Published and Amethyst runtime, memory and parameters are NR where unavailable in this snapshot. These are CONF-TDC2 values, so the later adopted recipes can differ.}\\
+\toprule Task & CONF-TDC2 value & Rank & Official top (snapshot)\\ \midrule
+\endfirsthead
+\toprule Task & CONF-TDC2 value & Rank & Official top (snapshot)\\ \midrule
+\endhead
+caco2 & 0.429 \ensuremath{\pm} 0.011 & 18/25 & CaliciBoost 0.256 \ensuremath{\pm} 0.006\\
+hia & 0.979 \ensuremath{\pm} 0.002 & 9/21 & MiniMol 0.993 \ensuremath{\pm} 0.005\\
+pgp & 0.920 \ensuremath{\pm} 0.002 & 7/17 & MapLight + GNN 0.938 \ensuremath{\pm} 0.002\\
+bioavailability & 0.696 \ensuremath{\pm} 0.022 & 21/21 & MiniMol 0.942 \ensuremath{\pm} 0.002\\
+lipophilicity & 0.710 \ensuremath{\pm} 0.004 & 21/22 & MiniMol 0.456 \ensuremath{\pm} 0.008\\
+solubility & 1.044 \ensuremath{\pm} 0.035 & 17/19 & MiniMol 0.741 \ensuremath{\pm} 0.013\\
+bbb & 0.907 \ensuremath{\pm} 0.004 & 9/27 & MiniMol 0.924 \ensuremath{\pm} 0.003\\
+ppbr & 9.053 \ensuremath{\pm} 0.099 & 11/21 & Gradient Boost 7.440 \ensuremath{\pm} 0.024\\
+vdss & 0.583 \ensuremath{\pm} 0.014 & 6/20 & MapLight + GNN 0.713 \ensuremath{\pm} 0.007\\
+cyp2c9 & 0.749 \ensuremath{\pm} 0.003 & 13/21 & MapLight + GNN 0.859 \ensuremath{\pm} 0.001\\
+cyp2d6 & 0.648 \ensuremath{\pm} 0.004 & 11/20 & MapLight + GNN 0.790 \ensuremath{\pm} 0.001\\
+cyp3a4 & 0.840 \ensuremath{\pm} 0.001 & 14/20 & MapLight + GNN 0.916 \ensuremath{\pm} 0.000\\
+cyp2c9 substrate & 0.396 \ensuremath{\pm} 0.030 & 10/21 & MiniMol 0.474 \ensuremath{\pm} 0.025\\
+cyp2d6 substrate & 0.674 \ensuremath{\pm} 0.008 & 11/19 & ContextPred 0.736 \ensuremath{\pm} 0.024\\
+cyp3a4 substrate & 0.633 \ensuremath{\pm} 0.012 & 10/20 & CFA 0.667 \ensuremath{\pm} 0.019\\
+half-life & 0.404 \ensuremath{\pm} 0.019 & 9/21 & CFA 0.576 \ensuremath{\pm} 0.025\\
+clearance hepatocyte & 0.428 \ensuremath{\pm} 0.015 & 11/19 & CFA 0.536 \ensuremath{\pm} 0.020\\
+clearance microsome & 0.569 \ensuremath{\pm} 0.009 & 12/21 & MapLight + GNN 0.630 \ensuremath{\pm} 0.010\\
+ld50 (TINY4) & 0.596 \ensuremath{\pm} 0.006 & 5/23 & BaseBoosting 0.552 \ensuremath{\pm} 0.009 (ANA\_\allowbreak{}q8 0.568 is rank 2/23)\\
+herg & 0.894 \ensuremath{\pm} 0.009 & 1/21 & MapLight + GNN 0.880 \ensuremath{\pm} 0.002\\
+ames & 0.830 \ensuremath{\pm} 0.005 & 13/21 & ZairaChem 0.871 \ensuremath{\pm} 0.002\\
+dili & 0.895 \ensuremath{\pm} 0.029 & 9/21 & MiniMol 0.956 \ensuremath{\pm} 0.006\\
+\bottomrule\end{longtable}}
+
+\paragraph{Molecular ablations and audit.}
+The first comparator study found 15 Holm wins and 91 mean-better outcomes in 191 published contrasts. CONF-TDC3 changed 13 tasks, with eight mean improvements and four Holm wins. Its three adopted regressions improved MAE from .4294 to .3719 for Caco2, .7097 to .6748 for lipophilicity and 1.0441 to 1.0112 for solubility. The expanded LD50 reader reached .5810, improving on .5964 while trailing the simpler recipe at .5676. The best published regression systems still led. A validation analysis associated smoother neighbourhoods with smaller gaps to published top models (correlation -.587). Greater sharpening, one nearest neighbour, range expansion and a standalone local linear fit did not resolve wide-range regression. The local linear estimate remained useful as one reader input.
+
+The small-task L1 experiment passed none of four Holm comparisons. HIA's shrinkage experiment gave a test gain of +.0046 with interval [-.0081,+.0196]. With 117 test examples it fell short of the reported 639-example power estimate. Over 20 resplits, validation AUROC SD ranged from .035 to .127. Those are validation-noise analyses. The dossier does not establish new scaffold-resplit generalisation. The TDC audit found zero canonical-SMILES overlap between development and test across all 22 tasks. Morgan-identical cross-split neighbours ranged from 0 to 1.1\%. It found no non-finite predictions and verified leave-self-out features. Removing epsilon slightly changed AMES and solubility, while hERG, DILI and LD50-ANA stayed identical in that check.
+
+\section{Corrected Signal replay and the negative record}
+The target is a drug--preferred-term pair below the baseline signal threshold that later crosses the outcome threshold. The research definition required at least three reports and a positive lower confidence bound for the reporting odds ratio. The historical universe retained preferred terms with at least 50 baseline reports and drugs with at least 20 reports in both windows. This retrospective universe uses later report availability. The study's kir3 and kir4 prevalence was approximately .0229 and .0083. The audit kept the labels fixed and rebuilt baseline inputs with quarterly cutoffs, using 200 bootstrap draws at seed 2031. Counts changed in 2.2\%, 2.1\% and 1.3\% of the train, kir3 and kir4 cells. Positive rows were disproportionately affected. Using the as-of universe instead gave kir3 FULL .1686/.1218 for GBM/LR and kir4 FULL .0697/.0565. As-of AUROC was .8778 and .8781.
+
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}@{}}
+\caption{Windows replay versus locked as-of values in parentheses. Matching per-slice resource observations were not collected. The separate resource table reports the reader sizes and historical timings.}\\
+\toprule Slice & GBM (locked as-of) & LR (locked as-of) & GBM \ensuremath{-} LR, 95\% CI\\ \midrule
+\endfirsthead
+\toprule Slice & GBM (locked as-of) & LR (locked as-of) & GBM \ensuremath{-} LR, 95\% CI\\ \midrule
+\endhead
+kir3 FULL & 0.1711 (0.1717) & 0.1238 (0.1239) & [0.0430, 0.0520]\\
+kir3 HOLD & 0.1709 (0.1709) & 0.1304 (0.1304) & [0.0311, 0.0530]\\
+kir4 FULL & 0.0713 (0.0715) & 0.0574 (0.0573) & [0.0110, 0.0171]\\
+kir4 HOLD & 0.0778 (0.0790) & 0.0612 (0.0611) & [0.0098, 0.0256]\\
+\bottomrule\end{longtable}}
+
+A converged logistic refit reached .1253, .1314, .0591 and .0624 on kir3 FULL, kir3 HOLD, kir4 FULL and kir4 HOLD respectively. Operator epsilon changed AUPRC by at most .0009 in the audit. Excluding pairs previously positive in training retained the GBM/LR advantage. The earlier cold-drug refit, comparisons against the older reader, and abstention studies used the original features, so they remain diagnostic records. Earlier internal runs recorded higher AUROC alongside lower AUPRC on kir4. The audit of those runs traced the difference to already-reported pairs near the top of the list. Gating recovered part of the lost ranking signal. Class weighting hurt, rank-preserving calibration gave essentially identical AUPRC, and abstention raised absolute AUPRC while reducing lift. The run with monotone constraints and larger models showed no reliable gain.
+
+In the diagnostic train-CV prevalence sweep, AUPRC gain fell from +.0106 to +.0008 as prevalence fell from .0215 to .0014. AUROC gains moved from +.0145 to +.0161. In the earlier kir4 replay, new pairs gained from .0080 to .0123 AUPRC, while already-reported pairs fell from .1022 to .0978. The operator bank helped the logistic reader in that earlier window (+.0094 [+.0059,+.0128]) while the tiny neural reader still lost (-.0063 [-.0090,-.0037]). These are earlier, unaudited-as-of comparisons and do not supplement the current performance table. Grouped CV favoured HistGBM over the early linear reader. The calibration and abstention experiments illustrate why a different score scale or a higher AUPRC on a smaller selected set does not necessarily improve the operational ranking.
+
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.45\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
+\caption{Earlier NGTA controls. Research record names are preserved for traceability.}\\
+\toprule Negative & Evidence & Source\\ \midrule
+\endfirsthead
+\toprule Negative & Evidence & Source\\ \midrule
+\endhead
+NGTA v2 NARS gate is inert & All NARS variants tie at ~1e-6 Brier; frequency reversal \ensuremath{\Delta} = 0; HistGB better (Brier 0.05765 vs 0.05822) & v2\_\allowbreak{}diagnosis.md\\
+NAL never beat a correctly specified Bayesian with the same counts & Suites 1--4, PV-NAL, KI-RC, KI-F & SYNTHESIS.md\\
+PV-NAL real data & NAL\_\allowbreak{}sym AUPRC .0015 vs HierBayes .0066 & SYNTHESIS.md\\
+KI-R NAL advantage was a token artefact & KI-RC: hier-Bayes beats NAL\_\allowbreak{}sym by 36\% on real edits & SYNTHESIS.md\\
+Real-outcome KB editing & KI-R2 E1/E2 +.0002 [\ensuremath{-}.0001, +.0007]; KI-T \ensuremath{\Delta}AUPRC \ensuremath{-}.0002 [\ensuremath{-}.0006, .0000]; KI-E \ensuremath{\Delta}AUC \ensuremath{-}.003 & SESSION\_\allowbreak{}SUMMARY.md; SYNTHESIS.md\\
+CONF-ANA / ANA2 / ANA3 on FAERS kir4 (tiny NGTA reader) & kir4 \ensuremath{-}.0027; gate \ensuremath{-}.0067 vs v0.7; ANA3 \ensuremath{-}.0063 & PROGRESS.md\\
+\bottomrule\end{longtable}}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.45\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
+\caption{Graph failures and boundaries. Research record names are preserved for traceability.}\\
+\toprule Negative & Evidence & Source\\ \midrule
+\endfirsthead
+\toprule Negative & Evidence & Source\\ \midrule
+\endhead
+ogbl-collab (dense co-authorship) & val: AA .6301, RA .6298, Jaccard .5938, CN .5236; ANA ~0.603; kill rule, no lock & PROGRESS.md t23u\\
+Collab degree-exponent plateau & any degree discount \ensuremath{\beta} \ensuremath{\geq} 0.25 \ensuremath{\approx} 0.6301; AA sits at the optimum & PROGRESS.md t28u\\
+CONF-COLLAB 6-param stacker & test 0.6209 vs AA 0.6306, \ensuremath{-}0.0097 [\ensuremath{-}0.0127, \ensuremath{-}0.0064] & PROGRESS.md t29u\\
+Collab density-invariant stacker & val win; under densification AA 0.6281 \ensuremath{\to} 0.8909 vs stack 0.6352 \ensuremath{\to} 0.8781 (\ensuremath{-}0.0128); calibration shift & PROGRESS.md t30u\\
+CONF-COLLABFIX direct-evidence analogy & 0.6266 vs AA 0.6306 (\ensuremath{-}0.0040 [\ensuremath{-}0.0062, \ensuremath{-}0.0018]); vs AA+direct 0.6447 & BEST\_\allowbreak{}MODEL.md\\
+DisGeNET per-query MRR & \ensuremath{-}0.0470 / \ensuremath{-}0.0277 / \ensuremath{-}0.0123 vs AA (RAND/DEG/STRUCT) & BEST\_\allowbreak{}MODEL.md\\
+Bipartite AUROC with truncation & DisGeNET \ensuremath{-}0.0712; miRTarBase \ensuremath{-}0.0444 & PROGRESS.md t32u\\
+miRTarBase eps gate & eps-free 0.3019 vs locked 0.4503 & PROGRESS.md t35u\\
+CONF-COLDFIX & biokg 0.0000; HuRI \ensuremath{-}0.0065 & BEST\_\allowbreak{}MODEL.md\\
+CONF-DDI3 z-ensemble & +0.0000 [\ensuremath{-}0.0006, +0.0007] & lit\_\allowbreak{}survey\_\allowbreak{}t22u.md\\
+cos-mix vs jac8k20 not robust & joint bootstrap \ensuremath{-}0.0072 [\ensuremath{-}0.070, +0.030] & PROGRESS.md t39u\\
+CONF-RERANK on ogbl-ddi & +0.0035 pos-only, joint CI [\ensuremath{-}0.055, +0.043] & PROGRESS.md t39u\\
+Default cost on ogbl-ddi & \ensuremath{-}0.115 vs tuned & BEST\_\allowbreak{}MODEL.md\\
+Literature ideas on DDI validation & AA/RA/CN votes, PageRank, NCNC completion, C\&S, "proper" Fana+Frev (0.3670) all worse & lit\_\allowbreak{}survey\_\allowbreak{}t22u.md\\
+\bottomrule\end{longtable}}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.45\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
+\caption{Molecular negatives. Research record names are preserved for traceability.}\\
+\toprule Negative & Evidence & Source\\ \midrule
+\endfirsthead
+\toprule Negative & Evidence & Source\\ \midrule
+\endhead
+LD50: TINY4 worse than ANA & 0.5964 vs 0.5676 & conftdc2\_\allowbreak{}analysis.txt\\
+Pgp, bioavailability losses in CONF-TDC2 & 0.920 vs 0.924; 0.696 vs 0.707 & lit\_\allowbreak{}survey\_\allowbreak{}t22u.md\\
+CONF-TDC4 L1 small tasks & 0/4 Holm & PROGRESS.md t29u\\
+CONF-HIA & +0.0046 [\ensuremath{-}0.0081, +0.0196], underpowered & PROGRESS.md t30u\\
+Wide-range regression fixes & MAE much worse & PROGRESS.md t21u\\
+Expanded features on small tasks (CONF-TDC3) & hia \ensuremath{-}0.0212, clearance\_\allowbreak{}microsome \ensuremath{-}0.0182, dili \ensuremath{-}0.0048, ames \ensuremath{-}0.0035 & PROGRESS.md t28u\\
+Mid/low board positions & bioavailability 21/21, lipophilicity 21/22, solubility 17/19 (CONF-TDC2 snapshot) & conftdc2\_\allowbreak{}analysis.txt\\
+\bottomrule\end{longtable}}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.45\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
+\caption{Signal negatives and audit findings. Research record names are preserved for traceability.}\\
+\toprule Negative & Evidence & Source\\ \midrule
+\endfirsthead
+\toprule Negative & Evidence & Source\\ \midrule
+\endhead
+Leaky locked Signal values & ~5--6\% optimistic; corrected as-of & audit\_\allowbreak{}t38u.md\\
+Prevalence law & AUPRC gains decay at low prevalence & PROGRESS.md t23u, t29u\\
+Reweighting / calibration & hurt or inert & PROGRESS.md t28u, t29u\\
+Tiny NGTA reader at low prevalence & loses to linear reader & BEST\_\allowbreak{}MODEL.md\\
+GBM vs older 0-param NGTA reader & Earlier reader led on kir3 FULL before the leakage correction. No as-of comparison is available. & audit\_\allowbreak{}t38u.md\\
+Abstention & raises AUPRC but lowers lift & PROGRESS.md t29u\\
+LR baseline not converged & converged LR 0.1253 / 0.1314 / 0.0591 / 0.0624 & STATUS\_\allowbreak{}REPORT\_\allowbreak{}v4.md\\
+\bottomrule\end{longtable}}
+
+\section{Resource accounting and reproduction audit}\label{app:resources}
+\begin{table}[ht]\centering\small
+\caption{Historical CPU timing, a loaded single thread. Graph methods have zero learned parameters and all numeric sizes include graph plus index where the dossier recorded them. NR denotes a missing paired size, not zero bytes. These timings are separate from the reference run in the main table.}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Graph & Graph + index (MB) & Amethyst ms & AA ms & AA MB\\\midrule
+DDI & $17.1+1.9$ & 10.8 & .7 & \nr\\
+HuRI & $.8+3.1$ & 1.24 & .12 & \nr\\
+TWOSIDES & $1.0+.3$ & .45 & .19 & \nr\\
+DisGeNET & $.4+3.7$ & .07 & .20 & \nr\\
+miRTarBase & $3.1+1.4$ & .12 & 1.15 & \nr\\
+DrugBank per relation & $2.9+5.0$ & .24 & .12 & \nr\\
+\bottomrule\end{tabular}
+\end{table}
+The DDI run scored about 229,000 pairs in 15.5 seconds including index build. The model card separately records 14 ms to rank 4,267 candidates for one drug. TDC stackers took about 4--550 seconds to fit and evaluate per task, with peak RSS about 4 GB. Signal's separate historical timings are stated by its main results table. The graph results do not support a blanket speed claim. Several unipartite queries cost more than Adamic--Adar, while the two bipartite rows shown here were faster. An exploratory approximate new-node insertion took 8--9 ms on HuRI and miRTarBase. That does not measure the exact update path.
+
+The ties audit measured latency increases of 27\% on DDI, 53\% on DDI default, $2.6\times$ on HuRI and $2.2\times$ on TWOSIDES when enforcing exact tie order. A float64 near-tie shortcut had no order mismatches on three fixtures, but still recomputed 21\%, 93\% and 37\% of their nonzero entries. The project kept exact ties. The sparse path matched dense locked scores to at most $5\times10^{-7}$. In the exact edit checks, the script inserted 50 nodes and added and removed 500 edges in the recorded workloads.
+
+\paragraph{Reference environment and strict verdicts.}
+The reference ran on Debian 13 and a Xeon with AVX-512, Python 3.13.5, torch 2.15.0+cpu with oneMKL 2024.2, NumPy 2.5.5, SciPy 1.18.1, scikit-learn 1.9.1, pandas 3.1.1, PyArrow 26.0.1, PyTDC 0.3.6 and RDKit 2026.9.2. The locked TDC settings used two threads. The independent Windows box used an i7-14700K without AVX-512. Across 175 prediction comparisons the smallest reported correlation with locked predictions was 0.999999994. The one-thread Linux hERG run gave .8969366716 with SD .0085179015, against the locked-configuration mean .8968336. The forced AVX2 D4 replay moved the DEG contrast by $+1.90101\times10^{-5}$ and STRUCT by $+2.8473\times10^{-6}$. The slow suite reported 14 passes and four failures in the historical audit. The 466-row strict summary was 418 exact, 12 within tolerance, one informational and 35 failures. The amended unresolved cases include .6025 versus .6033 on the D1 subsample and a $2.01\times10^{-6}$ clearance error against a $2\times10^{-6}$ tolerance. The full-validation D1 ordering remained exact. The independent Windows reimplementation recorded 99 offline test passes and all 36 protocol checksums, distinct from the earlier fresh-clone check.
+
+\paragraph{Inputs, rights and source trail.}
+The code distribution documents Apache 2.0 and separate provider terms. The dossier's December 4, 2026 data-rights inventory describes OGB Collab as ODC-BY and DisGeNET as CC BY-NC-SA. It records a DrugBank license requirement and leaves the OFFSIDES license unverified. The miRTarBase-derived fixtures remain private pending resolution of their provenance and redistribution terms. Benchmark code does not convey rights to provider data or fitted reference stores.
+
+The named source trail includes the NGTA diagnosis and synthesis, the session and progress logs, the best-model notes, engineering specification, literature survey, locked protocols, and the fresh-clone and Windows audit reports. The public repository carries acceptance targets and a benchmark CSV, with the detailed environment, archived predictions and fixtures available only through the private handoff. D1's supplied subsample indices and TDC development folds were regenerated from fixed seeds. Exact reruns should check provider inputs, dependency builds, threads and kernel selection. The original six-endpoint selection rationale and the legacy BioKG slice discrepancy remain unresolved. LD50's population SD required a rerun because the original per-seed values were absent. No later exploration result is inferred from this dossier.
+
