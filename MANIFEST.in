@@ -4,6 +4,7 @@ include benchmarks/reference_results/i7-14700K/results.csv
 include benchmarks/references/fixtures.json benchmarks/references/golden.sha256
 include paper/arxiv.sty paper/main.tex paper/main.pdf paper/references.bib
 include images/architecture.png images/benchmark-results.png
+include images/lab_badge.svg images/license_badge.svg images/paper_badge.svg images/python_badge.svg
 include results/acceptance_expected.json results/faers-input-manifest.json
 include tools/download_data.py
 include scripts/build_faers.py scripts/build_faers_asof.py scripts/fetch_benchmarks.py scripts/fetch_faers.py

@@ -4,19 +4,22 @@
   <p>Interpretable analogy models for graphs, molecules and adverse-event signals</p>
 </div>
 
-<p align="center">
-  <a href="https://thetinyintelligencelab.vercel.app/">The Tiny Intelligence Lab</a>
-</p>
+<div align="center">
+  <a href="https://thetinyintelligencelab.vercel.app/"><img src="images/lab_badge.svg" alt="Website: The Tiny Intelligence Lab" /></a>
+  <a href="#install"><img src="images/python_badge.svg" alt="Python 3.10 or newer" /></a>
+  <a href="paper/main.pdf"><img src="images/paper_badge.svg" alt="Research preprint draft" /></a>
+  <a href="LICENSE"><img src="images/license_badge.svg" alt="Code license: Apache 2.0" /></a>
+</div>
 
 <p align="center">
-  <a href="#use">Usage</a> &middot;
+  <a href="#use">Models</a> &middot;
+  <a href="#results">Evaluation</a> &middot;
   <a href="#install">Quick start</a> &middot;
-  <a href="#results">Results</a> &middot;
-  <a href="paper/main.pdf">Paper</a> &middot;
-  <a href="benchmarks/README.md">Reproduce</a> &middot;
   <a href="#license">License</a> &middot;
   <a href="#citation">Citation</a>
 </p>
+
+<p align="center"><a href="paper/main.pdf">Read the research preprint</a></p>
 
 Amethyst ranks missing graph links by looking for nodes with similar sets of neighbours. If several analogues already link to a candidate, that candidate moves up the list. The graph scorer learns zero parameters and can show which neighbours contributed to a score.
 
