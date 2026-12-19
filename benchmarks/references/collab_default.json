@@ -1,0 +1,168 @@
+{
+ "study": "V2-A5e",
+ "label": "REPLICATION-ON-REUSED-TEST",
+ "claim": "Hits@50 of the frozen `default` preset on the official ogbl-collab test year, scoring graph train+valid",
+ "dataset": {
+  "url": "https://snap.stanford.edu/ogb/data/linkproppred/collab.zip",
+  "licence": "ODC-BY",
+  "member_sha256": {
+   "train": "eb1a1deb3a40fa870fcef21c1f19809ab1806c6395061ef4fbc899fc320e16a1",
+   "valid": "aaf6fdbd3a3783c4a0e2b337de8f0cff8e42351a9216fecff2a6b8b056cc01ac",
+   "test": "75315d4e3f3d73fe5cc1079758adecf1a87d17bd4dc4466701b5cbdfcbcac006"
+  },
+  "note": "The temporal study locked the train and validation hashes only. The test hash was recorded on 2026-12-19 from the official archive."
+ },
+ "settings": {
+  "preset": "default",
+  "k": 50,
+  "reps": 1500,
+  "seed": 2550,
+  "delta": 0.01
+ },
+ "sources": [
+  {
+   "study": "V2-A5e",
+   "record": "result",
+   "sha256": "c8afcc2ea7267e0e189ec862626723295860bb30730834140bad3d1dda341d3f"
+  },
+  {
+   "study": "V2-A5e",
+   "record": "locked protocol",
+   "sha256": "cfd6101633a2ac46c6c40f69cf620570d18d65787bb775975f58ab4a0882ab36"
+  },
+  {
+   "study": "CONF-COLLABFIX",
+   "record": "result, secondary arm C0",
+   "sha256": "fa472f423725365ad59e8893b5d0859153d88b2ec4ed390d6a8cc4dacb517436"
+  }
+ ],
+ "recorded_environment": {
+  "python": "3.13.15",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "torch": "2.15.0+cpu"
+ },
+ "expected": {
+  "n_positive": 46329,
+  "n_negative": 100000,
+  "repeat_positive_edges": 21539,
+  "hits50": {
+   "default": 0.6202162792203587,
+   "AA": 0.6312460877636038,
+   "RA": 0.6292171210257075,
+   "CN": 0.528222063934037,
+   "Jaccard": 0.5952643052947398,
+   "degree": 0.10086554857648557
+  },
+  "joint_ci95": {
+   "default": [
+    0.6059805953074748,
+    0.6476731636771784
+   ],
+   "AA": [
+    0.6074359472468649,
+    0.6562957326944246
+   ],
+   "RA": [
+    0.6003572276543849,
+    0.6562957326944246
+   ],
+   "CN": [
+    0.5235597573873816,
+    0.6562957326944246
+   ],
+   "Jaccard": [
+    0.4905086446933897,
+    0.6563934036996266
+   ],
+   "degree": [
+    0.08646743940080727,
+    0.11781065855079971
+   ]
+  },
+  "fixed_negative_ci95": {
+   "default": [
+    0.6158221632238986,
+    0.6247490772518293
+   ],
+   "AA": [
+    0.6267769647520991,
+    0.6354891104923482
+   ],
+   "RA": [
+    0.6247059077467677,
+    0.6335238187744178
+   ],
+   "CN": [
+    0.5235484253923028,
+    0.5326253534503227
+   ],
+   "Jaccard": [
+    0.5906667530056768,
+    0.5996460100584947
+   ],
+   "degree": [
+    0.09814586975760323,
+    0.10383399166828552
+   ]
+  },
+  "default_minus": {
+   "AA": {
+    "diff": -0.01102980854324509,
+    "low": -0.02879621835135664,
+    "high": 0.0070592933152021555,
+    "holm_low": -0.033306568240195074,
+    "holm_high": 0.012110341254937516,
+    "p": 0.2744836775483011,
+    "p_holm": 0.8234510326449034,
+    "verdict": "UNDERPOWERED",
+    "n_needed_80": 254135
+   },
+   "RA": {
+    "diff": -0.00900084180534877,
+    "low": -0.028637030801441817,
+    "high": 0.011991948887305997,
+    "holm_low": -0.033306568240195074,
+    "holm_high": 0.0174522437350256,
+    "p": 0.46635576282478347,
+    "p_holm": 0.8341105929380414,
+    "verdict": "UNDERPOWERED",
+    "n_needed_80": 496991
+   },
+   "CN": {
+    "diff": 0.09199421528632168,
+    "low": -0.021617669278421705,
+    "high": 0.11666181009734725,
+    "holm_low": -0.02981199680545659,
+    "holm_high": 0.121297783245915,
+    "p": 0.11325782811459027,
+    "p_holm": 0.4530313124583611,
+    "verdict": "TIE",
+    "n_needed_80": 32802
+   },
+   "Jaccard": {
+    "diff": 0.024951973925618876,
+    "low": -0.025182391158885275,
+    "high": 0.11777774180319012,
+    "holm_low": -0.030887996719117638,
+    "holm_high": 0.15845971205940107,
+    "p": 0.4170552964690207,
+    "p_holm": 0.8341105929380414,
+    "verdict": "UNDERPOWERED",
+    "n_needed_80": 793275
+   },
+   "degree": {
+    "diff": 0.5193507306438732,
+    "low": 0.4965280925554189,
+    "high": 0.547953765460079,
+    "holm_low": 0.48917524660579764,
+    "holm_high": 0.5562034578773553,
+    "p": 0.0013324450366422385,
+    "p_holm": 0.006662225183211193,
+    "verdict": "WIN",
+    "n_needed_80": 233
+   }
+  }
+ }
+}
