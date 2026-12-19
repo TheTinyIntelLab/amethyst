@@ -23,7 +23,7 @@
 
 Amethyst ranks missing graph links by looking for nodes with similar sets of neighbours. If several analogues already link to a candidate, that candidate moves up the list. The graph scorer learns zero parameters and can show which neighbours contributed to a score.
 
-<img src="images/architecture.svg" alt="The quick-start graph shows why node 4 ranks first for node 0. Shared neighbours make node 1 an analogue. Its known link to node 4 supplies the forward vote, and two reverse contributions bring the total score to 2.0." width="100%">
+<img src="images/architecture.svg" alt="A worked prediction shows how squared Jaccard weights become normalized votes and rank node 4 first for node 0 at 2.0. The final panel explains how the official DDI split turns scores into Hits at 20." width="100%">
 
 ## How it works
 
