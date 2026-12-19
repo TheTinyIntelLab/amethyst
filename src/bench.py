@@ -1,8 +1,10 @@
-"""`amethyst bench`: accuracy, latency, memory, scaling and clean-install benchmarks in one run.
+"""`amethyst bench`: accuracy, latency, memory and scaling benchmarks and an installed-package smoke test in one run.
 
 Every timing runs in its own child process with the thread variables set before NumPy loads (`amethyst.bench_cells`).
 Scores come from the code the acceptance stages call; nothing here scores a link by itself. One run writes
 environment.json, results.json, results.csv, summary.md and log.txt.
+
+Exit 1 means a check failed or a cell crashed; exit 2 means a suite asked for by name could not run.
 """
 
 import argparse
@@ -20,7 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
-from amethyst import __version__, acceptance, baselines
+from amethyst import __version__, acceptance, baselines, install_smoke
 from amethyst.bench_cells import FIXTURE_FILE, FIXTURES, MARK, joint_bootstrap, offline_rows
 from amethyst.efficiency import MIN_QUERIES
 from amethyst.paths import IS_CHECKOUT, ROOT
@@ -137,6 +139,7 @@ class Run:
         self.data = str(Path(args.data or os.environ.get("AMETHYST_DATA", "data")).resolve())
         self.rows, self.cells, self.fits, self.offline, self.acceptance_rows, self.steps = [], [], [], [], [], []
         self.graphs, self.errors, self.loads, self.scratch = {}, [], {}, None
+        self.unrunnable = False  # a suite asked for by name could not run
         self.log_file = (self.out / "log.txt").open("w", encoding="utf-8", newline="\n")
         self.threads = args.threads
         self.repeats = 1 if args.quick else args.repeats
@@ -391,23 +394,16 @@ class Run:
     # -------------------------------------------------------------------------------------- install
     def install(self):
         self.log("== install")
-        script = ROOT / "benchmarks" / "install_smoke.py"
-        if not IS_CHECKOUT or not script.is_file():
-            self.add("install", "all", "", "exit code", None, verdict="NOT RUN", note="needs a source checkout")
+        try:
+            self.steps = install_smoke.run(self.log)
+        except install_smoke.Unavailable as reason:
+            self.log(f"  NOT RUN: {reason}")
+            self.add("install", "all", "", "exit code", None, verdict="NOT RUN", note=str(reason))
+            self.unrunnable = self.args.suite == "install"  # `all` may skip a suite; a named one may not
             return
-        report = (self.out / "install.json").resolve()
-        report.unlink(missing_ok=True)
-        done = subprocess.run([sys.executable, str(script), "--json", str(report)], cwd=ROOT, capture_output=True, text=True,
-                              encoding="utf-8", errors="replace")
-        for line in done.stdout.splitlines():
-            self.log("    " + line)
-        if not report.is_file():
-            self.errors.append({"cell": "install", "exit": done.returncode, "reason": done.stderr[-500:]})
-            return
-        self.steps = json.loads(report.read_text(encoding="utf-8"))
         for step in self.steps:
-            self.add("install", step["step"], step["venv"], "exit code", step["exit"], expected=step["expected"],
-                     verdict=step["status"], source="benchmarks/install_smoke.py", note=f"{step['seconds']:.0f} s")
+            self.add("install", step["step"], "", "exit code", step["exit"], expected=step["expected"], verdict=step["status"],
+                     source="amethyst.install_smoke", note=step["note"] or f"{step['seconds']:.1f} s")
 
     # -------------------------------------------------------------------------------------- output
     def finish(self, env, seconds):
@@ -415,7 +411,7 @@ class Run:
             if r["suite"] in ("latency", "memory", "scaling"):
                 r["noisy"] = self.noisy("latency" if r["suite"] == "memory" else r["suite"])
         failed = [r for r in self.rows if r["verdict"] == "FAIL" and r["amended"] in ("", "FAIL")]
-        code = 1 if failed or self.errors else 0
+        code = 1 if failed or self.errors else 2 if self.unrunnable else 0
         with (self.out / "results.csv").open("w", encoding="utf-8", newline="") as f:
             writer = csv.DictWriter(f, FIELDS, lineterminator="\n")
             writer.writeheader()
@@ -548,11 +544,11 @@ def summary(run, env):
     if "scaling" in by:
         lines += _scaling_summary(run, by["scaling"])
     if run.steps:
-        lines += ["## Clean install", "", *_table(["step", "venv", "command", "exit", "expected", "status", "seconds"], [
-            [s["step"], s["venv"], f"`{s['command']}`", s["exit"], s["expected"], s["status"], f"{s['seconds']:.0f}"]
+        lines += ["## Installed-package smoke test", "", *_table(["step", "command", "exit", "expected", "status", "seconds", "note"], [
+            [s["step"], f"`{s['command']}`", s["exit"], s["expected"], s["status"], f"{s['seconds']:.1f}", s["note"]]
             for s in run.steps])]
     elif "install" in by:
-        lines += ["## Clean install", "", f"NOT RUN: {by['install'][0]['note']}", ""]
+        lines += ["## Installed-package smoke test", "", f"NOT RUN: {by['install'][0]['note']}", ""]
     return "\n".join(lines)
 
 
@@ -590,7 +586,7 @@ def main(args):
         return 2
     suites = SUITES if args.suite == "all" else (args.suite,)
     if args.suite == "all" and args.tier == "offline":
-        suites = SUITES[:-1]  # the install suite downloads packages, so the offline tier leaves it out
+        suites = SUITES[:-1]  # `all` at the offline tier leaves the install smoke test out; --suite install runs it
     if "accuracy" in suites:
         if not IS_CHECKOUT:
             print("The archived accuracy suite runs from the source checkout. Use --suite scaling for a data-free benchmark.",
