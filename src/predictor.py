@@ -4,7 +4,7 @@
     lp.score(pairs)            uni/bi: (n, 2); multiplex/typed: (n, 3) = (head, tail, relation)
     lp.rank(head, k=20)        [(tail, score)] sorted by score desc, ties by node id
     lp.explain(head, tail)     Explanation; Σ term.contribution == score
-    lp.add_node / add_edges / remove_edges   exact incremental updates (== a full rebuild)
+    lp.add_node / add_edges / remove_edges   incremental updates; with exact=True (default) == a full rebuild
     lp.memory_bytes(), lp.params (always 0)
 
 Channels: each adjacency the scorer reads is a *channel* with its own kNN index. uni/bi: one channel. multiplex:
@@ -40,6 +40,8 @@ class Channel:
     matrix: sp.csr_matrix      # left adjacency the index and pooling read
     index: analogy.KnnIndex
     sym: bool                  # score = F[h, t] + F[t, h]
+    # sorted index rows that approximate updates may have left out of date; the next exact update recomputes them
+    stale: np.ndarray = field(default_factory=lambda: np.zeros(0, np.int64))
 
 
 @dataclass(frozen=True)
@@ -258,7 +260,8 @@ class LinkPredictor:
             w_den = max(w_total, analogy.FREE_FLOOR)
         else:
             w_den = w_total + analogy.LOCK_EPS
-        evidence = dict(w_plus=w_plus, w=w_den, f=w_plus / w_den, c=w_total / (w_total + 1.0))
+        evidence = dict(w_plus=w_plus, w=w_den, f=w_plus / w_den, c=w_total / (w_total + 1.0),
+                        w_raw=w_total, f_raw=w_plus / w_total if w_total > 0 else 0.5, den=w_den)
         return terms, silent, evidence
 
     def explain(self, head, tail, relation=None, top=None, direction="tail"):
@@ -267,8 +270,21 @@ class LinkPredictor:
         With top=None (the default), terms holds every supporting analogue and their contributions sum to score within
         a relative tolerance of 1e-6 (float32) or 1e-12 (float64). top=n returns only the n largest terms. score is
         still the complete score, so total(), which adds up the returned terms, can be smaller. top does not cut
-        considered_but_silent (retained analogues without the edge) or evidence. The w in each evidence entry is the
-        pooling denominator, which includes the preset's epsilon or, under confidence-weighted pooling, an added 1.
+        considered_but_silent (retained analogues without the edge) or evidence.
+
+        evidence holds one dict per direction, computed over every retained analogue of that direction:
+            w_plus  raw positive weight: the retained weight of analogues that have the edge
+            w_raw   raw retained weight: the sum of all retained weights, nothing added
+            f_raw   raw positive frequency w_plus / w_raw; 0.5 (no evidence either way) when w_raw == 0
+            c       confidence w_raw / (w_raw + 1)
+            den     pooling denominator: w_raw + 1e-9 (eps "lock"), max(w_raw, 1e-300) (eps "free") or
+                    w_raw + 1 (confidence-weighted pooling)
+            w, f    older names kept for compatibility: w is den (not w_raw), f is the vote w_plus / den (not f_raw)
+
+        Each direction adds its vote w_plus / den = f_raw * w_raw / den to score, and a symmetrised relation adds the
+        two votes; this holds within the tolerance above. Mean pooling has den close to w_raw, so the vote is close to
+        f_raw unless w_raw is tiny. Confidence-weighted pooling makes the vote f_raw * c. With w_raw == 0 (no
+        analogue retained) f_raw is 0.5 by convention, while c, the vote and that direction's score are 0.
 
         direction="head" on a relation that is not symmetrised explains from the tail's analogues, so its terms and
         evidence are labelled "t->h"."""
@@ -320,16 +336,20 @@ class LinkPredictor:
                 pad = sp.vstack([pad, sp.csr_matrix((n_left - pad.shape[0], pad.shape[1]))]).tocsr()
             old_matrix = pad
         union = canonical(old_matrix + new_matrix)
+        affected = self._affected(union, touched)
         if exact:
-            rows = self._affected(union, touched)
+            rows = np.union1d(affected, channel.stale)
         else:
             rows = np.unique(np.r_[np.fromiter(touched, dtype=np.int64),
                                    union[list(touched)].indices if new_matrix.shape[0] == new_matrix.shape[1] else []])
+        stale = np.zeros(0, np.int64)
         if regime_flip or (exact and len(rows) > 0.25 * n_left):
             index = build_index(new_matrix, self.config)
         else:
             index = replace_rows(channel.index, new_matrix, rows, self.config)
-        self._channels[key] = Channel(new_matrix, index, channel.sym)
+            if not exact:  # every row that could have changed and was not recomputed, now or earlier
+                stale = np.setdiff1d(np.union1d(channel.stale, affected), rows)
+        self._channels[key] = Channel(new_matrix, index, channel.sym, stale)
         return len(rows)
 
     def _apply(self, edges, add, exact=True, grow=None, new_shapes=None):
@@ -384,6 +404,11 @@ class LinkPredictor:
                 touched_head = set(cols_.tolist()) | self._grown_rows(r, "head")
                 self._update_channel((r, "head"), canonical(newA.T.tocsr()), touched_head, exact)
         self._grown = {}
+        if exact:
+            # relations and head channels this call did not update can still hold rows from an approximate edit
+            for key, channel in list(self._channels.items()):
+                if channel.stale.size:
+                    self._update_channel(key, channel.matrix, set(), exact=True)
         return stats
 
     def _grown_rows(self, relation, direction):
@@ -392,7 +417,9 @@ class LinkPredictor:
     def add_edges(self, edges, exact=True):
         """Insert edges ((m, 2) or (m, 3) with relation ids).
 
-        exact=True matches a full rebuild. exact=False is approximate and can miss affected analogue rows.
+        exact=True matches a full rebuild of the whole predictor: it also repairs rows that earlier approximate calls
+        left out of date, in every relation and direction. exact=False is approximate and can miss affected analogue
+        rows; they stay out of date until the next exact call or rebuild().
         """
         return self._apply(edges, True, exact)
 

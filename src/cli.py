@@ -233,7 +233,10 @@ def cmd_explain_rank(args):
               f"{t.contribution:>13.6g}" + ("  (self)" if t.is_self else ""))
     print(f"{len(e.considered_but_silent)} analogue(s) in the kNN set have no edge to the target (contribute 0)")
     for label, ev in e.evidence.items():
-        print(f"{label}: w+ {ev['w_plus']:.6g}  w {ev['w']:.6g}  f {ev['f']:.6g}  c {ev['c']:.6g}")
+        print(f"{label}: raw positive weight {ev['w_plus']:.6g}  raw weight {ev['w_raw']:.6g}  "
+              f"raw frequency {ev['f_raw']:.6g}  confidence {ev['c']:.6g}")
+        print(f"{' ' * len(label)}  pooling denominator {ev['den']:.6g}  "
+              f"pooled vote (positive weight / denominator) {ev['f']:.6g}")
     return 0
 
 
