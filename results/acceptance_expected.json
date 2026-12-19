@@ -1,0 +1,3200 @@
+{
+ "A1": {
+  "Hits@20 test": {
+   "value": 0.6880342200480939,
+   "source": "_handoff/reference/results/t39u_official_ddi.json",
+   "key": "TUNED_cosmix.test_hits@20_official",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "Hits@20 val": {
+   "value": 0.7155196308310048,
+   "source": "_handoff/reference/results/t39u_official_ddi.json",
+   "key": "TUNED_cosmix.valid_hits@20_official",
+   "tol": 1e-06,
+   "note": ""
+  }
+ },
+ "A2": {
+  "Hits@20 test": {
+   "value": 0.5732157705878387,
+   "source": "_handoff/reference/results/t39u_official_ddi.json",
+   "key": "DEFAULT_J_q2_k50.test_hits@20_official",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "Hits@20 val": {
+   "value": 0.61919708740046,
+   "source": "_handoff/reference/results/t39u_official_ddi.json",
+   "key": "DEFAULT_J_q2_k50.valid_hits@20_official",
+   "tol": 1e-06,
+   "note": ""
+  }
+ },
+ "A3": {
+  "AA Hits@20 test": {
+   "value": 0.1860752571372922,
+   "source": "_handoff/reference/results/t39u_official_ddi.json",
+   "key": "AA.test_hits@20_official",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "CN Hits@20 test": {
+   "value": 0.1772955074949996,
+   "source": "_handoff/reference/results/t39u_official_ddi.json",
+   "key": "CN.test_hits@20_official",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "RA Hits@20 test": {
+   "value": 0.06226730292383642,
+   "source": "_handoff/reference/results/t39u_official_ddi.json",
+   "key": "RA.test_hits@20_official",
+   "tol": 1e-06,
+   "note": ""
+  }
+ },
+ "A4": {
+  "Hits@20": {
+   "value": 0.6822734457520845,
+   "source": "ENGINEERING_SPEC.md \u00a74.1 A4 / HANDOFF \u00a74",
+   "key": "golden t21u jac8k20",
+   "tol": 1e-06,
+   "note": ""
+  }
+ },
+ "A4b": {
+  "Hits@20": {
+   "value": 0.6880342200480939,
+   "source": "_handoff/reference/results/ENGINEERING_SPEC.md \u00a74.1 A4b",
+   "key": "golden t28u cosmix",
+   "tol": 1e-06,
+   "note": ""
+  }
+ },
+ "A5": {
+  "auroc": {
+   "value": 0.8914892653353678,
+   "source": "_handoff/reference/results/t35u_robust_lock.json",
+   "key": "huri.point.DEFAULT.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "hits20": {
+   "value": 0.3279383429672447,
+   "source": "_handoff/reference/results/t35u_robust_lock.json",
+   "key": "huri.point.DEFAULT.hits20",
+   "tol": 1e-06,
+   "note": ""
+  }
+ },
+ "A6": {
+  "auroc": {
+   "value": 0.9604243223036575,
+   "source": "_handoff/reference/results/t35u_robust_lock.json",
+   "key": "twosides.point.DEFAULT.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "hits50": {
+   "value": 0.5340264650283554,
+   "source": "_handoff/reference/results/t35u_robust_lock.json",
+   "key": "twosides.point.DEFAULT.hits50",
+   "tol": 1e-06,
+   "note": ""
+  }
+ },
+ "A7": {
+  "hits20": {
+   "value": 0.4796190476190476,
+   "source": "_handoff/reference/results/t35u_robust_lock.json",
+   "key": "disgenet.point.DEFAULT.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "auroc": {
+   "value": 0.825616761904762,
+   "source": "_handoff/reference/results/t35u_robust_lock.json",
+   "key": "disgenet.point.DEFAULT.auroc",
+   "tol": 1e-06,
+   "note": ""
+  }
+ },
+ "A8": {
+  "hits20": {
+   "value": 0.4113971507123219,
+   "source": "_handoff/reference/results/t35u_robust_lock.json",
+   "key": "mirtar.point.DEFAULT.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "auroc": {
+   "value": 0.9403412463554942,
+   "source": "_handoff/reference/results/t35u_robust_lock.json",
+   "key": "mirtar.point.DEFAULT.auroc",
+   "tol": 1e-06,
+   "note": ""
+  }
+ },
+ "A9": {
+  "auroc": {
+   "value": 0.9794733684237011,
+   "source": "_handoff/reference/results/t35u_robust_lock.json",
+   "key": "drugbank.point.DEFAULT.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "mrr": {
+   "value": 0.8104339042478154,
+   "source": "_handoff/reference/results/t35u_robust_lock.json",
+   "key": "drugbank.point.DEFAULT.mrr",
+   "tol": 1e-06,
+   "note": ""
+  }
+ },
+ "A10": {
+  "auroc": {
+   "value": 0.8990286222222222,
+   "source": "_handoff/reference/results/t35u_fix_bip_lock.json",
+   "key": "disgenet.point.B1.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "hits20": {
+   "value": 0.46514285714285714,
+   "source": "_handoff/reference/results/t35u_fix_bip_lock.json",
+   "key": "disgenet.point.B1.hits20",
+   "tol": 1e-06,
+   "note": ""
+  }
+ },
+ "A10b": {
+  "auroc": {
+   "value": 0.9662522434874911,
+   "source": "_handoff/reference/results/t35u_fix_bip_lock.json",
+   "key": "mirtar.point.B1.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "hits20": {
+   "value": 0.4245938515371157,
+   "source": "_handoff/reference/results/t35u_fix_bip_lock.json",
+   "key": "mirtar.point.B1.hits20",
+   "tol": 1e-06,
+   "note": ""
+  }
+ },
+ "A11": {
+  "hits20": {
+   "value": 0.5078095238095238,
+   "source": "_handoff/reference/results/t36u_confw_test.json",
+   "key": "disgenet.point.CW.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "auroc": {
+   "value": 0.8989791927437643,
+   "source": "_handoff/reference/results/t36u_confw_test.json",
+   "key": "disgenet.point.CW.auroc",
+   "tol": 1e-06,
+   "note": ""
+  }
+ },
+ "A11b": {
+  "hits20": {
+   "value": 0.4708822794301425,
+   "source": "_handoff/reference/results/t36u_confw_test.json",
+   "key": "mirtar.point.CW.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "auroc": {
+   "value": 0.9630885345396968,
+   "source": "_handoff/reference/results/t36u_confw_test.json",
+   "key": "mirtar.point.CW.auroc",
+   "tol": 1e-06,
+   "note": ""
+  }
+ },
+ "A12": {
+  "MRR": {
+   "value": 0.749614953994751,
+   "source": "_handoff/reference/results/t39u_official_biokg_test_slice.json",
+   "key": "point.DEFAULT_sym.mrr_official",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "MRR no-sym": {
+   "value": 0.7395941019058228,
+   "source": "_handoff/reference/results/t39u_official_biokg_test_slice.json",
+   "key": "point.DEFAULT.mrr_official",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "symmetric relations": {
+   "value": 41.0,
+   "source": "_handoff/reference/results/t39u_official_biokg_test_slice.json",
+   "key": "n_sym",
+   "tol": 0,
+   "note": ""
+  }
+ },
+ "A13": {
+  "AA MRR": {
+   "value": 0.685637354850769,
+   "source": "_handoff/reference/results/t39u_official_biokg_test_slice.json",
+   "key": "point.AA.mrr_official",
+   "tol": 1e-06,
+   "note": ""
+  }
+ },
+ "A14": {
+  "MRR": {
+   "value": 0.8035962581634521,
+   "source": "_handoff/reference/results/t39u_official_biokg_test_all.json",
+   "key": "point.DEFAULT_sym.mrr_official",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "hits@1": {
+   "value": 0.7409559488296509,
+   "source": "_handoff/reference/results/t39u_official_biokg_test_all.json",
+   "key": "point.DEFAULT_sym.hits@1",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "hits@3": {
+   "value": 0.845020592212677,
+   "source": "_handoff/reference/results/t39u_official_biokg_test_all.json",
+   "key": "point.DEFAULT_sym.hits@3",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "hits@10": {
+   "value": 0.9207189679145813,
+   "source": "_handoff/reference/results/t39u_official_biokg_test_all.json",
+   "key": "point.DEFAULT_sym.hits@10",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "MRR no-sym": {
+   "value": 0.7874358296394348,
+   "source": "_handoff/reference/results/t39u_official_biokg_test_all.json",
+   "key": "point.DEFAULT.mrr_official",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "queries": {
+   "value": 325740.0,
+   "source": "_handoff/reference/results/t39u_official_biokg_test_all.json",
+   "key": "n_queries",
+   "tol": 0,
+   "note": ""
+  },
+  "symmetric relations": {
+   "value": 46.0,
+   "source": "_handoff/reference/results/t39u_official_biokg_test_all.json",
+   "key": "n_sym",
+   "tol": 0,
+   "note": ""
+  },
+  "MRR valid": {
+   "value": 0.8052163124084473,
+   "source": "_handoff/reference/results/t39u_official_biokg_valid_all.json",
+   "key": "point.DEFAULT_sym.mrr_official",
+   "tol": 1e-06,
+   "note": ""
+  }
+ },
+ "A15": {
+  "AA MRR": {
+   "value": 0.6144073605537415,
+   "source": "_handoff/reference/results/t39u_official_biokg_test_all.json",
+   "key": "point.AA.mrr_official",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "RA MRR": {
+   "value": 0.6831057071685791,
+   "source": "_handoff/reference/results/t39u_official_biokg_test_all.json",
+   "key": "point.RA.mrr_official",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "CN MRR": {
+   "value": 0.593745231628418,
+   "source": "_handoff/reference/results/t39u_official_biokg_test_all.json",
+   "key": "point.CN.mrr_official",
+   "tol": 1e-06,
+   "note": ""
+  }
+ },
+ "A16": {
+  "huri DEFAULT auroc mean s1-5": {
+   "value": 0.8894103036445513,
+   "source": "_handoff/reference/results/t39u_stab_analysis.json",
+   "key": "huri.mean_sd.DEFAULT.auroc[0]",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "huri DEFAULT auroc sd s1-5": {
+   "value": 0.0027354178942855314,
+   "source": "_handoff/reference/results/t39u_stab_analysis.json",
+   "key": "huri.mean_sd.DEFAULT.auroc[1]",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "huri DEFAULT auroc s0": {
+   "value": 0.8914892653353678,
+   "source": "_handoff/reference/results/t39u_stab_huri.json",
+   "key": "0.DEFAULT.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "huri DEFAULT auroc s1": {
+   "value": 0.8883545427883026,
+   "source": "_handoff/reference/results/t39u_stab_huri.json",
+   "key": "1.DEFAULT.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "huri DEFAULT auroc s2": {
+   "value": 0.8911521415498161,
+   "source": "_handoff/reference/results/t39u_stab_huri.json",
+   "key": "2.DEFAULT.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "huri DEFAULT auroc s3": {
+   "value": 0.8901092734285958,
+   "source": "_handoff/reference/results/t39u_stab_huri.json",
+   "key": "3.DEFAULT.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "huri DEFAULT auroc s4": {
+   "value": 0.8852296806144913,
+   "source": "_handoff/reference/results/t39u_stab_huri.json",
+   "key": "4.DEFAULT.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "huri DEFAULT auroc s5": {
+   "value": 0.8922058798415508,
+   "source": "_handoff/reference/results/t39u_stab_huri.json",
+   "key": "5.DEFAULT.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "huri AA auroc mean s1-5": {
+   "value": 0.7713602993751879,
+   "source": "_handoff/reference/results/t39u_stab_analysis.json",
+   "key": "huri.mean_sd.AA.auroc[0]",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "huri AA auroc sd s1-5": {
+   "value": 0.0018821973523315914,
+   "source": "_handoff/reference/results/t39u_stab_analysis.json",
+   "key": "huri.mean_sd.AA.auroc[1]",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "huri AA auroc s0": {
+   "value": 0.7648275734052071,
+   "source": "_handoff/reference/results/t39u_stab_huri.json",
+   "key": "0.AA.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "huri AA auroc s1": {
+   "value": 0.7736830795846465,
+   "source": "_handoff/reference/results/t39u_stab_huri.json",
+   "key": "1.AA.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "huri AA auroc s2": {
+   "value": 0.7691143855272293,
+   "source": "_handoff/reference/results/t39u_stab_huri.json",
+   "key": "2.AA.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "huri AA auroc s3": {
+   "value": 0.7727692279134692,
+   "source": "_handoff/reference/results/t39u_stab_huri.json",
+   "key": "3.AA.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "huri AA auroc s4": {
+   "value": 0.7711841283630517,
+   "source": "_handoff/reference/results/t39u_stab_huri.json",
+   "key": "4.AA.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "huri AA auroc s5": {
+   "value": 0.7700506754875428,
+   "source": "_handoff/reference/results/t39u_stab_huri.json",
+   "key": "5.AA.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "twosides DEFAULT auroc mean s1-5": {
+   "value": 0.9613653388094588,
+   "source": "_handoff/reference/results/t39u_stab_analysis.json",
+   "key": "twosides.mean_sd.DEFAULT.auroc[0]",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "twosides DEFAULT auroc sd s1-5": {
+   "value": 0.0021491360197684415,
+   "source": "_handoff/reference/results/t39u_stab_analysis.json",
+   "key": "twosides.mean_sd.DEFAULT.auroc[1]",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "twosides DEFAULT auroc s0": {
+   "value": 0.9604243223036575,
+   "source": "_handoff/reference/results/t39u_stab_twosides.json",
+   "key": "0.DEFAULT.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "twosides DEFAULT auroc s1": {
+   "value": 0.9642485276361299,
+   "source": "_handoff/reference/results/t39u_stab_twosides.json",
+   "key": "1.DEFAULT.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "twosides DEFAULT auroc s2": {
+   "value": 0.9600819850478585,
+   "source": "_handoff/reference/results/t39u_stab_twosides.json",
+   "key": "2.DEFAULT.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "twosides DEFAULT auroc s3": {
+   "value": 0.9605254511589717,
+   "source": "_handoff/reference/results/t39u_stab_twosides.json",
+   "key": "3.DEFAULT.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "twosides DEFAULT auroc s4": {
+   "value": 0.9629245913056184,
+   "source": "_handoff/reference/results/t39u_stab_twosides.json",
+   "key": "4.DEFAULT.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "twosides DEFAULT auroc s5": {
+   "value": 0.959046138898716,
+   "source": "_handoff/reference/results/t39u_stab_twosides.json",
+   "key": "5.DEFAULT.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "twosides AA auroc mean s1-5": {
+   "value": 0.917046705887351,
+   "source": "_handoff/reference/results/t39u_stab_analysis.json",
+   "key": "twosides.mean_sd.AA.auroc[0]",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "twosides AA auroc sd s1-5": {
+   "value": 0.0018555162480134834,
+   "source": "_handoff/reference/results/t39u_stab_analysis.json",
+   "key": "twosides.mean_sd.AA.auroc[1]",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "twosides AA auroc s0": {
+   "value": 0.9178263629068729,
+   "source": "_handoff/reference/results/t39u_stab_twosides.json",
+   "key": "0.AA.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "twosides AA auroc s1": {
+   "value": 0.9195424564504685,
+   "source": "_handoff/reference/results/t39u_stab_twosides.json",
+   "key": "1.AA.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "twosides AA auroc s2": {
+   "value": 0.9165110028750454,
+   "source": "_handoff/reference/results/t39u_stab_twosides.json",
+   "key": "2.AA.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "twosides AA auroc s3": {
+   "value": 0.9147536458203052,
+   "source": "_handoff/reference/results/t39u_stab_twosides.json",
+   "key": "3.AA.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "twosides AA auroc s4": {
+   "value": 0.9181987172080653,
+   "source": "_handoff/reference/results/t39u_stab_twosides.json",
+   "key": "4.AA.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "twosides AA auroc s5": {
+   "value": 0.9162277070828713,
+   "source": "_handoff/reference/results/t39u_stab_twosides.json",
+   "key": "5.AA.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "disgenet DEFAULT hits20 mean s1-5": {
+   "value": 0.5270095238095239,
+   "source": "_handoff/reference/results/t39u_stab_analysis.json",
+   "key": "disgenet.mean_sd.DEFAULT.hits20[0]",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "disgenet DEFAULT hits20 sd s1-5": {
+   "value": 0.026178664002954627,
+   "source": "_handoff/reference/results/t39u_stab_analysis.json",
+   "key": "disgenet.mean_sd.DEFAULT.hits20[1]",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "disgenet DEFAULT hits20 s0": {
+   "value": 0.4796190476190476,
+   "source": "_handoff/reference/results/t39u_stab_disgenet.json",
+   "key": "0.DEFAULT.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "disgenet DEFAULT hits20 s1": {
+   "value": 0.5043809523809524,
+   "source": "_handoff/reference/results/t39u_stab_disgenet.json",
+   "key": "1.DEFAULT.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "disgenet DEFAULT hits20 s2": {
+   "value": 0.4956190476190476,
+   "source": "_handoff/reference/results/t39u_stab_disgenet.json",
+   "key": "2.DEFAULT.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "disgenet DEFAULT hits20 s3": {
+   "value": 0.532952380952381,
+   "source": "_handoff/reference/results/t39u_stab_disgenet.json",
+   "key": "3.DEFAULT.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "disgenet DEFAULT hits20 s4": {
+   "value": 0.5459047619047619,
+   "source": "_handoff/reference/results/t39u_stab_disgenet.json",
+   "key": "4.DEFAULT.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "disgenet DEFAULT hits20 s5": {
+   "value": 0.5561904761904762,
+   "source": "_handoff/reference/results/t39u_stab_disgenet.json",
+   "key": "5.DEFAULT.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "disgenet AA hits20 mean s1-5": {
+   "value": 0.42796190476190477,
+   "source": "_handoff/reference/results/t39u_stab_analysis.json",
+   "key": "disgenet.mean_sd.AA.hits20[0]",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "disgenet AA hits20 sd s1-5": {
+   "value": 0.020989750225109207,
+   "source": "_handoff/reference/results/t39u_stab_analysis.json",
+   "key": "disgenet.mean_sd.AA.hits20[1]",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "disgenet AA hits20 s0": {
+   "value": 0.4038095238095238,
+   "source": "_handoff/reference/results/t39u_stab_disgenet.json",
+   "key": "0.AA.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "disgenet AA hits20 s1": {
+   "value": 0.4053333333333333,
+   "source": "_handoff/reference/results/t39u_stab_disgenet.json",
+   "key": "1.AA.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "disgenet AA hits20 s2": {
+   "value": 0.4540952380952381,
+   "source": "_handoff/reference/results/t39u_stab_disgenet.json",
+   "key": "2.AA.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "disgenet AA hits20 s3": {
+   "value": 0.4137142857142857,
+   "source": "_handoff/reference/results/t39u_stab_disgenet.json",
+   "key": "3.AA.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "disgenet AA hits20 s4": {
+   "value": 0.44571428571428573,
+   "source": "_handoff/reference/results/t39u_stab_disgenet.json",
+   "key": "4.AA.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "disgenet AA hits20 s5": {
+   "value": 0.42095238095238097,
+   "source": "_handoff/reference/results/t39u_stab_disgenet.json",
+   "key": "5.AA.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "mirtar DEFAULT hits20 mean s1-5": {
+   "value": 0.4348912771807048,
+   "source": "_handoff/reference/results/t39u_stab_analysis.json",
+   "key": "mirtar.mean_sd.DEFAULT.hits20[0]",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "mirtar DEFAULT hits20 sd s1-5": {
+   "value": 0.018967145310110716,
+   "source": "_handoff/reference/results/t39u_stab_analysis.json",
+   "key": "mirtar.mean_sd.DEFAULT.hits20[1]",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "mirtar DEFAULT hits20 s0": {
+   "value": 0.4113971507123219,
+   "source": "_handoff/reference/results/t39u_stab_mirtar.json",
+   "key": "0.DEFAULT.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "mirtar DEFAULT hits20 s1": {
+   "value": 0.40569857535616094,
+   "source": "_handoff/reference/results/t39u_stab_mirtar.json",
+   "key": "1.DEFAULT.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "mirtar DEFAULT hits20 s2": {
+   "value": 0.4401399650087478,
+   "source": "_handoff/reference/results/t39u_stab_mirtar.json",
+   "key": "2.DEFAULT.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "mirtar DEFAULT hits20 s3": {
+   "value": 0.45293676580854786,
+   "source": "_handoff/reference/results/t39u_stab_mirtar.json",
+   "key": "3.DEFAULT.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "mirtar DEFAULT hits20 s4": {
+   "value": 0.44823794051487126,
+   "source": "_handoff/reference/results/t39u_stab_mirtar.json",
+   "key": "4.DEFAULT.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "mirtar DEFAULT hits20 s5": {
+   "value": 0.4274431392151962,
+   "source": "_handoff/reference/results/t39u_stab_mirtar.json",
+   "key": "5.DEFAULT.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "mirtar AA hits20 mean s1-5": {
+   "value": 0.09811547113221696,
+   "source": "_handoff/reference/results/t39u_stab_analysis.json",
+   "key": "mirtar.mean_sd.AA.hits20[0]",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "mirtar AA hits20 sd s1-5": {
+   "value": 0.009199697141569388,
+   "source": "_handoff/reference/results/t39u_stab_analysis.json",
+   "key": "mirtar.mean_sd.AA.hits20[1]",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "mirtar AA hits20 s0": {
+   "value": 0.09142714321419645,
+   "source": "_handoff/reference/results/t39u_stab_mirtar.json",
+   "key": "0.AA.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "mirtar AA hits20 s1": {
+   "value": 0.11052236940764809,
+   "source": "_handoff/reference/results/t39u_stab_mirtar.json",
+   "key": "1.AA.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "mirtar AA hits20 s2": {
+   "value": 0.0957760559860035,
+   "source": "_handoff/reference/results/t39u_stab_mirtar.json",
+   "key": "2.AA.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "mirtar AA hits20 s3": {
+   "value": 0.094976255936016,
+   "source": "_handoff/reference/results/t39u_stab_mirtar.json",
+   "key": "3.AA.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "mirtar AA hits20 s4": {
+   "value": 0.1031742064483879,
+   "source": "_handoff/reference/results/t39u_stab_mirtar.json",
+   "key": "4.AA.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "mirtar AA hits20 s5": {
+   "value": 0.08612846788302925,
+   "source": "_handoff/reference/results/t39u_stab_mirtar.json",
+   "key": "5.AA.hits20",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "drugbank DEFAULT auroc mean s1-5": {
+   "value": 0.979014256322255,
+   "source": "_handoff/reference/results/t39u_stab_analysis.json",
+   "key": "drugbank.mean_sd.DEFAULT.auroc[0]",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "drugbank DEFAULT auroc sd s1-5": {
+   "value": 0.0005058936051485064,
+   "source": "_handoff/reference/results/t39u_stab_analysis.json",
+   "key": "drugbank.mean_sd.DEFAULT.auroc[1]",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "drugbank DEFAULT auroc s0": {
+   "value": 0.9794733684237011,
+   "source": "_handoff/reference/results/t39u_stab_drugbank.json",
+   "key": "0.DEFAULT.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "drugbank DEFAULT auroc s1": {
+   "value": 0.9790317264414657,
+   "source": "_handoff/reference/results/t39u_stab_drugbank.json",
+   "key": "1.DEFAULT.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "drugbank DEFAULT auroc s2": {
+   "value": 0.9787365947050582,
+   "source": "_handoff/reference/results/t39u_stab_drugbank.json",
+   "key": "2.DEFAULT.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "drugbank DEFAULT auroc s3": {
+   "value": 0.9798761672046684,
+   "source": "_handoff/reference/results/t39u_stab_drugbank.json",
+   "key": "3.DEFAULT.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "drugbank DEFAULT auroc s4": {
+   "value": 0.9788191999905046,
+   "source": "_handoff/reference/results/t39u_stab_drugbank.json",
+   "key": "4.DEFAULT.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "drugbank DEFAULT auroc s5": {
+   "value": 0.9786075932695781,
+   "source": "_handoff/reference/results/t39u_stab_drugbank.json",
+   "key": "5.DEFAULT.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "drugbank AA auroc mean s1-5": {
+   "value": 0.8298146068060156,
+   "source": "_handoff/reference/results/t39u_stab_analysis.json",
+   "key": "drugbank.mean_sd.AA.auroc[0]",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "drugbank AA auroc sd s1-5": {
+   "value": 0.001531231817689691,
+   "source": "_handoff/reference/results/t39u_stab_analysis.json",
+   "key": "drugbank.mean_sd.AA.auroc[1]",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "drugbank AA auroc s0": {
+   "value": 0.8309367712978079,
+   "source": "_handoff/reference/results/t39u_stab_drugbank.json",
+   "key": "0.AA.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "drugbank AA auroc s1": {
+   "value": 0.8305438720724095,
+   "source": "_handoff/reference/results/t39u_stab_drugbank.json",
+   "key": "1.AA.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "drugbank AA auroc s2": {
+   "value": 0.831172045915772,
+   "source": "_handoff/reference/results/t39u_stab_drugbank.json",
+   "key": "2.AA.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "drugbank AA auroc s3": {
+   "value": 0.8310394791993121,
+   "source": "_handoff/reference/results/t39u_stab_drugbank.json",
+   "key": "3.AA.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "drugbank AA auroc s4": {
+   "value": 0.8282603861886342,
+   "source": "_handoff/reference/results/t39u_stab_drugbank.json",
+   "key": "4.AA.auroc",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "drugbank AA auroc s5": {
+   "value": 0.82805725065395,
+   "source": "_handoff/reference/results/t39u_stab_drugbank.json",
+   "key": "5.AA.auroc",
+   "tol": 1e-06,
+   "note": ""
+  }
+ },
+ "A17": {
+  "legacy-huri AUROC": {
+   "value": 0.8915288553279798,
+   "source": "_handoff/reference/results/t35u_robust_lock.json",
+   "key": "huri.point.TUNED.auroc",
+   "tol": 1e-06,
+   "note": "locked t31u: 0.8915 (4 dp)"
+  },
+  "legacy-twosides AUROC": {
+   "value": 0.9630236257176198,
+   "source": "_handoff/reference/results/t35u_robust_lock.json",
+   "key": "twosides.point.TUNED.auroc",
+   "tol": 1e-06,
+   "note": "locked t30u: 0.9630"
+  },
+  "legacy-twosides H@50": {
+   "value": 0.5393824826717076,
+   "source": "_handoff/reference/results/t35u_robust_lock.json",
+   "key": "twosides.point.TUNED.hits50",
+   "tol": 1e-06,
+   "note": "locked t30u: 0.5394"
+  },
+  "legacy-disgenet H@20": {
+   "value": 0.48533333333333334,
+   "source": "_handoff/reference/results/t35u_robust_lock.json",
+   "key": "disgenet.point.TUNED.hits20",
+   "tol": 1e-06,
+   "note": "locked t32u: 0.4853"
+  },
+  "legacy-disgenet AUROC": {
+   "value": 0.8256654077097507,
+   "source": "_handoff/reference/results/t35u_robust_lock.json",
+   "key": "disgenet.point.TUNED.auroc",
+   "tol": 1e-06,
+   "note": "locked t32u: 0.8257"
+  },
+  "legacy-mirtar H@20": {
+   "value": 0.45028742814296424,
+   "source": "_handoff/reference/results/t35u_robust_lock.json",
+   "key": "mirtar.point.TUNED.hits20",
+   "tol": 1e-06,
+   "note": "locked t32u: 0.4503"
+  },
+  "legacy-mirtar H@20 eps-free": {
+   "value": 0.30192451887028243,
+   "source": "_handoff/reference/results/t35u_precision_audit.json",
+   "key": "mirtar.test.f64_pure.hits20",
+   "tol": 1e-06,
+   "note": "spec: 0.3019"
+  },
+  "legacy-drugbank AUROC": {
+   "value": 0.980751725866089,
+   "source": "_handoff/reference/results/t35u_robust_lock.json",
+   "key": "drugbank.point.TUNED.auroc",
+   "tol": 1e-06,
+   "note": "locked t33u: 0.9808"
+  },
+  "legacy-drugbank MRR (t33u rank rule)": {
+   "value": 0.8109,
+   "source": "_handoff/reference/results/t33u_drugbank_lock.json",
+   "key": "mrr_analogy",
+   "tol": 5e-05,
+   "note": "stored rounded to 4 dp; t33u rank = 1 + #(neg >= pos)"
+  },
+  "legacy-biokg slice MRR": {
+   "value": 0.7431554794311523,
+   "source": "_handoff/reference/results/t39u_official_biokg_test_slice.json",
+   "key": "point.TUNED_q4k50.mrr_official",
+   "tol": 1e-06,
+   "note": "t34u lock file says 0.7428; spec: accept 0.743155"
+  }
+ },
+ "D1": {
+  "AA val Hits@50": {
+   "value": 0.6300512615671393,
+   "source": "_handoff/reference/results/t23u_collab_free.txt",
+   "key": "COLLAB_FREE_DONE.AA.val",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "Jaccard val Hits@50": {
+   "value": 0.5937687237866986,
+   "source": "_handoff/reference/results/t23u_collab_free.txt",
+   "key": "COLLAB_FREE_DONE.Jaccard.val",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "ANA val Hits@50 (approx)": {
+   "value": 0.6033,
+   "source": "_handoff/reference/results/t23u_collab_tiny.txt",
+   "key": "ANAjac sub-val",
+   "tol": 5e-05,
+   "note": "stored to 4 dp. The locked ordering is tested separately."
+  }
+ },
+ "D2": {
+  "C2 test Hits@50": {
+   "value": 0.6265621964644176,
+   "source": "_handoff/reference/results/t35u_fix_collab_lock.json",
+   "key": "point.C2",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "AA test Hits@50": {
+   "value": 0.6305985451876794,
+   "source": "_handoff/reference/results/t35u_fix_collab_lock.json",
+   "key": "point.AA",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "C2 minus AA": {
+   "value": -0.004036348723261887,
+   "source": "_handoff/reference/results/t35u_fix_collab_lock.json",
+   "key": "tests.C2_vs_AA.diff",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "CI upper": {
+   "value": -0.0018347039651190398,
+   "source": "_handoff/reference/results/t35u_fix_collab_lock.json",
+   "key": "tests.C2_vs_AA.ci[1]",
+   "tol": 1e-06,
+   "note": ""
+  }
+ },
+ "D3": {
+  "legacy-mirtar eps-free H@20": {
+   "value": 0.30192451887028243,
+   "source": "_handoff/reference/results/t35u_precision_audit.json",
+   "key": "mirtar.test.f64_pure.hits20",
+   "tol": 0.005,
+   "note": ""
+  }
+ },
+ "D4": {
+  "RAND tuned minus AA MRR": {
+   "value": -0.04697372772746003,
+   "source": "_handoff/reference/results/t36u_hardneg2_analysis_test.json",
+   "key": "tests.disgenet|RAND|TUNED_vs_AA.diff",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "DEG tuned minus AA MRR": {
+   "value": -0.027733550909778592,
+   "source": "_handoff/reference/results/t36u_hardneg2_analysis_test.json",
+   "key": "tests.disgenet|DEG|TUNED_vs_AA.diff",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "STRUCT tuned minus AA MRR": {
+   "value": -0.012327812001142382,
+   "source": "_handoff/reference/results/t36u_hardneg2_analysis_test.json",
+   "key": "tests.disgenet|STRUCT|TUNED_vs_AA.diff",
+   "tol": 1e-06,
+   "note": ""
+  }
+ },
+ "D5": {
+  "joint-bootstrap diff": {
+   "value": -0.0071845120821440985,
+   "source": "_handoff/reference/results/t39u_ddi_boot.json",
+   "key": "paired_cosmix_minus_jac8k20_joint.diff",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "CI low": {
+   "value": -0.07032264830810032,
+   "source": "_handoff/reference/results/t39u_ddi_boot.json",
+   "key": "paired_cosmix_minus_jac8k20_joint.ci95[0]",
+   "tol": 1e-06,
+   "note": ""
+  },
+  "CI high": {
+   "value": 0.029717804463289088,
+   "source": "_handoff/reference/results/t39u_ddi_boot.json",
+   "key": "paired_cosmix_minus_jac8k20_joint.ci95[1]",
+   "tol": 1e-06,
+   "note": ""
+  }
+ },
+ "B-TDC2": {
+  "caco2_wang TINY4_ana_lwr_mapl_desc mean s1-5": {
+   "value": 0.429408013165652,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "caco2_wang.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "caco2_wang s1": {
+   "value": 0.443491,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "caco2_wang.seeds[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "caco2_wang s2": {
+   "value": 0.427534,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "caco2_wang.seeds[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "caco2_wang s3": {
+   "value": 0.413972,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "caco2_wang.seeds[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "caco2_wang s4": {
+   "value": 0.431092,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "caco2_wang.seeds[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "caco2_wang s5": {
+   "value": 0.430951,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "caco2_wang.seeds[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "hia_hou ENS_rev4fp_q8 mean s1-5": {
+   "value": 0.9786008230452674,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "hia_hou.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "hia_hou s1": {
+   "value": 0.976132,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "hia_hou.seeds[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "hia_hou s2": {
+   "value": 0.980658,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "hia_hou.seeds[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "hia_hou s3": {
+   "value": 0.979835,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "hia_hou.seeds[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "hia_hou s4": {
+   "value": 0.977778,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "hia_hou.seeds[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "hia_hou s5": {
+   "value": 0.978601,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "hia_hou.seeds[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "pgp_broccatelli TINY4_ana_lwr_mapl_desc mean s1-5": {
+   "value": 0.9202346041055719,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "pgp_broccatelli.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "pgp_broccatelli s1": {
+   "value": 0.922621,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "pgp_broccatelli.seeds[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "pgp_broccatelli s2": {
+   "value": 0.920421,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "pgp_broccatelli.seeds[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "pgp_broccatelli s3": {
+   "value": 0.917689,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "pgp_broccatelli.seeds[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "pgp_broccatelli s4": {
+   "value": 0.919222,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "pgp_broccatelli.seeds[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "pgp_broccatelli s5": {
+   "value": 0.921221,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "pgp_broccatelli.seeds[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "bioavailability_ma TINY4_ana_lwr_mapl_desc mean s1-5": {
+   "value": 0.6958430329231793,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "bioavailability_ma.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "bioavailability_ma s1": {
+   "value": 0.674094,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "bioavailability_ma.seeds[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "bioavailability_ma s2": {
+   "value": 0.707017,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "bioavailability_ma.seeds[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "bioavailability_ma s3": {
+   "value": 0.675424,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "bioavailability_ma.seeds[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "bioavailability_ma s4": {
+   "value": 0.72697,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "bioavailability_ma.seeds[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "bioavailability_ma s5": {
+   "value": 0.69571,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "bioavailability_ma.seeds[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "lipophilicity_astrazeneca TINY4_ana_lwr_mapl_desc mean s1-5": {
+   "value": 0.7096911578878229,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "lipophilicity_astrazeneca.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "lipophilicity_astrazeneca s1": {
+   "value": 0.706555,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "lipophilicity_astrazeneca.seeds[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "lipophilicity_astrazeneca s2": {
+   "value": 0.706885,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "lipophilicity_astrazeneca.seeds[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "lipophilicity_astrazeneca s3": {
+   "value": 0.715936,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "lipophilicity_astrazeneca.seeds[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "lipophilicity_astrazeneca s4": {
+   "value": 0.711369,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "lipophilicity_astrazeneca.seeds[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "lipophilicity_astrazeneca s5": {
+   "value": 0.70771,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "lipophilicity_astrazeneca.seeds[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "solubility_aqsoldb TINY4_ana_lwr_mapl_desc mean s1-5": {
+   "value": 1.0440902530389515,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "solubility_aqsoldb.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "solubility_aqsoldb s1": {
+   "value": 1.069016,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "solubility_aqsoldb.seeds[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "solubility_aqsoldb s2": {
+   "value": 1.074878,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "solubility_aqsoldb.seeds[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "solubility_aqsoldb s3": {
+   "value": 1.055953,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "solubility_aqsoldb.seeds[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "solubility_aqsoldb s4": {
+   "value": 1.030386,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "solubility_aqsoldb.seeds[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "solubility_aqsoldb s5": {
+   "value": 0.990219,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "solubility_aqsoldb.seeds[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "bbb_martins TINY4_ana_lwr_mapl_desc mean s1-5": {
+   "value": 0.9074343339587243,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "bbb_martins.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "bbb_martins s1": {
+   "value": 0.907129,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "bbb_martins.seeds[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "bbb_martins s2": {
+   "value": 0.902165,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "bbb_martins.seeds[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "bbb_martins s3": {
+   "value": 0.913071,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "bbb_martins.seeds[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "bbb_martins s4": {
+   "value": 0.909045,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "bbb_martins.seeds[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "bbb_martins s5": {
+   "value": 0.905761,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "bbb_martins.seeds[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ppbr_az TINY4_ana_lwr_mapl_desc mean s1-5": {
+   "value": 9.05323408123419,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "ppbr_az.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "ppbr_az s1": {
+   "value": 9.07903,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "ppbr_az.seeds[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ppbr_az s2": {
+   "value": 9.194668,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "ppbr_az.seeds[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ppbr_az s3": {
+   "value": 8.960279,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "ppbr_az.seeds[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ppbr_az s4": {
+   "value": 9.077118,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "ppbr_az.seeds[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ppbr_az s5": {
+   "value": 8.955077,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "ppbr_az.seeds[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "vdss_lombardo MULTI_avg4_q8 mean s1-5": {
+   "value": 0.583467792870218,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "vdss_lombardo.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "vdss_lombardo s1": {
+   "value": 0.592544,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "vdss_lombardo.seeds[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "vdss_lombardo s2": {
+   "value": 0.592261,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "vdss_lombardo.seeds[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "vdss_lombardo s3": {
+   "value": 0.59397,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "vdss_lombardo.seeds[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "vdss_lombardo s4": {
+   "value": 0.563704,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "vdss_lombardo.seeds[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "vdss_lombardo s5": {
+   "value": 0.57486,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "vdss_lombardo.seeds[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2c9_veith TINY4_ana_lwr_mapl_desc mean s1-5": {
+   "value": 0.7492613728166699,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp2c9_veith.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "cyp2c9_veith s1": {
+   "value": 0.748419,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp2c9_veith.seeds[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2c9_veith s2": {
+   "value": 0.753854,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp2c9_veith.seeds[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2c9_veith s3": {
+   "value": 0.747077,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp2c9_veith.seeds[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2c9_veith s4": {
+   "value": 0.748708,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp2c9_veith.seeds[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2c9_veith s5": {
+   "value": 0.748249,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp2c9_veith.seeds[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2d6_veith TINY4_ana_lwr_mapl_desc mean s1-5": {
+   "value": 0.6476105914610704,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp2d6_veith.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "cyp2d6_veith s1": {
+   "value": 0.648147,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp2d6_veith.seeds[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2d6_veith s2": {
+   "value": 0.645627,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp2d6_veith.seeds[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2d6_veith s3": {
+   "value": 0.642685,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp2d6_veith.seeds[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2d6_veith s4": {
+   "value": 0.653847,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp2d6_veith.seeds[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2d6_veith s5": {
+   "value": 0.647747,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp2d6_veith.seeds[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp3a4_veith TINY4_ana_lwr_mapl_desc mean s1-5": {
+   "value": 0.8401698698785707,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp3a4_veith.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "cyp3a4_veith s1": {
+   "value": 0.841029,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp3a4_veith.seeds[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp3a4_veith s2": {
+   "value": 0.840704,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp3a4_veith.seeds[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp3a4_veith s3": {
+   "value": 0.839286,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp3a4_veith.seeds[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp3a4_veith s4": {
+   "value": 0.839161,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp3a4_veith.seeds[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp3a4_veith s5": {
+   "value": 0.840669,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp3a4_veith.seeds[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2c9_substrate_carbonmangels ANA_q8 mean s1-5": {
+   "value": 0.3962867787226022,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp2c9_substrate_carbonmangels.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "cyp2c9_substrate_carbonmangels s1": {
+   "value": 0.3501,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp2c9_substrate_carbonmangels.seeds[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2c9_substrate_carbonmangels s2": {
+   "value": 0.403947,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp2c9_substrate_carbonmangels.seeds[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2c9_substrate_carbonmangels s3": {
+   "value": 0.384654,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp2c9_substrate_carbonmangels.seeds[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2c9_substrate_carbonmangels s4": {
+   "value": 0.418975,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp2c9_substrate_carbonmangels.seeds[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2c9_substrate_carbonmangels s5": {
+   "value": 0.423758,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp2c9_substrate_carbonmangels.seeds[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2d6_substrate_carbonmangels ENS_rev4fp_q8 mean s1-5": {
+   "value": 0.6743576703461133,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp2d6_substrate_carbonmangels.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "cyp2d6_substrate_carbonmangels s1": {
+   "value": 0.678866,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp2d6_substrate_carbonmangels.seeds[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2d6_substrate_carbonmangels s2": {
+   "value": 0.671473,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp2d6_substrate_carbonmangels.seeds[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2d6_substrate_carbonmangels s3": {
+   "value": 0.686369,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp2d6_substrate_carbonmangels.seeds[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2d6_substrate_carbonmangels s4": {
+   "value": 0.665088,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp2d6_substrate_carbonmangels.seeds[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2d6_substrate_carbonmangels s5": {
+   "value": 0.669992,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp2d6_substrate_carbonmangels.seeds[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp3a4_substrate_carbonmangels MULTI_avg4_q8 mean s1-5": {
+   "value": 0.6325723327305606,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp3a4_substrate_carbonmangels.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "cyp3a4_substrate_carbonmangels s1": {
+   "value": 0.627599,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp3a4_substrate_carbonmangels.seeds[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp3a4_substrate_carbonmangels s2": {
+   "value": 0.627599,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp3a4_substrate_carbonmangels.seeds[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp3a4_substrate_carbonmangels s3": {
+   "value": 0.626921,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp3a4_substrate_carbonmangels.seeds[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp3a4_substrate_carbonmangels s4": {
+   "value": 0.653594,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp3a4_substrate_carbonmangels.seeds[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp3a4_substrate_carbonmangels s5": {
+   "value": 0.627147,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "cyp3a4_substrate_carbonmangels.seeds[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "half_life_obach ANA_q8 mean s1-5": {
+   "value": 0.4037910473365942,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "half_life_obach.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "half_life_obach s1": {
+   "value": 0.385928,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "half_life_obach.seeds[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "half_life_obach s2": {
+   "value": 0.391855,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "half_life_obach.seeds[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "half_life_obach s3": {
+   "value": 0.431382,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "half_life_obach.seeds[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "half_life_obach s4": {
+   "value": 0.394191,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "half_life_obach.seeds[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "half_life_obach s5": {
+   "value": 0.415599,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "half_life_obach.seeds[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "clearance_hepatocyte_az ENS_rev4fp_q8 mean s1-5": {
+   "value": 0.4282877595855048,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "clearance_hepatocyte_az.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "clearance_hepatocyte_az s1": {
+   "value": 0.446066,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "clearance_hepatocyte_az.seeds[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "clearance_hepatocyte_az s2": {
+   "value": 0.437741,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "clearance_hepatocyte_az.seeds[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "clearance_hepatocyte_az s3": {
+   "value": 0.408207,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "clearance_hepatocyte_az.seeds[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "clearance_hepatocyte_az s4": {
+   "value": 0.429892,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "clearance_hepatocyte_az.seeds[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "clearance_hepatocyte_az s5": {
+   "value": 0.419533,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "clearance_hepatocyte_az.seeds[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "clearance_microsome_az TINY4_ana_lwr_mapl_desc mean s1-5": {
+   "value": 0.5689954382269243,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "clearance_microsome_az.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "clearance_microsome_az s1": {
+   "value": 0.571857,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "clearance_microsome_az.seeds[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "clearance_microsome_az s2": {
+   "value": 0.581352,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "clearance_microsome_az.seeds[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "clearance_microsome_az s3": {
+   "value": 0.570139,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "clearance_microsome_az.seeds[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "clearance_microsome_az s4": {
+   "value": 0.556066,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "clearance_microsome_az.seeds[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "clearance_microsome_az s5": {
+   "value": 0.565562,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "clearance_microsome_az.seeds[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ld50_zhu TINY4_ana_lwr_mapl_desc mean s1-5": {
+   "value": 0.5963838607032502,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "ld50_zhu.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "ld50_zhu s1": {
+   "value": 0.600059,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "ld50_zhu.seeds[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ld50_zhu s2": {
+   "value": 0.597284,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "ld50_zhu.seeds[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ld50_zhu s3": {
+   "value": 0.596804,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "ld50_zhu.seeds[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ld50_zhu s4": {
+   "value": 0.601359,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "ld50_zhu.seeds[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ld50_zhu s5": {
+   "value": 0.586412,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "ld50_zhu.seeds[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "herg TINY4_ana_lwr_mapl_desc mean s1-5": {
+   "value": 0.894138438880707,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "herg.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "herg s1": {
+   "value": 0.899705,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "herg.seeds[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "herg s2": {
+   "value": 0.895434,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "herg.seeds[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "herg s3": {
+   "value": 0.894256,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "herg.seeds[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "herg s4": {
+   "value": 0.901473,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "herg.seeds[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "herg s5": {
+   "value": 0.879823,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "herg.seeds[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ames ENS_rev4fp_q8 mean s1-5": {
+   "value": 0.8300323092286905,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "ames.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "ames s1": {
+   "value": 0.823364,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "ames.seeds[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ames s2": {
+   "value": 0.835916,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "ames.seeds[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ames s3": {
+   "value": 0.828528,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "ames.seeds[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ames s4": {
+   "value": 0.831814,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "ames.seeds[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ames s5": {
+   "value": 0.830539,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "ames.seeds[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "dili MULTI_avg4_q8 mean s1-5": {
+   "value": 0.895304347826087,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "dili.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "dili s1": {
+   "value": 0.944783,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "dili.seeds[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "dili s2": {
+   "value": 0.887826,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "dili.seeds[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "dili s3": {
+   "value": 0.87087,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "dili.seeds[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "dili s4": {
+   "value": 0.896522,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "dili.seeds[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "dili s5": {
+   "value": 0.876522,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "dili.seeds[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  }
+ },
+ "B1": {
+  "hERG TINY4 AUROC mean s1-5": {
+   "value": 0.894138438880707,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "herg.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "hERG TINY4 AUROC sd s1-5": {
+   "value": 0.008535241875487955,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "herg.test_std",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "hERG TINY4 AUROC mean s1-10": {
+   "value": 0.8968,
+   "source": "_handoff/reference/results/t23u_herg10.txt",
+   "key": "RESULT.mean",
+   "tol": 5e-05,
+   "note": "stored to 4 dp"
+  },
+  "hERG TINY4 AUROC sd s1-10": {
+   "value": 0.0085,
+   "source": "_handoff/reference/results/t23u_herg10.txt",
+   "key": "RESULT.sd",
+   "tol": 5e-05,
+   "note": "stored to 4 dp"
+  }
+ },
+ "B2": {
+  "AMES ENS_rev4fp_q8 AUROC mean s1-5": {
+   "value": 0.8300323092286905,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "ames.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "AMES sd s1-5": {
+   "value": 0.0046036016658116755,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "ames.test_std",
+   "tol": 2e-06,
+   "note": ""
+  }
+ },
+ "B3": {
+  "DILI MULTI_avg4_q8 AUROC mean s1-5": {
+   "value": 0.895304347826087,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "dili.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  },
+  "DILI sd s1-5": {
+   "value": 0.029391111396330927,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "dili.test_std",
+   "tol": 2e-06,
+   "note": ""
+  }
+ },
+ "B4": {
+  "LD50 ANA_q8 MAE mean s1-5": {
+   "value": 0.5676,
+   "source": "_handoff/reference/results/conftdc_analysis.txt",
+   "key": "ld50_zhu ANA 0.5676",
+   "tol": 5e-05,
+   "note": "stored to 4 dp"
+  },
+  "LD50 ANA_q8 MAE sd s1-5 (ddof=0)": {
+   "value": 0.014,
+   "source": "_handoff/reference/results/conftdc_analysis.txt",
+   "key": "ld50_zhu ANA 0.568 \u00b1 0.014",
+   "tol": 0.0005,
+   "note": "stored to 3 dp; population SD"
+  },
+  "LD50 TINY4 MAE mean s1-5 (worse than ANA)": {
+   "value": 0.5963838607032502,
+   "source": "_handoff/reference/results/t22u_conftdc2_test.jsonl",
+   "key": "ld50_zhu.test_mean",
+   "tol": 2e-06,
+   "note": ""
+  }
+ },
+ "B-TDC3": {
+  "caco2_wang TINYbig s1": {
+   "value": 0.398699,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "caco2_wang.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "caco2_wang TINYbig s2": {
+   "value": 0.37583,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "caco2_wang.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "caco2_wang TINYbig s3": {
+   "value": 0.337191,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "caco2_wang.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "caco2_wang TINYbig s4": {
+   "value": 0.390491,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "caco2_wang.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "caco2_wang TINYbig s5": {
+   "value": 0.357311,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "caco2_wang.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "hia_hou TINY8 s1": {
+   "value": 0.939095,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "hia_hou.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "hia_hou TINY8 s2": {
+   "value": 0.933745,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "hia_hou.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "hia_hou TINY8 s3": {
+   "value": 0.965432,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "hia_hou.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "hia_hou TINY8 s4": {
+   "value": 0.973663,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "hia_hou.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "hia_hou TINY8 s5": {
+   "value": 0.974897,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "hia_hou.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "pgp_broccatelli TINY4 s1": {
+   "value": 0.922621,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "pgp_broccatelli.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "pgp_broccatelli TINY4 s2": {
+   "value": 0.920421,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "pgp_broccatelli.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "pgp_broccatelli TINY4 s3": {
+   "value": 0.917689,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "pgp_broccatelli.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "pgp_broccatelli TINY4 s4": {
+   "value": 0.919222,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "pgp_broccatelli.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "pgp_broccatelli TINY4 s5": {
+   "value": 0.921221,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "pgp_broccatelli.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "bioavailability_ma TINY6ft s1": {
+   "value": 0.668773,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "bioavailability_ma.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "bioavailability_ma TINY6ft s2": {
+   "value": 0.722647,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "bioavailability_ma.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "bioavailability_ma TINY6ft s3": {
+   "value": 0.681743,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "bioavailability_ma.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "bioavailability_ma TINY6ft s4": {
+   "value": 0.723645,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "bioavailability_ma.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "bioavailability_ma TINY6ft s5": {
+   "value": 0.679747,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "bioavailability_ma.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "lipophilicity_astrazeneca TINYbig s1": {
+   "value": 0.673328,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "lipophilicity_astrazeneca.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "lipophilicity_astrazeneca TINYbig s2": {
+   "value": 0.666158,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "lipophilicity_astrazeneca.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "lipophilicity_astrazeneca TINYbig s3": {
+   "value": 0.683162,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "lipophilicity_astrazeneca.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "lipophilicity_astrazeneca TINYbig s4": {
+   "value": 0.679027,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "lipophilicity_astrazeneca.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "lipophilicity_astrazeneca TINYbig s5": {
+   "value": 0.672208,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "lipophilicity_astrazeneca.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "solubility_aqsoldb TINY6ap s1": {
+   "value": 1.040977,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "solubility_aqsoldb.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "solubility_aqsoldb TINY6ap s2": {
+   "value": 1.038196,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "solubility_aqsoldb.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "solubility_aqsoldb TINY6ap s3": {
+   "value": 1.028512,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "solubility_aqsoldb.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "solubility_aqsoldb TINY6ap s4": {
+   "value": 1.00349,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "solubility_aqsoldb.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "solubility_aqsoldb TINY6ap s5": {
+   "value": 0.944744,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "solubility_aqsoldb.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "bbb_martins TINY4 s1": {
+   "value": 0.907129,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "bbb_martins.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "bbb_martins TINY4 s2": {
+   "value": 0.902165,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "bbb_martins.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "bbb_martins TINY4 s3": {
+   "value": 0.913071,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "bbb_martins.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "bbb_martins TINY4 s4": {
+   "value": 0.909045,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "bbb_martins.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "bbb_martins TINY4 s5": {
+   "value": 0.905761,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "bbb_martins.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ppbr_az TINY8 s1": {
+   "value": 8.974585,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "ppbr_az.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ppbr_az TINY8 s2": {
+   "value": 9.067166,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "ppbr_az.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ppbr_az TINY8 s3": {
+   "value": 8.824051,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "ppbr_az.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ppbr_az TINY8 s4": {
+   "value": 8.942954,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "ppbr_az.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ppbr_az TINY8 s5": {
+   "value": 8.909899,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "ppbr_az.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "vdss_lombardo MULTI_avg4_q8 s1": {
+   "value": 0.592544,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "vdss_lombardo.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "vdss_lombardo MULTI_avg4_q8 s2": {
+   "value": 0.592261,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "vdss_lombardo.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "vdss_lombardo MULTI_avg4_q8 s3": {
+   "value": 0.59397,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "vdss_lombardo.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "vdss_lombardo MULTI_avg4_q8 s4": {
+   "value": 0.563704,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "vdss_lombardo.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "vdss_lombardo MULTI_avg4_q8 s5": {
+   "value": 0.57486,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "vdss_lombardo.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2c9_veith TINYbig s1": {
+   "value": 0.755891,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp2c9_veith.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2c9_veith TINYbig s2": {
+   "value": 0.761274,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp2c9_veith.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2c9_veith TINYbig s3": {
+   "value": 0.753932,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp2c9_veith.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2c9_veith TINYbig s4": {
+   "value": 0.755422,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp2c9_veith.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2c9_veith TINYbig s5": {
+   "value": 0.757044,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp2c9_veith.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2d6_veith TINYbig s1": {
+   "value": 0.656954,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp2d6_veith.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2d6_veith TINYbig s2": {
+   "value": 0.653722,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp2d6_veith.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2d6_veith TINYbig s3": {
+   "value": 0.650267,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp2d6_veith.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2d6_veith TINYbig s4": {
+   "value": 0.660838,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp2d6_veith.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2d6_veith TINYbig s5": {
+   "value": 0.654073,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp2d6_veith.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp3a4_veith TINY8 s1": {
+   "value": 0.846084,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp3a4_veith.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp3a4_veith TINY8 s2": {
+   "value": 0.845208,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp3a4_veith.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp3a4_veith TINY8 s3": {
+   "value": 0.844263,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp3a4_veith.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp3a4_veith TINY8 s4": {
+   "value": 0.843057,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp3a4_veith.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp3a4_veith TINY8 s5": {
+   "value": 0.843325,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp3a4_veith.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2c9_substrate_carbonmangels ANA_q8 s1": {
+   "value": 0.3501,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp2c9_substrate_carbonmangels.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2c9_substrate_carbonmangels ANA_q8 s2": {
+   "value": 0.403947,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp2c9_substrate_carbonmangels.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2c9_substrate_carbonmangels ANA_q8 s3": {
+   "value": 0.384654,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp2c9_substrate_carbonmangels.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2c9_substrate_carbonmangels ANA_q8 s4": {
+   "value": 0.418975,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp2c9_substrate_carbonmangels.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2c9_substrate_carbonmangels ANA_q8 s5": {
+   "value": 0.423758,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp2c9_substrate_carbonmangels.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2d6_substrate_carbonmangels ENS_rev4fp_q8 s1": {
+   "value": 0.678866,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp2d6_substrate_carbonmangels.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2d6_substrate_carbonmangels ENS_rev4fp_q8 s2": {
+   "value": 0.671473,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp2d6_substrate_carbonmangels.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2d6_substrate_carbonmangels ENS_rev4fp_q8 s3": {
+   "value": 0.686369,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp2d6_substrate_carbonmangels.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2d6_substrate_carbonmangels ENS_rev4fp_q8 s4": {
+   "value": 0.665088,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp2d6_substrate_carbonmangels.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp2d6_substrate_carbonmangels ENS_rev4fp_q8 s5": {
+   "value": 0.669992,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp2d6_substrate_carbonmangels.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp3a4_substrate_carbonmangels MULTI_avg4_q8 s1": {
+   "value": 0.627599,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp3a4_substrate_carbonmangels.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp3a4_substrate_carbonmangels MULTI_avg4_q8 s2": {
+   "value": 0.627599,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp3a4_substrate_carbonmangels.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp3a4_substrate_carbonmangels MULTI_avg4_q8 s3": {
+   "value": 0.626921,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp3a4_substrate_carbonmangels.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp3a4_substrate_carbonmangels MULTI_avg4_q8 s4": {
+   "value": 0.653594,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp3a4_substrate_carbonmangels.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "cyp3a4_substrate_carbonmangels MULTI_avg4_q8 s5": {
+   "value": 0.627147,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "cyp3a4_substrate_carbonmangels.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "half_life_obach ANA_q8 s1": {
+   "value": 0.385928,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "half_life_obach.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "half_life_obach ANA_q8 s2": {
+   "value": 0.391855,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "half_life_obach.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "half_life_obach ANA_q8 s3": {
+   "value": 0.431382,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "half_life_obach.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "half_life_obach ANA_q8 s4": {
+   "value": 0.394191,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "half_life_obach.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "half_life_obach ANA_q8 s5": {
+   "value": 0.415599,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "half_life_obach.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "clearance_hepatocyte_az ENS_rev4fp_q8 s1": {
+   "value": 0.446066,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "clearance_hepatocyte_az.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "clearance_hepatocyte_az ENS_rev4fp_q8 s2": {
+   "value": 0.437741,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "clearance_hepatocyte_az.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "clearance_hepatocyte_az ENS_rev4fp_q8 s3": {
+   "value": 0.408207,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "clearance_hepatocyte_az.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "clearance_hepatocyte_az ENS_rev4fp_q8 s4": {
+   "value": 0.429892,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "clearance_hepatocyte_az.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "clearance_hepatocyte_az ENS_rev4fp_q8 s5": {
+   "value": 0.419533,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "clearance_hepatocyte_az.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "clearance_microsome_az TINY8 s1": {
+   "value": 0.554925,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "clearance_microsome_az.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "clearance_microsome_az TINY8 s2": {
+   "value": 0.554947,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "clearance_microsome_az.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "clearance_microsome_az TINY8 s3": {
+   "value": 0.561263,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "clearance_microsome_az.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "clearance_microsome_az TINY8 s4": {
+   "value": 0.54194,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "clearance_microsome_az.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "clearance_microsome_az TINY8 s5": {
+   "value": 0.541088,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "clearance_microsome_az.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ld50_zhu TINYbig s1": {
+   "value": 0.585758,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "ld50_zhu.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ld50_zhu TINYbig s2": {
+   "value": 0.582775,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "ld50_zhu.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ld50_zhu TINYbig s3": {
+   "value": 0.576588,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "ld50_zhu.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ld50_zhu TINYbig s4": {
+   "value": 0.585349,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "ld50_zhu.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ld50_zhu TINYbig s5": {
+   "value": 0.574378,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "ld50_zhu.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "herg TINY4 s1": {
+   "value": 0.899705,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "herg.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "herg TINY4 s2": {
+   "value": 0.895434,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "herg.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "herg TINY4 s3": {
+   "value": 0.894256,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "herg.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "herg TINY4 s4": {
+   "value": 0.901473,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "herg.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "herg TINY4 s5": {
+   "value": 0.879823,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "herg.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ames TINYbig s1": {
+   "value": 0.819483,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "ames.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ames TINYbig s2": {
+   "value": 0.835767,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "ames.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ames TINYbig s3": {
+   "value": 0.823829,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "ames.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ames TINYbig s4": {
+   "value": 0.826439,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "ames.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "ames TINYbig s5": {
+   "value": 0.827249,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "ames.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "dili TINY6ft s1": {
+   "value": 0.915652,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "dili.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "dili TINY6ft s2": {
+   "value": 0.886087,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "dili.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "dili TINY6ft s3": {
+   "value": 0.875652,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "dili.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "dili TINY6ft s4": {
+   "value": 0.89,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "dili.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "dili TINY6ft s5": {
+   "value": 0.885217,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "dili.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  }
+ },
+ "B5": {
+  "caco2_wang TINYbig MAE mean s1-5": {
+   "value": 0.37190439999999997,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "caco2_wang.new_mean",
+   "tol": 0.005,
+   "note": "spec \u00a74.2 tolerance"
+  },
+  "caco2_wang TINYbig s1": {
+   "value": 0.398699,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "caco2_wang.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "caco2_wang TINYbig s2": {
+   "value": 0.37583,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "caco2_wang.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "caco2_wang TINYbig s3": {
+   "value": 0.337191,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "caco2_wang.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "caco2_wang TINYbig s4": {
+   "value": 0.390491,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "caco2_wang.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "caco2_wang TINYbig s5": {
+   "value": 0.357311,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "caco2_wang.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "lipophilicity_astrazeneca TINYbig MAE mean s1-5": {
+   "value": 0.6747766000000001,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "lipophilicity_astrazeneca.new_mean",
+   "tol": 0.005,
+   "note": "spec \u00a74.2 tolerance"
+  },
+  "lipophilicity_astrazeneca TINYbig s1": {
+   "value": 0.673328,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "lipophilicity_astrazeneca.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "lipophilicity_astrazeneca TINYbig s2": {
+   "value": 0.666158,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "lipophilicity_astrazeneca.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "lipophilicity_astrazeneca TINYbig s3": {
+   "value": 0.683162,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "lipophilicity_astrazeneca.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "lipophilicity_astrazeneca TINYbig s4": {
+   "value": 0.679027,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "lipophilicity_astrazeneca.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "lipophilicity_astrazeneca TINYbig s5": {
+   "value": 0.672208,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "lipophilicity_astrazeneca.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "solubility_aqsoldb TINY6ap MAE mean s1-5": {
+   "value": 1.0111838,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "solubility_aqsoldb.new_mean",
+   "tol": 0.01,
+   "note": "spec \u00a74.2 tolerance"
+  },
+  "solubility_aqsoldb TINY6ap s1": {
+   "value": 1.040977,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "solubility_aqsoldb.new_seed[0]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "solubility_aqsoldb TINY6ap s2": {
+   "value": 1.038196,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "solubility_aqsoldb.new_seed[1]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "solubility_aqsoldb TINY6ap s3": {
+   "value": 1.028512,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "solubility_aqsoldb.new_seed[2]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "solubility_aqsoldb TINY6ap s4": {
+   "value": 1.00349,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "solubility_aqsoldb.new_seed[3]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  },
+  "solubility_aqsoldb TINY6ap s5": {
+   "value": 0.944744,
+   "source": "_handoff/reference/results/t28u_conftdc3_test.jsonl",
+   "key": "solubility_aqsoldb.new_seed[4]",
+   "tol": 2e-06,
+   "note": "stored to 6 dp"
+  }
+ },
+ "B6": {
+  "mean-better tasks (of 22)": {
+   "value": 18.0,
+   "source": "_handoff/reference/results/conftdc2_analysis.txt",
+   "key": "PRIMARY line",
+   "tol": 0,
+   "note": ""
+  },
+  "Holm-significant wins (of 22)": {
+   "value": 10.0,
+   "source": "_handoff/reference/results/conftdc2_analysis.txt",
+   "key": "PRIMARY line",
+   "tol": 0,
+   "note": ""
+  }
+ },
+ "B7": {
+  "changed tasks": {
+   "value": 13.0,
+   "source": "_handoff/reference/results/t28u_conftdc3_analysis.json",
+   "key": "len",
+   "tol": 0,
+   "note": ""
+  },
+  "Holm-significant wins": {
+   "value": 4.0,
+   "source": "_handoff/reference/results/t28u_conftdc3_analysis.json",
+   "key": "sum(holm_pass)",
+   "tol": 0,
+   "note": ""
+  },
+  "caco2_wang TINYbig p1": {
+   "value": 0.0,
+   "source": "_handoff/reference/results/t28u_conftdc3_analysis.json",
+   "key": "caco2_wang.p1",
+   "tol": 1e-12,
+   "note": ""
+  },
+  "hia_hou TINY8 p1": {
+   "value": 0.867,
+   "source": "_handoff/reference/results/t28u_conftdc3_analysis.json",
+   "key": "hia_hou.p1",
+   "tol": 1e-12,
+   "note": ""
+  },
+  "bioavailability_ma TINY6ft p1": {
+   "value": 0.483,
+   "source": "_handoff/reference/results/t28u_conftdc3_analysis.json",
+   "key": "bioavailability_ma.p1",
+   "tol": 1e-12,
+   "note": ""
+  },
+  "lipophilicity_astrazeneca TINYbig p1": {
+   "value": 0.0,
+   "source": "_handoff/reference/results/t28u_conftdc3_analysis.json",
+   "key": "lipophilicity_astrazeneca.p1",
+   "tol": 1e-12,
+   "note": ""
+  },
+  "solubility_aqsoldb TINY6ap p1": {
+   "value": 0.0,
+   "source": "_handoff/reference/results/t28u_conftdc3_analysis.json",
+   "key": "solubility_aqsoldb.p1",
+   "tol": 1e-12,
+   "note": ""
+  },
+  "ppbr_az TINY8 p1": {
+   "value": 0.063,
+   "source": "_handoff/reference/results/t28u_conftdc3_analysis.json",
+   "key": "ppbr_az.p1",
+   "tol": 1e-12,
+   "note": ""
+  },
+  "cyp2c9_veith TINYbig p1": {
+   "value": 0.028,
+   "source": "_handoff/reference/results/t28u_conftdc3_analysis.json",
+   "key": "cyp2c9_veith.p1",
+   "tol": 1e-12,
+   "note": ""
+  },
+  "cyp2d6_veith TINYbig p1": {
+   "value": 0.067,
+   "source": "_handoff/reference/results/t28u_conftdc3_analysis.json",
+   "key": "cyp2d6_veith.p1",
+   "tol": 1e-12,
+   "note": ""
+  },
+  "cyp3a4_veith TINY8 p1": {
+   "value": 0.019,
+   "source": "_handoff/reference/results/t28u_conftdc3_analysis.json",
+   "key": "cyp3a4_veith.p1",
+   "tol": 1e-12,
+   "note": ""
+  },
+  "clearance_microsome_az TINY8 p1": {
+   "value": 0.919,
+   "source": "_handoff/reference/results/t28u_conftdc3_analysis.json",
+   "key": "clearance_microsome_az.p1",
+   "tol": 1e-12,
+   "note": ""
+  },
+  "ld50_zhu TINYbig p1": {
+   "value": 0.0,
+   "source": "_handoff/reference/results/t28u_conftdc3_analysis.json",
+   "key": "ld50_zhu.p1",
+   "tol": 1e-12,
+   "note": ""
+  },
+  "ames TINYbig p1": {
+   "value": 0.818,
+   "source": "_handoff/reference/results/t28u_conftdc3_analysis.json",
+   "key": "ames.p1",
+   "tol": 1e-12,
+   "note": ""
+  },
+  "dili TINY6ft p1": {
+   "value": 0.565,
+   "source": "_handoff/reference/results/t28u_conftdc3_analysis.json",
+   "key": "dili.p1",
+   "tol": 1e-12,
+   "note": ""
+  }
+ },
+ "C1": {
+  "GBM AUPRC": {
+   "value": 0.1717,
+   "source": "_handoff/reference/scripts/audit_t38u/asof_analysis.json",
+   "key": "asof_kir3_FULL.gb_ap",
+   "tol": 0.005,
+   "note": ""
+  },
+  "LR AUPRC": {
+   "value": 0.1239,
+   "source": "_handoff/reference/scripts/audit_t38u/asof_analysis.json",
+   "key": "asof_kir3_FULL.lr_ap",
+   "tol": 0.005,
+   "note": ""
+  },
+  "GBM minus LR 95% CI lower > 0": {
+   "value": 0.0438,
+   "source": "_handoff/reference/scripts/audit_t38u/asof_analysis.json",
+   "key": "asof_kir3_FULL.ci[0]",
+   "tol": null,
+   "note": "strictly positive lower bound required"
+  }
+ },
+ "C2": {
+  "GBM AUPRC": {
+   "value": 0.1709,
+   "source": "_handoff/reference/scripts/audit_t38u/asof_analysis.json",
+   "key": "asof_kir3_HOLD.gb_ap",
+   "tol": 0.005,
+   "note": ""
+  },
+  "LR AUPRC": {
+   "value": 0.1304,
+   "source": "_handoff/reference/scripts/audit_t38u/asof_analysis.json",
+   "key": "asof_kir3_HOLD.lr_ap",
+   "tol": 0.005,
+   "note": ""
+  },
+  "GBM minus LR 95% CI lower > 0": {
+   "value": 0.0303,
+   "source": "_handoff/reference/scripts/audit_t38u/asof_analysis.json",
+   "key": "asof_kir3_HOLD.ci[0]",
+   "tol": null,
+   "note": "strictly positive lower bound required"
+  }
+ },
+ "C3": {
+  "GBM AUPRC": {
+   "value": 0.0715,
+   "source": "_handoff/reference/scripts/audit_t38u/asof_analysis.json",
+   "key": "asof_kir4_FULL.gb_ap",
+   "tol": 0.005,
+   "note": ""
+  },
+  "LR AUPRC": {
+   "value": 0.0573,
+   "source": "_handoff/reference/scripts/audit_t38u/asof_analysis.json",
+   "key": "asof_kir4_FULL.lr_ap",
+   "tol": 0.005,
+   "note": ""
+  },
+  "GBM minus LR 95% CI lower > 0": {
+   "value": 0.0113,
+   "source": "_handoff/reference/scripts/audit_t38u/asof_analysis.json",
+   "key": "asof_kir4_FULL.ci[0]",
+   "tol": null,
+   "note": "strictly positive lower bound required"
+  }
+ },
+ "C4": {
+  "GBM AUPRC": {
+   "value": 0.079,
+   "source": "_handoff/reference/scripts/audit_t38u/asof_analysis.json",
+   "key": "asof_kir4_HOLD.gb_ap",
+   "tol": 0.005,
+   "note": ""
+  },
+  "LR AUPRC": {
+   "value": 0.0611,
+   "source": "_handoff/reference/scripts/audit_t38u/asof_analysis.json",
+   "key": "asof_kir4_HOLD.lr_ap",
+   "tol": 0.005,
+   "note": ""
+  },
+  "GBM minus LR 95% CI lower > 0": {
+   "value": 0.0104,
+   "source": "_handoff/reference/scripts/audit_t38u/asof_analysis.json",
+   "key": "asof_kir4_HOLD.ci[0]",
+   "tol": null,
+   "note": "strictly positive lower bound required"
+  }
+ }
+}
