@@ -81,7 +81,8 @@ def _load_npz(path, num_nodes, num_right):
 def load_graph(path, kind, num_nodes=None, num_right=None):
     """Edges from .npz (`edges`, plus N / NG,ND when present) or a headerless 2-column int text file (csv/tsv/space).
 
-    A malformed archive, a text file with any other number of columns, or a non-integer field, raises ValueError."""
+    A file that cannot be read, a malformed archive, a text file with any other number of columns, or a non-integer field,
+    raises ValueError."""
     from amethyst.graph import Graph
 
     path = Path(path)
@@ -93,10 +94,14 @@ def load_graph(path, kind, num_nodes=None, num_right=None):
             with warnings.catch_warnings():
                 warnings.simplefilter("error", DeprecationWarning)  # numpy < 2 would read 1.5 as 1
                 edges = np.loadtxt(path, dtype=np.int64, delimiter=delimiter, ndmin=2)
+        except OSError as error:  # missing file, directory, permissions, bad compressed stream
+            raise ValueError(f"{path}: {error}") from None
         except (ValueError, DeprecationWarning) as error:
             reason = str(error).split("; use `usecols`")[0]
             raise ValueError(f"{path}: expected two integer columns (head, tail) and no header: {reason}") from None
-        if edges.size and edges.shape[1] != 2:
+        if not edges.size:  # loadtxt gives (0, 1) for a file without data rows
+            edges = edges.reshape(0, 2)
+        elif edges.shape[1] != 2:
             raise ValueError(f"{path}: expected two integer columns (head, tail), got {edges.shape[1]}")
     if kind == "bi":
         return Graph.from_edges(edges, num_nodes, kind="bi", num_right=num_right)

@@ -165,10 +165,90 @@ def test_two_column_text_edges_load(tmp_path, filename, content, kind):
 
 
 @pytest.mark.filterwarnings("ignore:loadtxt")
-def test_empty_text_edge_list_still_loads(tmp_path):
+@pytest.mark.parametrize("content", ["", "\n\n", "# no edges\n"])
+@pytest.mark.parametrize("filename", ["e.csv", "e.txt"])
+def test_empty_text_edge_list_still_loads(tmp_path, filename, content):
+    path = tmp_path / filename
+    path.write_text(content, encoding="utf-8", newline="\n")
+    assert load_graph(path, "uni", num_nodes=3).num_edges() == 0
+    bi = load_graph(path, "bi", num_nodes=2, num_right=3)
+    assert (bi.num_nodes, bi.num_right, bi.num_edges()) == (2, 3, 0)
+
+
+@pytest.mark.parametrize("command", [["rank"], ["explain", "--tail", "1"]])
+@pytest.mark.parametrize("name, is_directory", [("absent.csv", False), ("absent.npz", False), ("folder", True),
+                                                ("folder.csv", True), ("folder.npz", True)])
+def test_cli_rejects_unreadable_edge_paths(tmp_path, capsys, command, name, is_directory):
+    path = tmp_path / name
+    if is_directory:
+        path.mkdir()
+    with pytest.raises(ValueError) as failed:
+        load_graph(path, "uni")
+    assert name in str(failed.value)
+    with pytest.raises(SystemExit) as stopped:
+        main([*command, "--edges", str(path), "--head", "0"])
+    assert stopped.value.code == 2
+    out, err = capsys.readouterr()
+    assert out == "" and "error:" in err and name in err and "Traceback" not in err
+
+
+def _build(kind, edges):
+    if kind == "typed":
+        return am.Graph.from_edges(edges, {"a": 3}, kind=kind, relations={0: ("a", "a")})
+    if kind == "multiplex":
+        return am.Graph.from_edges(edges, 3, kind=kind, relations=[0])
+    return am.Graph.from_edges(edges, 3, kind=kind, num_right=4 if kind == "bi" else None)
+
+
+KINDS_AND_WIDTHS = [("uni", 2), ("bi", 2), ("multiplex", 3), ("typed", 3)]
+
+
+@pytest.mark.parametrize("kind, width", KINDS_AND_WIDTHS)
+def test_empty_edges_need_the_right_shape(kind, width):
+    for edges in ([], (), np.array([]), np.empty((0, width)), np.empty((0, width), dtype=np.int64)):
+        assert _build(kind, edges).num_edges() == 0
+    lp = am.LinkPredictor(_build(kind, []), "typed-kg" if kind == "typed" else "default")
+    for shape in [(3, 0), (0, 5 - width), (0, 0), (0, width, 1), (1, 0)]:
+        malformed = np.empty(shape, dtype=np.int64)
+        for use in (lambda e: _build(kind, e), lp.add_edges, lp.remove_edges):
+            with pytest.raises(ValueError, match="edges must have shape"):
+                use(malformed)
+    lp.add_edges([])
+    lp.remove_edges(np.empty((0, width), dtype=np.int64))
+    assert lp.graph.num_edges() == 0
+
+
+@pytest.mark.parametrize("what, build", [
+    ("num_nodes", lambda: am.Graph.from_edges([], -1)),
+    ("num_nodes", lambda: am.Graph.from_edges([], -1, kind="bi", num_right=2)),
+    ("num_right", lambda: am.Graph.from_edges([], 2, kind="bi", num_right=-1)),
+    ("num_nodes", lambda: am.Graph.from_edges([], -1, kind="multiplex")),
+    ("num_nodes", lambda: am.Graph.from_edges([], -1, kind="multiplex", relations=[0])),
+    ("num_nodes", lambda: am.Graph.from_edges([], {"a": -1}, kind="typed", relations={})),
+    ("num_nodes", lambda: am.Graph.from_edges([], {"a": 2, "unused": -1}, kind="typed", relations={0: ("a", "a")})),
+    ("relation id", lambda: am.Graph.from_edges([], 2, kind="multiplex", relations=[-1])),
+    ("relation id", lambda: am.Graph.from_edges([[0, 1, 0]], 2, kind="multiplex", relations=[0, -1])),
+    ("relation id", lambda: am.Graph.from_edges([], {"a": 2}, kind="typed", relations={-1: ("a", "a")})),
+])
+def test_construction_rejects_negative_counts_and_relation_ids(what, build):
+    with pytest.raises(ValueError, match=f"{what}.* must be non-negative"):
+        build()
+
+
+def test_zero_counts_are_still_accepted():
+    assert am.Graph.from_edges([], 0).num_nodes == 0
+    bi = am.Graph.from_edges([], 0, kind="bi", num_right=0)
+    assert (bi.num_nodes, bi.num_right) == (0, 0)
+    assert am.Graph.from_edges([], 0, kind="multiplex", relations=[0]).num_edges() == 0
+    assert am.Graph.from_edges([], {"a": 0}, kind="typed", relations={0: ("a", "a")}).num_edges() == 0
+
+
+@pytest.mark.parametrize("option", [["--num-nodes", "-1"], ["--kind", "bi", "--num-right", "-1"]])
+def test_cli_rejects_negative_counts(tmp_path, capsys, option):
     path = tmp_path / "e.csv"
     path.write_text("", encoding="utf-8")
-    assert load_graph(path, "uni", num_nodes=3).num_edges() == 0
+    with pytest.warns(UserWarning, match="loadtxt"):
+        _assert_cli_rejects(path, capsys, "must be non-negative", *option)
 
 
 def _uni():
