@@ -10,7 +10,7 @@ A record such as A1 `Hits@20 test` is item `A1`, label `Hits@20 test` in the [ex
 | --- | --- |
 | Exact | The replayed value is within the recorded per-metric tolerance, usually 1e-6. Values stored with fewer digits have a wider tolerance. |
 | Within tolerance | Used for the Signal rows only. AUPRC is within 0.005 of the record, or the confidence interval stays above zero. |
-| Strict mismatch | The difference exceeds the tolerance. An amended label such as `HW_NOISE` (hardware numerics) or `REF_ISA` (reference CPU kernel) explains a cause and leaves the verdict unchanged. |
+| Strict mismatch | The difference exceeds the tolerance. An amended label such as `HW_NOISE` (hardware numerics) or `REF_ISA` (reference CPU kernel) repeats a diagnosis from a historical run. The strict verdict and exit code still apply to the current run. |
 | Archived only | The preprint reports it, but the public checkout has no record that a replay stage recomputes. |
 
 "Private inputs" means a fresh replay needs files that the public checkout does not ship. The [handoff status table](../benchmarks/README.md#use-the-private-research-handoff) reports what was checked with them.
@@ -58,7 +58,7 @@ The following claims about these comparisons are archived only:
 | HuRI 0.8894 ± 0.0027 vs 0.7714 ± 0.0019, TWOSIDES 0.9614 ± 0.0021 vs 0.9170 ± 0.0019 | [STAB] | A16 `<graph> DEFAULT auroc mean s1-5` and `sd s1-5`, same for `AA` | Exact | [`stab`](#project-graph-stages) |
 | DisGeNET 0.5270 vs 0.4280, miRTarBase 0.4349 vs 0.0981 (Hits@20), DrugBank 0.9790 vs 0.8298 (AUROC) | [STAB] | A16 mean and sd rows for each graph | Exact | [`stab`](#project-graph-stages) |
 | Full BioKG test MRR 0.803596, Hits@1, @3, @10 0.740956, 0.845021, 0.920719 | [BIOKG-FULL] | A14 `MRR`, `hits@1`, `hits@3`, `hits@10` | Exact | [`biokg-full`](#biokg-stages) |
-| 325,740 ranked queries, 46 of 51 relations symmetrised | [BIOKG-FULL] | A14 `queries`, `symmetric relations` | Exact | [`biokg-full`](#biokg-stages) |
+| 325,740 ranked test queries (162,870 triples, head and tail), 46 of 51 relations symmetrised | [BIOKG-FULL] | A14 `queries`, `symmetric relations` | Exact | [`biokg-full`](#biokg-stages) |
 | Without symmetrisation, MRR 0.787436 | [BIOKG-FULL] | A14 `MRR no-sym` | Exact | [`biokg-full`](#biokg-stages) |
 | Full validation MRR 0.8052 | [BIOKG-FULL] | A14 `MRR valid` | Exact | [`biokg-valid`](#biokg-stages) |
 | Adamic-Adar 0.614407, common neighbours 0.593745 | [BIOKG-FULL] | A15 `AA MRR`, `CN MRR` | Exact | [`biokg-full`](#biokg-stages) |
@@ -141,6 +141,8 @@ The converged logistic refit (0.1253, 0.1314, 0.0591, 0.0624) and the size of th
 | Claim | Evidence | Status |
 | --- | --- | --- |
 | Tuned DDI preset state: 17.1 MB adjacency plus 0.92 MB index | CSV `memory` rows for `ogbl-ddi`, `amethyst-ddi` | Matches the reference run: 17,103,648 and 922,472 bytes, plus 17,068 bytes of row sums, 18,043,188 in total. The `default` preset is a different state, with a 1,919,296-byte index and 19,040,012 in total. A historical 17.1 MB plus 1.9 MB figure has no confirmed preset, so the preprint no longer reports it |
+| Tuned DDI build process peak: about 386 MB | CSV `memory` row `process build_peak` for `ogbl-ddi`, `amethyst-ddi` | 385,757,184 resident bytes, including the interpreter, libraries and loaded graph. It is a different measure from the 18,043,188 retained array bytes |
+| BioKG and DrugBank reference latencies | CSV `latency` rows and [`bench_cells.py`](../src/bench_cells.py) | One full score row on one selected relation: relation 0 for BioKG, the first relation with at least 500 training edges for DrugBank. The CSV does not store the relation ID |
 | Loaded-CPU timings, such as 10.8 ms per DDI query | Historical run | Archived only. CSV latencies come from a different run |
 | Research fresh clone matched 26 of 26 checks | Research audit | Archived only. Its Signal check used the earlier features |
 | 35 strict-failure rows, 28 unique numerical pairs | The 466 [historical audit rows](#count-the-historical-audit-rows) in the CSV | The counts match. Amended causes by unique pair: 23 hardware noise, 3 reference kernel, 2 unresolved |

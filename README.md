@@ -87,7 +87,7 @@ Each row runs Amethyst and Adamic–Adar on the same inputs, split and metric.
 
 \* Means over five project splits. No verified frontier score on these splits.
 
-The tuned DDI preset's graph and index used 18 MB in the reference run. The [benchmark report](docs/benchmarks.md) includes all 22 TDC endpoints, dataset splits, memory measurements and replay caveats.
+In the reference run the tuned DDI preset retained 18 MB of graph and index arrays, and the process that built them peaked at about 386 MB resident. The [benchmark report](docs/benchmarks.md) includes all 22 TDC endpoints, dataset splits, memory measurements and replay caveats.
 
 ### Published leaderboard references
 

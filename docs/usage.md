@@ -4,15 +4,29 @@ Install from the repository checkout with `python -m pip install -e .`. The grap
 
 | Input | Interface | Presets |
 | --- | --- | --- |
-| Undirected or multiplex graph | `LinkPredictor` | `default`, `multiplex-default`, `amethyst-ddi` |
+| Undirected graph | `LinkPredictor` | `default`, `amethyst-ddi` |
+| Multiplex graph | `LinkPredictor` | `default`, `multiplex-default` |
 | Bipartite graph | `LinkPredictor` | `default`, `bipartite-auroc`, `bipartite-topk` |
 | Typed graph | `LinkPredictor` | `typed-kg` |
 | Labelled molecules | `PropertyPredictor` | `amethyst-admet`, `amethyst-tox` |
 | Adverse-event features and labels | `SignalModel` | `amethyst-signal` |
 
-Use `score` when you already have candidate pairs and `rank` when you want suggestions for one node. On supported presets, `explain` shows which analogues contributed to a score. When the input graph changes, `add_node`, `add_edges` and `remove_edges` refresh the affected index rows.
+Use `score` when you already have candidate pairs and `rank` when you want suggestions for one node. On supported presets, `explain` shows which analogues contributed to a score. When the input graph changes, `add_node`, `add_edges` and `remove_edges` refresh the affected index rows. The default `exact=True` also repairs rows that earlier `exact=False` calls left out of date, so the result matches a fresh rebuild. `exact=False` is approximate and can miss affected rows.
 
 The score behind `explain` is a standard similarity-weighted neighbour vote. With the default `top=None`, `terms` lists every supporting analogue and `total()` matches `score` within a relative tolerance of 1e-6 for float32 presets or 1e-12 for float64 presets. `top=n` returns only the `n` largest terms. `score` stays complete, so `total()` can then be smaller. `amethyst explain` returns at most 10 terms unless you raise `--top`, and the `sum_of_terms` field in its JSON output covers only those returned.
+
+`explanation.evidence` holds one entry per direction, such as `h->t`, computed over all retained analogues.
+
+| Field | Value |
+| --- | --- |
+| `w_plus` | Retained weight of the analogues that have the edge |
+| `w_raw` | Total retained weight, with nothing added |
+| `f_raw` | `w_plus / w_raw`, or 0.5 when there is no evidence |
+| `c` | `w_raw / (w_raw + 1)` |
+| `den` | Pooling denominator: `max(w_raw, 1e-300)` for `bipartite-auroc` or an `eps=0` override, `w_raw + 1` for `bipartite-topk`, and `w_raw + 1e-9` for the other presets |
+| `w`, `f` | Older names kept for compatibility. `w` equals `den` and `f` equals `w_plus / den` |
+
+Use `w_raw` and `f_raw` when you want the NAL total evidence and frequency. Each direction adds `w_plus / den` to the score. With `bipartite-topk` that equals `f_raw * c`. A direction with no evidence adds zero, even though its `f_raw` is 0.5.
 
 Node IDs run from 0 to one less than the node count on their side or type. A query outside that range, including a negative ID, raises `ValueError`. `amethyst rank` and `amethyst explain` print the message and exit with status 2. In the Python API, typed and multiplex queries need a relation ID, and omitting it also raises `ValueError`. For multiplex graphs, an explicit `relations` list must cover every relation ID used by the edges. A listed relation may have no edges.
 

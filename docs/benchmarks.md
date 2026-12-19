@@ -1,6 +1,6 @@
 # Benchmarks
 
-The reference latency is for one prediction or query on a single Intel Core i7-14700K thread. Memory includes the stored reference state and index. The random-split graph tasks use seeds 1–5 for accuracy and seed 0 for timing. The official splits and FAERS windows were reused during development. The [preprint](../paper/main.pdf) explains the scoring rule and evaluation protocols.
+The reference latency is for one prediction or query on a single Intel Core i7-14700K thread. Memory counts the stored reference state and index, not the memory of the running process. A graph query is one full score row. The random-split graph tasks use seeds 1–5 for accuracy and seed 0 for timing. The official splits and FAERS windows were reused during development. The [preprint](../paper/main.pdf) explains the scoring rule and evaluation protocols.
 
 ## Recorded results
 
@@ -19,6 +19,10 @@ The reference latency is for one prediction or query on a single Intel Core i7-1
 <!-- results:end -->
 
 AA is Adamic–Adar, RA is resource allocation and LR is logistic regression.
+
+The ogbl-biokg (typed) and DrugBank (multiplex) times are for a full row on one selected relation. The [timing harness](../src/bench_cells.py) passes relation 0 for BioKG and the first relation with at least 500 training edges for DrugBank. They are not averages over relations. Their memory figures count every relation.
+
+For `amethyst-ddi` on ogbl-ddi, the retained arrays are 18,043,188 bytes. The [reference CSV](../benchmarks/reference_results/i7-14700K/results.csv) also records a `process build_peak` of 385,757,184 resident bytes, about 386 MB, for the process that built them. That peak includes the interpreter, libraries and loaded graph.
 
 ¹ The BioKG resource-allocation baseline has a strict replay discrepancy: 0.6831057072 recorded versus 0.6831046343 recomputed. Both values round to 0.683. DrugBank's negative sampler could include known edges stored in reverse order, so the reported AUROC depends on a flawed evaluation protocol.
 
