@@ -1,0 +1,99 @@
+{
+  "faers_source": "https://fis.fda.gov/extensions/fpd-qde-faers/fpd-qde-faers.html",
+  "onsides_source": "https://github.com/tatonetti-lab/onsides/releases",
+  "snapshot": "2026-12-02",
+  "archives": {
+    "faers_ascii_2022q1.zip": {
+      "bytes": 67926472,
+      "sha256": "76cb17f81e49b145aefb108c7d6d486a8d39a86159e91de2e09f9ad9954c7291"
+    },
+    "faers_ascii_2022q2.zip": {
+      "bytes": 65860637,
+      "sha256": "3cc5a4fa96ff1ec58da4669e1e415cbf50812beef582244720cfa87a8df70d4f"
+    },
+    "faers_ascii_2022q3.zip": {
+      "bytes": 66272962,
+      "sha256": "810689d34c0f1a81599996f8d59619a2efa887ffda68850f9c2ab941c075986c"
+    },
+    "faers_ascii_2022q4.zip": {
+      "bytes": 72367913,
+      "sha256": "1bbf1b50724ff4048d8113ceced08b53707b19c4d6fd5cf47add01329ea7c534"
+    },
+    "faers_ascii_2023q1.zip": {
+      "bytes": 67476029,
+      "sha256": "3b5d7ee3fc78990bdde16db9e4a43f448344f2cecb835bfc6b7cbcecf726d8e6"
+    },
+    "faers_ascii_2023q2.zip": {
+      "bytes": 67650543,
+      "sha256": "e7f2f051317adf1561063d8241a64a015bc1694d64586386160eb60045f822fa"
+    },
+    "faers_ascii_2023q3.zip": {
+      "bytes": 63036207,
+      "sha256": "86120ac44667eaeed9551a53ea8af20ef33fe1fbdf835a52662e52fb7077dbb6"
+    },
+    "faers_ascii_2023q4.zip": {
+      "bytes": 72554591,
+      "sha256": "7e6b72848ed670900eaf78d24983c845f077091f71ffa7b9c310d590faebac62"
+    },
+    "faers_ascii_2024q1.zip": {
+      "bytes": 67446377,
+      "sha256": "12a086c473666c2c323c13ae82e0cf333ac2c8e63538ec5488054fcad5d5ae18"
+    },
+    "faers_ascii_2024q2.zip": {
+      "bytes": 67008112,
+      "sha256": "5d4d58828916a3823ae12c97d64d2849723d964793e4d1e436d98833f72ff05b"
+    },
+    "faers_ascii_2024q3.zip": {
+      "bytes": 66785004,
+      "sha256": "c13ce123e26e12d1533ebf494e482e7ae697d18b7169b9627f8b576a75111030"
+    },
+    "faers_ascii_2024q4.zip": {
+      "bytes": 68830688,
+      "sha256": "3866a1ccc5b08fcbc35c333239efd651ca08fa861244ac90f73d46ca5b17ab59"
+    },
+    "faers_ascii_2025q1.zip": {
+      "bytes": 67465250,
+      "sha256": "51c1dc440733fbbb0b6913b5382ce5b9a3510642a0c6bfd6239d26aa18346b69"
+    },
+    "faers_ascii_2025q2.zip": {
+      "bytes": 64494817,
+      "sha256": "e731a72f1c85b79c5d86706d9f8708cc2f4cef75c0a9caac7c28074da02a9074"
+    },
+    "faers_ascii_2025q3.zip": {
+      "bytes": 76715577,
+      "sha256": "a02b89ba6bc56e7c8c197f44389f1d3a816fe1bc2c1374b70a50dacf3d7012c3"
+    },
+    "faers_ascii_2025q4.zip": {
+      "bytes": 67144585,
+      "sha256": "1a31e6fdedd7442ffb0cd9d0dc8d2d27ee738e5ee2da34e629d82e47f8d418b6"
+    },
+    "faers_ascii_2026q1.zip": {
+      "bytes": 64078040,
+      "sha256": "ed36733361701ed5cf9bf240be4a360a765126e9ca06b3e5fd3fae7fe2ae5813"
+    },
+    "faers_ascii_2026q2.zip": {
+      "bytes": 63223614,
+      "sha256": "90213500721ecaf976ee45d8ad04aa2dbb80861d93c87fef67ccaf515919bf2a"
+    },
+    "faers_ascii_2026q3.zip": {
+      "bytes": 62624514,
+      "sha256": "8e08c7280389f3b18497646f267c0d1c74127cc19e0e2922be4808ef700b9d33"
+    },
+    "onsides_v2.0.0_20230309.tar.gz": {
+      "bytes": 122471311,
+      "sha256": "d1c27a5f3e539bbae48c9f0f144bf7a4184cce6b2bc271af997af225adb7633a"
+    },
+    "onsides_v2.0.0_20231113.tar.gz": {
+      "bytes": 117315602,
+      "sha256": "93331197df0aa9bd098e8c4dd399754c9704123152ea386feda608bfbfbabe78"
+    },
+    "onsides_v2.0.0_20240312.tar.gz": {
+      "bytes": 92079598,
+      "sha256": "feb8f3f41cd3a01fa70c730984150cece830b5b170543d47622790b8d2616466"
+    },
+    "onsides_v2.1.0_20240925.tar.gz": {
+      "bytes": 129377422,
+      "sha256": "7ba20fc1733f68bb233d865e23864df9e3ce90a16f0072e1763bc11980599fad"
+    }
+  }
+}
