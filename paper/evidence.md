@@ -30,6 +30,8 @@ A record such as A1 `Hits@20 test` is item `A1`, label `Hits@20 test` in the [ex
 | Default over Adamic-Adar under joint resampling: +0.385 [+0.335, +0.443] | None | None | Archived only | None |
 | Tuned joint interval [0.587, 0.742] | None | None | Archived only. The CSV holds a separate 1,000-draw run, [0.587, 0.750], marked `INFO` | None |
 
+A separate Windows AVX2 run of the recovered DDI2 and DDI4 generators reproduced the validation and test Hits@20 values exactly. The regenerated Jaccard and tuned score arrays differed from the archived arrays by at most $4.8\times10^{-7}$ for positives and $2.4\times10^{-7}$ for negatives. The 20th-highest negative and the positive counts above it matched. The generated arrays did not match the archived byte hashes, and the cause of the score drift remains unverified. DDI2's script hashes match its preregistration. The DDI4 script hashes come from the later handoff because that preregistration did not record them.
+
 ## Fixed default on seven graphs
 
 The point scores for both methods replay exactly. Protocol for every row: [CONF-DEFAULT].
@@ -46,8 +48,8 @@ The point scores for both methods replay exactly. Protocol for every row: [CONF-
 
 The following claims about these comparisons are archived only:
 
-- The seven Holm-corrected wins over Adamic-Adar. No stage recomputes the p-values.
-- The fourteen wins over common neighbours and resource allocation.
+- The seven Holm-corrected wins over Adamic-Adar use one primary metric per graph. Reapplying Holm correction to the archived p-values recovered all seven decisions. The underlying p-values and intervals were not regenerated from per-item scores.
+- Reapplying Holm correction to the archived p-values also recovered the fourteen wins over common neighbours and resource allocation. The locked scripts match the CONF-DEFAULT hashes, but the archive does not include the score arrays needed to resample the intervals directly.
 - The validation rule that preserved at least 83% of the tuned gain.
 
 ## Resplits and full BioKG
@@ -132,7 +134,7 @@ The as-of values come from a feature rebuild made after a leakage audit. [CONF-S
 | kir4 full | 0.0715, 0.0573, 0.0113 | 0.0713, 0.0574, 0.0110 | C3 | Within tolerance | [`signal`](#signal-stage) |
 | kir4 holdout | 0.0790, 0.0611, 0.0104 | 0.0778, 0.0612, 0.0098 | C4 | Within tolerance | [`signal`](#signal-stage) |
 
-The handoff record reports that all 12 checks passed on cached feature matrices. Those matrices were not rebuilt from the raw quarterly reports, so an end-to-end reconstruction is still unchecked. The same record reports that the private builder recreated the 1,105-drug knowledge base byte for byte.
+All 12 checks passed on cached feature matrices. A local build from raw quarterly reports did not match the archived matrix hashes, so an end-to-end result is still unverified. The [published builder](../docs/faers-kb.md) recreated the 1,105-drug knowledge base byte for byte using the pinned snapshots and the private archived ATC mapping.
 
 The converged logistic refit (0.1253, 0.1314, 0.0591, 0.0624) and the size of the leakage correction are archived only.
 
@@ -185,12 +187,12 @@ HyperFusion 0.9972 on DDI and RelEns 0.9618 on BioKG are from the OGB board fetc
 
 ## Figures outside the preprint
 
-The repository also reports two later results. Neither has a public replay stage.
+The repository also reports two later results. Neither has a stage in `benchmarks/replay.py`. The Collab score has its own replay tool.
 
 | Figure | Where it appears | Status |
 | --- | --- | --- |
-| Collab default preset, Hits@50 0.6202 | [README](../README.md#results) | Later temporal study with its own sealed split ledger. No verified match to the published leaderboard split. `d1` and `d2` do not reproduce it. Archived only, private inputs |
-| 21 scaffold-resplit comparisons: 0 wins, 6 losses, 15 underpowered | [Benchmark report](../docs/benchmarks.md#published-comparisons) | Separate fits and predictions. Archived only |
+| Collab default preset, Hits@50 0.6202 | [README](../README.md#results) | Exact within 1e-12 on the reference machine, with fresh predictions from the checksummed official archive using the [replay tool](../docs/collab-default-replay.md). Recorded by a later temporal study on a reused test year. No verified comparison with published scores. `d1` and `d2` do not compute it |
+| 21 scaffold-resplit comparisons: 0 wins, 6 losses, 15 underpowered | [Split provenance](../docs/research-split-provenance.md) | Independently re-scored from archived predictions. Fresh fits and public replay remain unverified |
 
 The handoff's replay of 220 CONF-TDC3 metrics rescores saved predictions from the earlier fixed test. It does not refit a model, and it is not evidence for the scaffold-resplit study.
 
@@ -250,7 +252,7 @@ python benchmarks/replay.py --stages tdc --no-timing --out benchmarks/results/ev
 
 ### Signal stage
 
-This needs the FAERS quarterly archives, pinned label inputs and a `data/realkb.json` built with the private builder. The [handoff status table](../benchmarks/README.md#use-the-private-research-handoff) lists them.
+This needs the FAERS quarterly archives, pinned label inputs and a `data/realkb.json`. Follow the [knowledge-base guide](../docs/faers-kb.md) for the published builder and the ATC mapping limitation.
 
 ```sh
 python -m pip install -e ".[signal-build]"

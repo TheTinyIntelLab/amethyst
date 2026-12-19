@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="448" viewBox="0 0 960 448" role="img" aria-labelledby="title desc">
   <title id="title">Published leaderboard references, not matched runs</title>
-  <desc id="desc">Charts for OGB DDI and OGB BioKG show Amethyst beside the first two leaderboard entries on the same named benchmark and metric. DDI shows the tuned preset at 0.688 and the default preset at 0.573. The OGB Collab chart shows the two leaderboard entries, with Amethyst's archived score, 0.6202, listed below a divider without a bar because its split match is unverified.</desc>
+  <desc id="desc">Charts for OGB DDI and OGB BioKG show Amethyst beside the first two leaderboard entries on the same named benchmark and metric. DDI shows the tuned preset at 0.688 and the default preset at 0.573. The OGB Collab chart shows the two leaderboard entries, with Amethyst's score, 0.6202, listed below a divider without a bar because it has no verified comparison with the published scores.</desc>
   <rect width="960" height="448" rx="16" fill="#faf7ff"/>
   <g fill="#28223b" font-family="system-ui,Segoe UI,sans-serif">
     <text x="24" y="37" font-size="24" font-weight="700">Published leaderboard references, not matched runs</text>
@@ -51,9 +51,9 @@
     <rect x="167" y="324" width="491.04" height="12" rx="3" fill="#8b80ab"/>
     <text x="921" y="334" font-size="13" font-weight="650" text-anchor="end">0.7096</text>
     <line x1="39" y1="346" x2="921" y2="346" stroke="#8b80ab" stroke-dasharray="4 4"/>
-    <text x="39" y="369" font-size="13" font-weight="650">Amethyst, archived (split match unverified)</text>
+    <text x="39" y="369" font-size="13" font-weight="650">Amethyst default (split match unverified)</text>
     <text x="921" y="369" font-size="13" font-weight="650" text-anchor="end">0.6202†</text>
     <text x="24" y="413" font-size="13" font-weight="400" fill="#544968">Leaderboard scores are published references, not rerun. These are not matched comparisons. The README lists snapshot dates.</text>
-    <text x="24" y="431" font-size="13" font-weight="400" fill="#544968">† Archived result from private inputs. No public replay or verified match to the leaders’ split.</text>
+    <text x="24" y="431" font-size="13" font-weight="400" fill="#544968">† Fresh replay from the checksummed official archive. No verified comparison with the leaders’ scores.</text>
   </g>
 </svg>

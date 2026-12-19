@@ -32,7 +32,7 @@ For `amethyst-ddi` on ogbl-ddi, the retained arrays are 18,043,188 bytes. The [r
 
 ## Published comparisons
 
-The Amethyst Collab score is archived, and its split has no verified match to the one behind the published scores. Do not read that row as a head-to-head comparison.
+The Amethyst Collab score has no verified comparison with the published scores, because its split has not been matched to the one behind them. Do not read that row as a head-to-head comparison.
 
 | Task | Metric | Amethyst | Published #1 | Published #2 |
 | --- | --- | ---: | --- | --- |
@@ -41,7 +41,7 @@ The Amethyst Collab score is archived, and its split has no verified match to th
 | ogbl-collab | Hits@50 | 0.6202† (split match unverified) | HyperFusion 0.7129 | GIDN@YITU 0.7096 |
 | hERG | AUROC | 0.894<!--B1:hERG TINY4 AUROC mean s1-5--> | MapLight + GNN 0.880 | CFA 0.875 |
 
-† Archived result from a later temporal study with private inputs and its own sealed split ledger. No public stage reproduces it.
+† Recorded by a later temporal study on a reused test year. A [separate replay tool](collab-default-replay.md) computes it again from the checksummed official archive. The `d1` and `d2` stages do not.
 
 The DDI row above uses the tuned `amethyst-ddi` preset. The `default` preset recorded 0.573216<!--A2:Hits@20 test--> Hits@20 on the same official split, against 0.186075<!--A3:AA Hits@20 test--> for Adamic–Adar.
 

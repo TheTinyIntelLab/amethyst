@@ -91,9 +91,9 @@ In the reference run the tuned DDI preset retained 18 MB of graph and index arra
 
 ### Published leaderboard references
 
-These scores come from public leaderboards and were not rerun beside Amethyst. They show the distance to trained models and are not matched comparisons. The Amethyst Collab score, 0.6202, is archived, and its split has no verified match to the one behind the published Collab scores.
+These scores come from public leaderboards and were not rerun beside Amethyst. They show the distance to trained models and are not matched comparisons. The Amethyst Collab score, 0.6202, has no verified comparison with the published Collab scores. A [fresh replay](docs/collab-default-replay.md) from the checksummed official archive reproduces it, on a test year that was reused during development.
 
-![Published reference scores for OGB DDI, BioKG and Collab, not matched runs. DDI shows Amethyst's tuned and default presets, BioKG shows Amethyst's typed scorer, and Amethyst's archived Collab score is listed separately because its split match is unverified.](images/frontier-results.svg)
+![Published reference scores for OGB DDI, BioKG and Collab, not matched runs. DDI shows Amethyst's tuned and default presets, BioKG shows Amethyst's typed scorer, and Amethyst's Collab score is listed separately because it has no verified comparison with the published scores.](images/frontier-results.svg)
 
 | Benchmark | Metric | Amethyst | Published #1 | Published #2 |
 | --- | --- | ---: | --- | --- |
@@ -101,7 +101,7 @@ These scores come from public leaderboards and were not rerun beside Amethyst. T
 | [OGB BioKG](https://ogb.stanford.edu/docs/leader_linkprop/#ogbl-biokg) | MRR | 0.804 | RelEns 0.9618 | ComplEx² 0.8583 |
 | [OGB Collab](https://ogb.stanford.edu/docs/leader_linkprop/#ogbl-collab) | Hits@50 | 0.6202† (split match unverified) | HyperFusion 0.7129 | GIDN@YITU 0.7096 |
 
-† Archived result from a later temporal study with private inputs and its own sealed split ledger. The public `d1` and `d2` stages do not reproduce it.
+† Recorded by a later temporal study and [replayed from the official archive](docs/collab-default-replay.md). The `d1` and `d2` stages do not compute it.
 
 The published scores are higher than Amethyst's on DDI and BioKG. The published Collab scores are also higher than 0.6202, subject to the unverified split match. This checkout records snapshot dates for HyperFusion on DDI and RelEns on BioKG (4 December 2026) and HyperFusion on Collab (2 December). It records no retrieval date for ELGNN, ComplEx² or GIDN@YITU.
 
