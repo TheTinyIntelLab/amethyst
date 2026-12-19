@@ -23,7 +23,7 @@
 
 Amethyst ranks missing graph links by looking for nodes with similar sets of neighbours. If several analogues already link to a candidate, that candidate moves up the list. The graph scorer learns zero parameters and can show which neighbours contributed to a score.
 
-<img src="images/architecture.png" alt="Three scoring paths. Graph edges build an analogue index for link ranking and explanations. Labelled molecules supply reference scores for property prediction. Adverse-event features and labels train gradient-boosted trees for signal scoring." width="100%">
+<img src="images/architecture.svg" alt="The quick-start graph shows why node 4 ranks first for node 0. Shared neighbours make node 1 an analogue. Its known link to node 4 supplies the forward vote, and two reverse contributions bring the total score to 2.0." width="100%">
 
 ## How it works
 
@@ -67,7 +67,7 @@ Use `PropertyPredictor` with labelled training molecules and `SignalModel` with 
 
 ## Results
 
-![Grouped bar chart comparing Amethyst and Adamic–Adar. DDI Hits@20 is 0.688 versus 0.186, HuRI AUROC is 0.889 versus 0.771, and TWOSIDES AUROC is 0.961 versus 0.917.](images/benchmark-results.png)
+![Grouped bar chart comparing Amethyst and Adamic–Adar. DDI Hits@20 is 0.688 versus 0.186, HuRI AUROC is 0.889 versus 0.771, and TWOSIDES AUROC is 0.961 versus 0.917.](images/benchmark-results.svg)
 
 The largest gain shown is on DDI. The zero-parameter preset scored **0.688 Hits@20** against **0.186** for Adamic–Adar on the same official split. The DDI index and graph used **18 MB** in the reference run. HuRI and TWOSIDES show smaller gains over Adamic–Adar on the project's own edge splits. Those rows report mean AUROC over five splits.
 
