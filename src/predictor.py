@@ -151,8 +151,10 @@ class LinkPredictor:
 
     @staticmethod
     def _check_range(ids, size, what):
-        if len(ids) and ids.max() >= size:
-            raise ValueError(f"{what} id {int(ids.max())} out of range (size {size})")
+        if len(ids):
+            low, high = int(ids.min()), int(ids.max())
+            if low < 0 or high >= size:
+                raise ValueError(f"{what} id {low if low < 0 else high} out of range (size {size})")
 
     # ------------------------------------------------------------------ scoring
     def _channel_scores(self, channel, heads, tails):
@@ -218,7 +220,7 @@ class LinkPredictor:
             names = names.get(side)
             if names is None:
                 return None
-        return names[node]
+        return names[node] if node < len(names) else None  # nodes added after construction may be unnamed
 
     def _direction_terms(self, channel, query, target, label, deg):
         idx = channel.index
@@ -251,9 +253,9 @@ class LinkPredictor:
     def explain(self, head, tail, relation=None, top=None, direction="tail"):
         """Per-analogue decomposition of score(head, tail). Σ contributions == score (1e-6 rel f32, 1e-12 f64)."""
         head, tail = int(head), int(tail)
+        channel = self._channel(relation, direction)  # validates relation before int(relation) below
         triple = [head, tail] if self.graph.kind in ("uni", "bi") else [head, tail, int(relation)]
         score = float(self.score(np.array([triple]), direction=direction)[0])
-        channel = self._channel(relation, direction)
         query, target = (head, tail) if direction == "tail" or channel.sym else (tail, head)
         deg = analogy.degrees(channel.matrix)
         terms, silent, evidence = self._direction_terms(channel, query, target, "h->t", deg)

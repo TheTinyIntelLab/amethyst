@@ -196,7 +196,10 @@ def main(argv=None):
     if args.command == "presets":
         return cmd_presets()
     if args.command in ("explain", "rank"):
-        return cmd_explain_rank(args)
+        try:
+            return cmd_explain_rank(args)
+        except ValueError as error:
+            p.error(str(error))
     if args.command == "bench":
         from amethyst.bench import main as bench
 

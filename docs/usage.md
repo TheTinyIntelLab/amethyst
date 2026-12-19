@@ -12,6 +12,10 @@ Install from the repository checkout with `python -m pip install -e .`. The grap
 
 Use `score` when you already have candidate pairs and `rank` when you want suggestions for one node. On supported presets, `explain` shows which analogues contributed to a score. When the input graph changes, `add_node`, `add_edges` and `remove_edges` refresh the affected index rows.
 
+Node IDs run from 0 to one less than the node count on their side or type. A query outside that range, including a negative ID, raises `ValueError`. `amethyst rank` and `amethyst explain` print the message and exit with status 2. In the Python API, typed and multiplex queries need a relation ID, and omitting it also raises `ValueError`. For multiplex graphs, an explicit `relations` list must cover every relation ID used by the edges. A listed relation may have no edges.
+
+If you pass `node_names` to `Graph.from_edges`, explanation terms carry the matching label. A node beyond the end of that list, such as one appended with `add_node`, has `name=None`. Your list is not modified.
+
 The command line accepts headerless two-column edge lists or an `.npz` file containing an `edges` array. Specify the node count if the edge list omits isolated nodes.
 
 ```sh

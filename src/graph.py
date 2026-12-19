@@ -73,12 +73,16 @@ class Graph:
             n = int(num_nodes) if num_nodes is not None else int(E[:, :2].max()) + 1 if len(E) else 0
             if len(E) and E[:, :2].max() >= n:
                 raise ValueError("edge id >= num_nodes")
-            rels = sorted(set(E[:, 2].tolist())) if relations is None else sorted(relations)
+            used = set(E[:, 2].tolist())
+            rels = sorted(used if relations is None else {int(r) for r in relations})
+            unknown = used - set(rels)
+            if unknown:
+                raise ValueError(f"edges use relations not in `relations`: {sorted(unknown)[:5]}")
             adjacency = {}
             for r in rels:
                 m = E[:, 2] == r
-                adjacency[int(r)] = symmetric_csr(E[m, 0], E[m, 1], n)
-            return cls(kind, n, relations={int(r): None for r in rels}, node_names=node_names, adjacency=adjacency)
+                adjacency[r] = symmetric_csr(E[m, 0], E[m, 1], n)
+            return cls(kind, n, relations=dict.fromkeys(rels), node_names=node_names, adjacency=adjacency)
         # typed
         if not isinstance(num_nodes, dict) or not isinstance(relations, dict):
             raise ValueError("typed graphs need num_nodes={type: count} and relations={relation: (head_type, tail_type)}")
