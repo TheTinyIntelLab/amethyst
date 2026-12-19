@@ -67,23 +67,22 @@ Use `PropertyPredictor` with labelled training molecules and `SignalModel` with 
 
 ## Results
 
-![Grouped bar chart comparing Amethyst and Adamic–Adar. DDI Hits@20 is 0.688 versus 0.186, HuRI AUROC is 0.889 versus 0.771, and TWOSIDES AUROC is 0.961 versus 0.917.](images/benchmark-results.svg)
+![Amethyst compared with the top two published models on OGB DDI, BioKG and Collab, and TDC hERG. Exact scores and source links follow in the table.](images/frontier-results.svg)
 
-The largest gain shown is on DDI. The zero-parameter preset scored **0.688 Hits@20** against **0.186** for Adamic–Adar on the same official split. The DDI index and graph used **18 MB** in the reference run. HuRI and TWOSIDES show smaller gains over Adamic–Adar on the project's own edge splits. Those rows report mean AUROC over five splits.
+| Benchmark | Metric | Amethyst | Published #1 | Published #2 |
+| --- | --- | ---: | --- | --- |
+| [OGB DDI](https://ogb.stanford.edu/docs/leader_linkprop/#ogbl-ddi) | Hits@20 | 0.688 | HyperFusion 0.9972 | ELGNN 0.9777 |
+| [OGB BioKG](https://ogb.stanford.edu/docs/leader_linkprop/#ogbl-biokg) | MRR | 0.804 | RelEns 0.9618 | ComplEx² 0.8583 |
+| [OGB Collab](https://ogb.stanford.edu/docs/leader_linkprop/#ogbl-collab) | Hits@50 | 0.6202 | HyperFusion 0.7129 | GIDN@YITU 0.7096 |
+| [TDC hERG](https://tdcommons.ai/benchmark/admet_group/20herg/) | AUROC | 0.894 | MapLight + GNN 0.880 | CFA 0.875 |
 
-The frontier column lists the published leader where the benchmark has a comparable leaderboard. For project splits, the local baseline gives the direct comparison.
+The OGB leaders score higher on all three graph tasks. Amethyst's hERG score is numerically higher than the two published references. It remains unsubmitted and missed its strict replay tolerance. The published scores come from the linked leaderboards and were evaluated separately from Amethyst.
 
-| Benchmark | Metric | Amethyst | Frontier model or same-split baseline |
-| --- | --- | ---: | --- |
-| OGB DDI | Hits@20 | 0.688 | [HyperFusion](https://ogb.stanford.edu/docs/leader_linkprop/#ogbl-ddi) 0.9972 |
-| OGB BioKG | MRR | 0.804 | [RelEns](https://ogb.stanford.edu/docs/leader_linkprop/#ogbl-biokg) 0.9618 |
-| OGB Collab | Hits@50 | 0.6202 | [HyperFusion](https://ogb.stanford.edu/docs/leader_linkprop/#ogbl-collab) 0.7129 |
-| TDC hERG | AUROC | 0.894 | [MapLight + GNN](https://tdcommons.ai/benchmark/admet_group/20herg/) 0.880 |
-| HuRI | AUROC | 0.889 | Adamic–Adar 0.771 locally. No verified frontier score on this split. |
-| TWOSIDES | AUROC | 0.961 | Adamic–Adar 0.917 locally. No verified frontier score on this split. |
-| FAERS kir3 FULL | AUPRC | 0.171 | Logistic regression 0.124 locally. No verified frontier score for this setup. |
+### Results against local baselines
 
-The published OGB references lead on DDI, BioKG and Collab. The hERG score is an unsubmitted result with a known strict replay discrepancy. The [benchmark report](docs/benchmarks.md) includes all 22 TDC endpoints, dataset splits, memory measurements and replay caveats.
+![DDI, HuRI and TWOSIDES comparison with Adamic–Adar on the same inputs.](images/benchmark-results.svg)
+
+On the official DDI split, the zero-parameter preset scored **0.688 Hits@20** against **0.186** for Adamic–Adar. The DDI index and graph used **18 MB** in the reference run. HuRI and TWOSIDES use project splits with no verified frontier score. The [benchmark report](docs/benchmarks.md) includes all 22 TDC endpoints, dataset splits, memory measurements and replay caveats.
 
 ## Reproduce a benchmark
 

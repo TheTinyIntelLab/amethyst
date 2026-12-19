@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+  <title id="title">Amethyst vs. the top two published models</title>
+  <desc id="desc">Four charts show Amethyst and the first two leaderboard entries on the same named benchmark and metric. Exact values are shown next to each bar and in the README table.</desc>
+  <rect width="960" height="420" rx="16" fill="#faf7ff"/>
+  <g fill="#28223b" font-family="system-ui,Segoe UI,sans-serif">
+    <text x="24" y="37" font-size="24" font-weight="700">Amethyst vs. the top two published models</text>
+    <text x="24" y="61" font-size="14" fill="#544968">Read each panel on its own. Bars run from 0 to 1 and higher is better.</text>
+    <rect x="24" y="80" width="446" height="132" rx="10" fill="#fff" stroke="#ddd1f3"/>
+    <text x="39" y="107" font-size="17" font-weight="700">OGB DDI</text>
+    <text x="455" y="107" text-anchor="end" font-size="13" fill="#544968">Hits@20</text>
+    <text x="39" y="136" font-size="13" font-weight="650">Amethyst</text>
+    <rect x="167" y="126" width="226" height="12" rx="3" fill="#f0ebf8"/>
+    <rect x="167" y="126" width="155.49" height="12" rx="3" fill="#b6a1ed"/>
+    <text x="455" y="136" text-anchor="end" font-size="13" font-weight="650">0.688</text>
+    <text x="39" y="161" font-size="13" font-weight="400">HyperFusion</text>
+    <rect x="167" y="151" width="226" height="12" rx="3" fill="#f0ebf8"/>
+    <rect x="167" y="151" width="225.37" height="12" rx="3" fill="#504374"/>
+    <text x="455" y="161" text-anchor="end" font-size="13" font-weight="650">0.9972</text>
+    <text x="39" y="186" font-size="13" font-weight="400">ELGNN</text>
+    <rect x="167" y="176" width="226" height="12" rx="3" fill="#f0ebf8"/>
+    <rect x="167" y="176" width="220.96" height="12" rx="3" fill="#8b80ab"/>
+    <text x="455" y="186" text-anchor="end" font-size="13" font-weight="650">0.9777</text>
+    <rect x="490" y="80" width="446" height="132" rx="10" fill="#fff" stroke="#ddd1f3"/>
+    <text x="505" y="107" font-size="17" font-weight="700">OGB BioKG</text>
+    <text x="921" y="107" text-anchor="end" font-size="13" fill="#544968">MRR</text>
+    <text x="505" y="136" font-size="13" font-weight="650">Amethyst</text>
+    <rect x="633" y="126" width="226" height="12" rx="3" fill="#f0ebf8"/>
+    <rect x="633" y="126" width="181.70" height="12" rx="3" fill="#b6a1ed"/>
+    <text x="921" y="136" text-anchor="end" font-size="13" font-weight="650">0.804</text>
+    <text x="505" y="161" font-size="13" font-weight="400">RelEns</text>
+    <rect x="633" y="151" width="226" height="12" rx="3" fill="#f0ebf8"/>
+    <rect x="633" y="151" width="217.37" height="12" rx="3" fill="#504374"/>
+    <text x="921" y="161" text-anchor="end" font-size="13" font-weight="650">0.9618</text>
+    <text x="505" y="186" font-size="13" font-weight="400">ComplEx²</text>
+    <rect x="633" y="176" width="226" height="12" rx="3" fill="#f0ebf8"/>
+    <rect x="633" y="176" width="193.98" height="12" rx="3" fill="#8b80ab"/>
+    <text x="921" y="186" text-anchor="end" font-size="13" font-weight="650">0.8583</text>
+    <rect x="24" y="228" width="446" height="132" rx="10" fill="#fff" stroke="#ddd1f3"/>
+    <text x="39" y="255" font-size="17" font-weight="700">OGB Collab</text>
+    <text x="455" y="255" text-anchor="end" font-size="13" fill="#544968">Hits@50</text>
+    <text x="39" y="284" font-size="13" font-weight="650">Amethyst</text>
+    <rect x="167" y="274" width="226" height="12" rx="3" fill="#f0ebf8"/>
+    <rect x="167" y="274" width="140.17" height="12" rx="3" fill="#b6a1ed"/>
+    <text x="455" y="284" text-anchor="end" font-size="13" font-weight="650">0.6202</text>
+    <text x="39" y="309" font-size="13" font-weight="400">HyperFusion</text>
+    <rect x="167" y="299" width="226" height="12" rx="3" fill="#f0ebf8"/>
+    <rect x="167" y="299" width="161.12" height="12" rx="3" fill="#504374"/>
+    <text x="455" y="309" text-anchor="end" font-size="13" font-weight="650">0.7129</text>
+    <text x="39" y="334" font-size="13" font-weight="400">GIDN@YITU</text>
+    <rect x="167" y="324" width="226" height="12" rx="3" fill="#f0ebf8"/>
+    <rect x="167" y="324" width="160.37" height="12" rx="3" fill="#8b80ab"/>
+    <text x="455" y="334" text-anchor="end" font-size="13" font-weight="650">0.7096</text>
+    <rect x="490" y="228" width="446" height="132" rx="10" fill="#fff" stroke="#ddd1f3"/>
+    <text x="505" y="255" font-size="17" font-weight="700">TDC hERG</text>
+    <text x="921" y="255" text-anchor="end" font-size="13" fill="#544968">AUROC</text>
+    <text x="505" y="284" font-size="13" font-weight="650">Amethyst</text>
+    <rect x="633" y="274" width="226" height="12" rx="3" fill="#f0ebf8"/>
+    <rect x="633" y="274" width="202.04" height="12" rx="3" fill="#b6a1ed"/>
+    <text x="921" y="284" text-anchor="end" font-size="13" font-weight="650">0.894</text>
+    <text x="505" y="309" font-size="13" font-weight="400">MapLight + GNN</text>
+    <rect x="633" y="299" width="226" height="12" rx="3" fill="#f0ebf8"/>
+    <rect x="633" y="299" width="198.88" height="12" rx="3" fill="#504374"/>
+    <text x="921" y="309" text-anchor="end" font-size="13" font-weight="650">0.880</text>
+    <text x="505" y="334" font-size="13" font-weight="400">CFA</text>
+    <rect x="633" y="324" width="226" height="12" rx="3" fill="#f0ebf8"/>
+    <rect x="633" y="324" width="197.75" height="12" rx="3" fill="#8b80ab"/>
+    <text x="921" y="334" text-anchor="end" font-size="13" font-weight="650">0.875</text>
+    <text x="24" y="388" font-size="13" fill="#544968">OGB and TDC leaderboard scores are published references. The submissions were not rerun together.</text>
+    <text x="24" y="406" font-size="13" fill="#544968">Amethyst hERG is unsubmitted and has a strict replay discrepancy.</text>
+  </g>
+</svg>

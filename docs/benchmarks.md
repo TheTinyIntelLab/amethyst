@@ -28,14 +28,14 @@ AA is Adamic?Adar, RA is resource allocation and LR is logistic regression.
 
 ## Published comparisons
 
-| Task | Metric | Amethyst | Published comparison |
-| --- | --- | ---: | ---: |
-| ogbl-ddi | Hits@20 | 0.688<!--A1:Hits@20 test--> | 0.9972 HyperFusion |
-| ogbl-biokg | MRR | 0.804<!--A14:MRR--> | 0.9618 RelEns |
-| ogbl-collab | Hits@50 | 0.6202 | 0.7129 HyperFusion |
-| hERG | AUROC | 0.894<!--B1:hERG TINY4 AUROC mean s1-5--> | 0.880 MapLight + GNN |
+| Task | Metric | Amethyst | Published #1 | Published #2 |
+| --- | --- | ---: | --- | --- |
+| ogbl-ddi | Hits@20 | 0.688<!--A1:Hits@20 test--> | HyperFusion 0.9972 | ELGNN 0.9777 |
+| ogbl-biokg | MRR | 0.804<!--A14:MRR--> | RelEns 0.9618 | ComplEx² 0.8583 |
+| ogbl-collab | Hits@50 | 0.6202 | HyperFusion 0.7129 | GIDN@YITU 0.7096 |
+| hERG | AUROC | 0.894<!--B1:hERG TINY4 AUROC mean s1-5--> | MapLight + GNN 0.880 | CFA 0.875 |
 
-These comparisons use the [OGB leaderboard](https://ogb.stanford.edu/docs/leader_linkprop/) and [TDC ADMET leaderboard](https://tdcommons.ai/benchmark/admet_group/overview/) values recorded during the project. Competitors were not rerun under matched conditions. The numerical hERG lead is unsubmitted and carries the replay caveat above. Across 21 scaffold-resplit comparisons with tuned conventional models, Amethyst had zero wins, six losses and 15 underpowered comparisons.
+The two published models per task are the top entries on the [OGB link prediction leaderboards](https://ogb.stanford.edu/docs/leader_linkprop/) and [TDC hERG leaderboard](https://tdcommons.ai/benchmark/admet_group/20herg/). Competitors were not rerun under matched conditions. The numerical hERG lead is unsubmitted and carries the replay caveat above. Across 21 scaffold-resplit comparisons with tuned conventional models, Amethyst had zero wins, six losses and 15 underpowered comparisons.
 
 ## TDC ADMET leaderboard references
 
