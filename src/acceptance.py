@@ -9,7 +9,7 @@ Verdicts (§4.0):
   INFO         no expected value; reported only
   NOT RUN      with the reason (missing data / extra / not implemented / infeasible)
 Two more categories exist only in a separate AMENDED column and never replace the strict verdict: HW_NOISE and
-REF_ISA (see `AMENDED` below).
+REF_ISA (see `AMENDED` below). Both are historical diagnoses of recorded runs; neither is re-established by a new run.
 Run order: A4, A4b → A1–A3 → A5–A11 → A12–A15 → A16 → A17 → B → D → C.
 Expected values: results/acceptance_expected.json (built by tools/extract_expected.py from the locked files).
 """
@@ -75,7 +75,8 @@ def judge(row, n_flip_base=None):
     return row
 
 
-# Diagnoses attached to a row only when it FAILs. They explain; they never change the verdict.
+# Diagnoses attached to a row only when it FAILs. They were made on recorded runs and never change the verdict.
+HISTORICAL = "historical diagnosis of a recorded run, not re-established here: "
 DIAGNOSES = {
     ("A15", "RA MRR"): "float32 sums break exact ties: all 26 queries where the lock and the API rank differently hold "
                        "an exact tie; in exact arithmetic the lock is wrong on 14 of them and the API on 21 "
@@ -105,7 +106,7 @@ class Context:
                   scope=scope)
         judge(row, n_flip_base)
         if row.verdict == "FAIL" and (item, label) in DIAGNOSES:
-            row.note = (row.note + "; " + DIAGNOSES[item, label]).lstrip("; ")
+            row.note = (row.note + "; " + HISTORICAL + DIAGNOSES[item, label]).lstrip("; ")
         return row
 
     def not_run(self, item, reason, dataset=""):
@@ -150,9 +151,16 @@ def _timed_predictor(graph, preset, **overrides):
 def run_golden(ctx):
     rows = []
     for item, stem in (("A4", "t21u_ddi_NEW_jac8k20_test"), ("A4b", "t28u_ddi_cosmix_a65_q10_k20_test")):
-        pos = np.load(GOLDEN / f"{stem}pos.npy", allow_pickle=False)
-        neg = np.load(GOLDEN / f"{stem}neg.npy", allow_pickle=False)
-        rows.append(ctx.row(item, "Hits@20", "ogbl-ddi golden arrays (offline)", hits_vec(pos, neg, 20).mean()))
+        dataset = "ogbl-ddi golden arrays (offline)"
+        try:
+            pos = np.load(GOLDEN / f"{stem}pos.npy", allow_pickle=False)
+            neg = np.load(GOLDEN / f"{stem}neg.npy", allow_pickle=False)
+        except FileNotFoundError as error:  # the arrays are private; say which one and keep going
+            spec = ctx.expected[item]["Hits@20"]
+            reason = f"missing archived reference array: {Path(error.filename).name} (see AMETHYST_REFERENCE_DATA)"
+            rows.append(Row(item, dataset, "Hits@20", spec["value"], tol=spec["tol"], note=reason, source=spec["source"]))
+            continue
+        rows.append(ctx.row(item, "Hits@20", dataset, hits_vec(pos, neg, 20).mean()))
     return rows
 
 
@@ -1050,8 +1058,8 @@ ORDER = list(STAGES)
 
 
 def run(stages=None, data=None, log=print, timing=True, out_dir=None):
-    """Run the stages in spec order. With out_dir, each finished stage is saved as out_dir/<stage>.json so separate
-    runs (one heavy job at a time) accumulate into one report (`collect`)."""
+    """Run the stages in spec order. With out_dir, each finished stage is saved as out_dir/<stage>.json for `collect`,
+    which reads whatever is there: give each run a new directory (as `verify.replay` does) to keep old results out."""
     ctx = Context(data, log, timing)
     rows = []
     for stage in sorted(stages or ORDER, key=ORDER.index):
@@ -1105,7 +1113,7 @@ def collect(out_dir):
     for r in rows:  # diagnoses written after a stage ran still reach its FAIL rows
         text = DIAGNOSES.get((r.id, r.metric))
         if r.verdict == "FAIL" and text and text not in r.note:
-            r.note = (r.note + "; " + text).lstrip("; ")
+            r.note = (r.note + "; " + HISTORICAL + text).lstrip("; ")
     return rows, efficiency, runs
 
 
@@ -1119,7 +1127,9 @@ def _expected_metrics(ctx, stage, item):
 
 
 # Amended verdicts (v4 decisions A and C) sit in a separate column. The strict verdict is never changed, and strict
-# totals always come first. A FAIL row gets one only with a shown cause:
+# totals always come first, and only the strict verdict decides an exit code. A FAIL row gets a label only when a cause
+# was shown for that row in a recorded run. The label is matched by (id, metric) and a gap limit, so on a new run it says
+# what happened before, not what caused this gap:
 #   HW_NOISE  float32 reduction order (thread count, CPU kernel) in a TDC computation. Every row must show: a whole
 #             number of single ranking-pair flips, or a relative MAE gap <= 1e-4; per-seed Pearson correlation
 #             >= 0.9999 with the locked predictions; and no seed mean moving at the published precision (3 decimals, or
@@ -1241,11 +1251,13 @@ def fmt(x, digits=10):
     return f"{x:.3e}" if isinstance(x, float) else str(x)
 
 
+AMENDED_NOTE = ("The amended column (HW_NOISE, REF_ISA) repeats a historical diagnosis of the same row in a recorded run. "
+                "It is not a proven cause of a gap measured now: the strict FAIL stands and decides the exit code.")
+
 RULES = ("Verdicts: EXACT = |diff| <= tolerance (1e-6 unless the expected value was "
          "stored rounded); PASS_TOL = the Signal rows C1-C4 only, AUPRC within 0.005 or a confidence interval above zero; "
          "FLOAT_NOISE only for ogbl-ddi Hits@K with |diff| <= min(2e-5, 5/n); INFO = no expected value; anything else "
-         "is FAIL. NOT RUN rows give the reason. The amended column (HW_NOISE, REF_ISA) attributes a FAIL to a shown "
-         "cause and never replaces the strict verdict. The D1 subsample and strict D4 rows are not pass criteria but "
+         f"is FAIL. NOT RUN rows give the reason. {AMENDED_NOTE} The D1 subsample and strict D4 rows are not pass criteria but "
          "still count as strict FAILs. "
          "Every `got` value was computed in the stage run listed below through "
          "the public API; nothing is read from a results record.")
@@ -1263,7 +1275,7 @@ def report(rows, efficiency=(), environment=None, title="Acceptance report", run
               "|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         scope = "" if r.scope.startswith("headline") else f" ({r.scope})"
-        why = f"{amended(r)}: {AMENDED[r.id, r.metric][1]}" if amended(r) != r.verdict else ""
+        why = f"{amended(r)} (historical): {AMENDED[r.id, r.metric][1]}" if amended(r) != r.verdict else ""
         metric = r.metric.replace("|", "\\|")
         lines.append(f"| {r.id}{scope} | {r.dataset} | {metric} | {fmt(r.expected)} | {fmt(r.got)} | "
                      f"{fmt(r.diff, 3) if r.diff is None else f'{r.diff:.2e}'} | {fmt(r.tol, 6)} | "
@@ -1281,4 +1293,8 @@ def report(rows, efficiency=(), environment=None, title="Acceptance report", run
 
 
 def exit_code(rows):
-    return 1 if any(r.verdict == "FAIL" for r in rows) else 0
+    """For the rows a run asked for. 1: a strict FAIL, whatever its amended label. 2: otherwise, something did not run.
+    0: every row ran and none failed."""
+    if any(r.verdict == "FAIL" for r in rows):
+        return 1
+    return 2 if not rows or any(r.verdict == "NOT RUN" for r in rows) else 0

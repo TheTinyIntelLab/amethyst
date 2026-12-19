@@ -4,7 +4,8 @@ Every timing runs in its own child process with the thread variables set before 
 Scores come from the code the acceptance stages call; nothing here scores a link by itself. One run writes
 environment.json, results.json, results.csv, summary.md and log.txt.
 
-Exit 1 means a check failed or a cell crashed; exit 2 means a suite asked for by name could not run.
+Exit 1 means a check failed strictly (an amended label does not change that) or a cell crashed; exit 2 means a suite
+asked for by name could not run.
 """
 
 import argparse
@@ -410,7 +411,7 @@ class Run:
         for r in self.rows:
             if r["suite"] in ("latency", "memory", "scaling"):
                 r["noisy"] = self.noisy("latency" if r["suite"] == "memory" else r["suite"])
-        failed = [r for r in self.rows if r["verdict"] == "FAIL" and r["amended"] in ("", "FAIL")]
+        failed = [r for r in self.rows if r["verdict"] == "FAIL"]  # the amended column is history, not a pass
         code = 1 if failed or self.errors else 2 if self.unrunnable else 0
         with (self.out / "results.csv").open("w", encoding="utf-8", newline="") as f:
             writer = csv.DictWriter(f, FIELDS, lineterminator="\n")
@@ -462,7 +463,7 @@ def _accuracy_summary(run, rows):
             for column, verdict in (("Strict", lambda r: r.verdict), ("Amended", acceptance.amended)):
                 body.append([f"{len(part)} {label}", column, *acceptance.totals(part, verdict).values()])
         lines += _table(["Acceptance", "Column", *acceptance.VERDICTS], body)
-        lines += [acceptance.COUNT_NOTE, ""]
+        lines += [acceptance.COUNT_NOTE, "", acceptance.AMENDED_NOTE, ""]
     families = {}
     for r in rows:
         families.setdefault(r["case"], []).append(r)

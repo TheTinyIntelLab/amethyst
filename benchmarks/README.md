@@ -25,6 +25,20 @@ python benchmarks/replay.py --stages ddi biokg-full --no-timing --out benchmarks
 
 Use `python benchmarks/replay.py --help` for the exact stage names. The runner checks the [locked protocols](../preregistrations) and uses the acceptance functions from the research checkout. It writes a report, one JSON file per selected stage, and a run record containing the environment, input locations and expected-values digest. Compare fresh scalars with [expected values and tolerances](../results/acceptance_expected.json) and the [reference benchmark CSV](reference_results/i7-14700K/results.csv). Exit 1 means a strict failure was measured. Exit 2 means a selected metric could not run. Check the stage notes for the missing input.
 
+`amethyst verify --rerun --stages ...` runs the same stages with the same exit codes. It writes to a new `results/acceptance_runs/<UTC time>/` directory, so earlier results are never mixed in, and copies the report to `docs/verification/acceptance_report.md`. Leaving out `--stages` requests every stage.
+
+### Verification modes
+
+All modes run from a source checkout and first check the preregistration digests.
+
+| Command | Checks |
+| --- | --- |
+| `amethyst verify --offline` | The two DDI golden-array scores. Without the archived arrays they are `NOT RUN` and the exit code is 2. |
+| `amethyst verify` | The `--offline` checks, then the legacy v0.1 records if `results/study_recipe.json` is present. The records are optional: without the file they are reported `NOT RUN` and do not change the exit code. |
+| `amethyst verify --rerun` | The requested acceptance stages. Archived golden arrays are needed only for the rows that compare with them. |
+
+`verify`, `replay.py` and `amethyst bench` exit 1 on any strict `FAIL`, including a row with an `amended` label. `HW_NOISE` and `REF_ISA` repeat a diagnosis made for that row in a recorded run. A new run does not test the cause again.
+
 | Evaluation | Inputs and invocation | Method |
 | --- | --- | --- |
 | OGB DDI | Fetch `ddi` with the command above. Use `--stages ddi`. | Train-edge graph, official Hits@20 negatives and evaluator, with conventional baselines. The per-score check needs archived golden arrays. |

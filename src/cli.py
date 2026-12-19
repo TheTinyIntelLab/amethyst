@@ -131,13 +131,16 @@ def parser():
             c.add_argument("-k", type=int, default=20, help="candidates to return (0 or more)")
         c.add_argument("--json", action="store_true")
 
-    verify = commands.add_parser("verify", help="offline checks, legacy records, or the live acceptance rerun")
+    verify = commands.add_parser("verify", help="offline checks, legacy records, or the live acceptance rerun",
+                                 description="Checks a source checkout. Without --offline or --rerun: the offline checks, "
+                                             "then the legacy records if present. Exit 1: a strict FAIL; 2: a requested "
+                                             "check did not run.")
     mode = verify.add_mutually_exclusive_group()
     mode.add_argument("--offline", action="store_true", help="preregistration digests + golden DDI arrays only")
     mode.add_argument("--rerun", action="store_true", help="recompute the §4 acceptance table from local data")
-    verify.add_argument("--stages", nargs="+", help="subset of acceptance stages (default: all, in spec order)")
-    verify.add_argument("--data", type=Path, default=None, help="data cache (default $AMETHYST_DATA or ./data)")
-    verify.add_argument("--no-timing", action="store_true")
+    verify.add_argument("--stages", nargs="+", help="with --rerun: acceptance stages to run (default: all, in spec order)")
+    verify.add_argument("--data", type=Path, default=None, help="with --rerun: data cache (default $AMETHYST_DATA or ./data)")
+    verify.add_argument("--no-timing", action="store_true", help="with --rerun: skip timing")
 
     ddi = commands.add_parser("ddi", aliases=["amethyst-ddi"], help="score the official ogbl-ddi split [ogb]")
     ddi.add_argument("--data", type=Path, default=None)
