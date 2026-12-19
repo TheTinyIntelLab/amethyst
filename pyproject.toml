@@ -9,7 +9,7 @@ description = "Non-Axiomatic Logic evidence compilers: 0-parameter analogy link 
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
-license-files = ["LICENSE", "NOTICE"]
+license-files = ["LICENSE"]
 authors = [{name = "Arjun Vijay Prakash"}]
 # Core = numpy + scipy only (ENGINEERING_SPEC §7). No torch, pandas or sklearn in `import amethyst`.
 dependencies = ["numpy>=1.26", "scipy>=1.11"]
