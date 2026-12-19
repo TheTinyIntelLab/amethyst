@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 
 from amethyst import __version__, acceptance, baselines
-from amethyst.bench_cells import MARK, joint_bootstrap, offline_rows
+from amethyst.bench_cells import FIXTURE_FILE, FIXTURES, MARK, joint_bootstrap, offline_rows
 from amethyst.efficiency import MIN_QUERIES
 from amethyst.paths import IS_CHECKOUT, ROOT
 from amethyst.presets import PRESETS
@@ -588,11 +588,24 @@ def main(args):
     if unknown:
         print(f"unknown preset(s): {', '.join(sorted(unknown))}", file=sys.stderr)
         return 2
-    begin = time.perf_counter()
-    run, env = Run(args), environment()
     suites = SUITES if args.suite == "all" else (args.suite,)
     if args.suite == "all" and args.tier == "offline":
         suites = SUITES[:-1]  # the install suite downloads packages, so the offline tier leaves it out
+    if "accuracy" in suites:
+        if not IS_CHECKOUT:
+            print("The archived accuracy suite runs from the source checkout. Use --suite scaling for a data-free benchmark.",
+                  file=sys.stderr)
+            return 2
+        inputs = [FIXTURES / f"{name}.npz" for name in FIXTURE_FILE.values()]
+        inputs.extend(acceptance.GOLDEN / f"{stem}{part}.npy"
+                      for stem in ("t21u_ddi_NEW_jac8k20_test", "t28u_ddi_cosmix_a65_q10_k20_test") for part in ("pos", "neg"))
+        missing = [path.name for path in inputs if not path.is_file()]
+        if missing:
+            print(f"Archived accuracy inputs missing: {', '.join(missing)}. Set AMETHYST_REFERENCE_DATA to the handoff's "
+                  "reference directory. Use --suite scaling without archives, or benchmarks/replay.py for official data.", file=sys.stderr)
+            return 2
+    begin = time.perf_counter()
+    run, env = Run(args), environment()
     run.log(f"amethyst bench: suites {', '.join(suites)}; tier {args.tier}; out {run.out}")
     with tempfile.TemporaryDirectory() as run.scratch:
         if "accuracy" in suites:

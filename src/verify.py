@@ -93,7 +93,9 @@ def rerun(root, args):
                    log=lambda *a: print(*a, file=sys.stderr, flush=True))
     rows, efficiency, runs = acceptance.collect(out)
     text = acceptance.report(rows, efficiency, environment(), runs=runs)
-    (root / "docs" / "verification" / "acceptance_report.md").write_text(text, encoding="utf-8")
+    report = root / "docs" / "verification" / "acceptance_report.md"
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text(text, encoding="utf-8")
     print(text, flush=True)
     return acceptance.exit_code(rows)
 
