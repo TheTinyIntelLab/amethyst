@@ -80,9 +80,11 @@ The OGB leaders score higher on all three graph tasks. Amethyst's hERG score is 
 
 ### Results against local baselines
 
-![DDI, HuRI and TWOSIDES comparison with Adamic–Adar on the same inputs.](images/benchmark-results.svg)
+![DDI, HuRI* and TWOSIDES* compared with Adamic–Adar on the same inputs.](images/benchmark-results.svg)
 
-On the official DDI split, the zero-parameter preset scored **0.688 Hits@20** against **0.186** for Adamic–Adar. The DDI index and graph used **18 MB** in the reference run. HuRI and TWOSIDES use project splits with no verified frontier score. The [benchmark report](docs/benchmarks.md) includes all 22 TDC endpoints, dataset splits, memory measurements and replay caveats.
+\* No verified frontier score on this split.
+
+On the official DDI split, the zero-parameter preset scored **0.688 Hits@20** against **0.186** for Adamic–Adar. The DDI index and graph used **18 MB** in the reference run. The [benchmark report](docs/benchmarks.md) includes all 22 TDC endpoints, dataset splits, memory measurements and replay caveats.
 
 ## Reproduce a benchmark
 
