@@ -10,7 +10,7 @@ Install from the repository checkout with `python -m pip install -e .`. The grap
 | Labelled molecules | `PropertyPredictor` | `amethyst-admet`, `amethyst-tox` |
 | Adverse-event features and labels | `SignalModel` | `amethyst-signal` |
 
-For a graph, use `score` on candidate pairs, `rank` to retrieve candidates for one node, and `explain` on presets that expose contribution terms. `add_node`, `add_edges` and `remove_edges` update the predictor's index.
+Use `score` when you already have candidate pairs and `rank` when you want suggestions for one node. On supported presets, `explain` shows which analogues contributed to a score. When the input graph changes, `add_node`, `add_edges` and `remove_edges` refresh the affected index rows.
 
 The command line accepts headerless two-column edge lists or an `.npz` file containing an `edges` array. Specify the node count if the edge list omits isolated nodes.
 

@@ -1,6 +1,6 @@
 # Benchmarks
 
-These are recorded results. The official splits and FAERS windows were scored repeatedly during development. Memory includes the reference state and index. The reported latency is for one prediction or query on one CPU thread of an Intel Core i7-14700K. The five random-split graph tasks use seeds 1?5 for accuracy and seed 0 for timing.
+The reference latency is for one prediction or query on a single Intel Core i7-14700K thread. Memory includes the stored reference state and index. The random-split graph tasks use seeds 1?5 for accuracy and seed 0 for timing. The official splits and FAERS windows were reused during development. The [preprint](../paper/main.pdf) explains the scoring rule and evaluation protocols.
 
 ## Recorded results
 
@@ -36,6 +36,43 @@ AA is Adamic?Adar, RA is resource allocation and LR is logistic regression.
 | hERG | AUROC | 0.894<!--B1:hERG TINY4 AUROC mean s1-5--> | 0.880 MapLight + GNN |
 
 These comparisons use the [OGB leaderboard](https://ogb.stanford.edu/docs/leader_linkprop/) and [TDC ADMET leaderboard](https://tdcommons.ai/benchmark/admet_group/overview/) values recorded during the project. Competitors were not rerun under matched conditions. The numerical hERG lead is unsubmitted and carries the replay caveat above. Across 21 scaffold-resplit comparisons with tuned conventional models, Amethyst had zero wins, six losses and 15 underpowered comparisons.
+
+## TDC ADMET leaderboard references
+
+Amethyst values are the recorded scaffold-test means. The published columns use the project's 2026-12-12 leaderboard snapshot. Open a task link for its current standings. MAE is lower-is-better. AUROC, AUPRC and Spearman are higher-is-better.
+
+| Task | Metric | Amethyst | Published frontier model | Published score |
+| --- | --- | ---: | --- | ---: |
+| [Caco2_Wang](https://tdcommons.ai/benchmark/admet_group/01caco2/) | MAE | 0.372 | CaliciBoost | 0.256 ± 0.006 |
+| [HIA](https://tdcommons.ai/benchmark/admet_group/02hia/) | AUROC | 0.979 | MiniMol | 0.993 ± 0.005 |
+| [Pgp](https://tdcommons.ai/benchmark/admet_group/03pgp/) | AUROC | 0.920 | MapLight + GNN | 0.938 ± 0.002 |
+| [Bioavailability](https://tdcommons.ai/benchmark/admet_group/04bioav/) | AUROC | 0.696 | MiniMol | 0.942 ± 0.002 |
+| [Lipo](https://tdcommons.ai/benchmark/admet_group/05lipo/) | MAE | 0.675 | MiniMol | 0.456 ± 0.008 |
+| [Solubility (AqSol)](https://tdcommons.ai/benchmark/admet_group/06aqsol/) | MAE | 1.01 | MiniMol | 0.741 ± 0.013 |
+| [BBB_Martins](https://tdcommons.ai/benchmark/admet_group/07bbb/) | AUROC | 0.907 | MiniMol | 0.924 ± 0.003 |
+| [PPBR_AZ](https://tdcommons.ai/benchmark/admet_group/08ppbr/) | MAE | 9.05 | Gradient Boost | 7.440 ± 0.024 |
+| [VDss_Lombardo](https://tdcommons.ai/benchmark/admet_group/09vdss/) | Spearman | 0.583 | MapLight + GNN | 0.713 ± 0.007 |
+| [CYP2C9 inhibition](https://tdcommons.ai/benchmark/admet_group/10cyp2c9i/) | AUPRC | 0.749 | MapLight + GNN | 0.859 ± 0.001 |
+| [CYP2D6 inhibition](https://tdcommons.ai/benchmark/admet_group/11cyp2d6i/) | AUPRC | 0.648 | MapLight + GNN | 0.790 ± 0.001 |
+| [CYP3A4 inhibition](https://tdcommons.ai/benchmark/admet_group/12cyp3a4i/) | AUPRC | 0.840 | MapLight + GNN | 0.916 ± 0.000 |
+| [CYP2C9 substrate](https://tdcommons.ai/benchmark/admet_group/13cyp2c9s/) | AUPRC | 0.396 | MiniMol | 0.474 ± 0.025 |
+| [CYP2D6 substrate](https://tdcommons.ai/benchmark/admet_group/14cyp2d6s/) | AUPRC | 0.674 | ContextPred | 0.736 ± 0.024 |
+| [CYP3A4 substrate](https://tdcommons.ai/benchmark/admet_group/15cyp3a4s/) | AUROC | 0.633 | CFA | 0.667 ± 0.019 |
+| [Half_Life_Obach](https://tdcommons.ai/benchmark/admet_group/16halflife/) | Spearman | 0.404 | CFA | 0.576 ± 0.025 |
+| [Clearance_Hepatocyte_AZ](https://tdcommons.ai/benchmark/admet_group/17clhepa/) | Spearman | 0.428 | CFA | 0.536 ± 0.020 |
+| [Clearance_Microsome_AZ](https://tdcommons.ai/benchmark/admet_group/18clmicro/) | Spearman | 0.569 | MapLight + GNN | 0.630 ± 0.010 |
+| [LD50_Zhu](https://tdcommons.ai/benchmark/admet_group/19ld50/) | MAE | 0.568 | BaseBoosting KyQVZ6b2 | 0.552 ± 0.009 |
+| [hERG](https://tdcommons.ai/benchmark/admet_group/20herg/) | AUROC | 0.894 | MapLight + GNN | 0.880 ± 0.002 |
+| [AMES](https://tdcommons.ai/benchmark/admet_group/21ames/) | AUROC | 0.830 | ZairaChem | 0.871 ± 0.002 |
+| [DILI](https://tdcommons.ai/benchmark/admet_group/22dili/) | AUROC | 0.895 | MiniMol | 0.956 ± 0.006 |
+
+## Project splits without a verified frontier match
+
+| Evaluation | Same-protocol comparator available |
+| --- | --- |
+| HuRI, TWOSIDES, DrugBank and miRTarBase | Adamic?Adar |
+| DisGeNET, global ranking | Adamic?Adar |
+| FAERS kir3 FULL | Logistic regression |
 
 ## Verification
 

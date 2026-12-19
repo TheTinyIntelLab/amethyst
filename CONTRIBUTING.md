@@ -1,10 +1,10 @@
 # Contributing
 
-Start with a small example that shows the behaviour. Include the commit, Python environment, command, expected result and actual result. Use generated inputs in issues and tests.
+If a score or ranking looks wrong, share the smallest synthetic graph that reproduces it. Include the commit, Python environment, command, and the expected and observed results.
 
 ```sh
 python -m pip install -e ".[dev]"
 python -m pytest
 ```
 
-Keep benchmark protocols and outcomes traceable to the recorded inputs and split. When proposing a dataset or fitted file, include its source and redistribution terms before adding it to the repository.
+For a benchmark change, record the split, seed and input identity with the result. Keep the original protocol and add a new record if the method changes. Before adding a dataset or fitted file, document its source and redistribution terms.

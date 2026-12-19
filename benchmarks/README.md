@@ -1,6 +1,6 @@
 # Reproduce the benchmarks
 
-Amethyst ships the evaluation code, locked protocols, dependency pins, and scalar reference results. The runners write fresh reports locally. Put each run in its own output directory to keep results traceable to its inputs and settings.
+Use a separate output directory for each run so you can trace its scores to the inputs and settings. The locked protocols and reference results stay in the checkout. The [preprint](../paper/main.pdf) explains how the main comparisons were constructed.
 
 ## Run without datasets
 
