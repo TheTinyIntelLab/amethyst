@@ -1,10 +1,3 @@
----
-license: mit
-tags:
-  - graph-link-prediction
-  - interpretable-machine-learning
----
-
 <div align="center">
   <!-- Logo slot: <img src="images/logo.png" width="160" alt="Amethyst logo" /> -->
   <h1>Amethyst</h1>
@@ -16,11 +9,10 @@ tags:
 </p>
 
 <p align="center">
-  <a href="#use">Models</a> &middot;
+  <a href="#use">Usage</a> &middot;
   <a href="#install">Quick start</a> &middot;
   <a href="#results">Results</a> &middot;
   <a href="benchmarks/README.md">Reproduce</a> &middot;
-  <a href="docs/artifacts.md">Files and downloads</a> &middot;
   <a href="#license">License</a> &middot;
   <a href="#citation">Citation</a>
 </p>
@@ -57,7 +49,7 @@ explanation = predictor.explain(0, 4, top=3)
 print(explanation.score, [(term.analogue, term.contribution) for term in explanation.terms])
 ```
 
-Use `PropertyPredictor` with labelled training molecules and `SignalModel` with an adverse-event feature matrix and labels. The [usage guide](docs/usage.md) covers how to build and fit predictors with your own inputs. GitHub and Hugging Face use the same [repository files](docs/artifacts.md).
+Use `PropertyPredictor` with labelled training molecules and `SignalModel` with an adverse-event feature matrix and labels. The [usage guide](docs/usage.md) covers how to build and fit predictors with your own inputs.
 
 ## Results
 
@@ -78,7 +70,7 @@ Graph scores rank candidates and can exceed 1. Isolated nodes provide no link ev
 
 - [Usage](docs/usage.md) covers installation, presets, prediction and verification.
 - [`benchmarks/`](benchmarks) contains the runners, reference CSV and reproduction guide.
-- [Files and downloads](docs/artifacts.md) describes what ships and where larger artifacts belong.
+- [Data and artifacts](docs/artifacts.md) describes what ships and which inputs you need to supply.
 - [`src/`](src), [`examples/`](examples) and [`tests/`](tests) contain the implementation, examples and tests.
 
 ## License
