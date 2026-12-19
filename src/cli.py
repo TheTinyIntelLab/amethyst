@@ -8,6 +8,7 @@ import argparse
 import importlib
 import json
 import sys
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -35,7 +36,9 @@ def missing_extra(extra):
 
 
 def load_graph(path, kind, num_nodes=None, num_right=None):
-    """Edges from .npz (`edges`, plus N / NG,ND when present) or a 2-column int text file (csv/tsv/space)."""
+    """Edges from .npz (`edges`, plus N / NG,ND when present) or a headerless 2-column int text file (csv/tsv/space).
+
+    A text file with any other number of columns, or a non-integer field, raises ValueError."""
     from amethyst.graph import Graph
 
     path = Path(path)
@@ -48,7 +51,15 @@ def load_graph(path, kind, num_nodes=None, num_right=None):
             num_right = int(z["ND"])
     else:
         delimiter = "," if path.suffix == ".csv" else None
-        edges = np.loadtxt(path, dtype=np.int64, delimiter=delimiter, ndmin=2)[:, :2]
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("error", DeprecationWarning)  # numpy < 2 would read 1.5 as 1
+                edges = np.loadtxt(path, dtype=np.int64, delimiter=delimiter, ndmin=2)
+        except (ValueError, DeprecationWarning) as error:
+            reason = str(error).split("; use `usecols`")[0]
+            raise ValueError(f"{path}: expected two integer columns (head, tail) and no header: {reason}") from None
+        if edges.size and edges.shape[1] != 2:
+            raise ValueError(f"{path}: expected two integer columns (head, tail), got {edges.shape[1]}")
     if kind == "bi":
         return Graph.from_edges(edges, num_nodes, kind="bi", num_right=num_right)
     return Graph.from_edges(edges, num_nodes)
@@ -64,7 +75,7 @@ def parser():
     for name, help_text in (("explain", "decompose one score into per-analogue contributions"),
                             ("rank", "top-k candidate tails for one head")):
         c = commands.add_parser(name, help=help_text)
-        c.add_argument("--edges", type=Path, required=True, help=".npz with `edges`, or a 2-column text file")
+        c.add_argument("--edges", type=Path, required=True, help=".npz with `edges`, or a headerless 2-column text file")
         c.add_argument("--kind", choices=("uni", "bi"), default="uni")
         c.add_argument("--num-nodes", type=int)
         c.add_argument("--num-right", type=int)
@@ -72,9 +83,9 @@ def parser():
         c.add_argument("--head", type=int, required=True)
         if name == "explain":
             c.add_argument("--tail", type=int, required=True)
-            c.add_argument("--top", type=int, default=10)
+            c.add_argument("--top", type=int, default=10, help="supporting terms to show (0 or more)")
         else:
-            c.add_argument("-k", type=int, default=20)
+            c.add_argument("-k", type=int, default=20, help="candidates to return (0 or more)")
         c.add_argument("--json", action="store_true")
 
     verify = commands.add_parser("verify", help="offline checks, legacy records, or the live acceptance rerun")
@@ -115,7 +126,8 @@ def parser():
     prevalence.add_argument("--threads", type=int, default=4)
     from amethyst.bench import add_arguments
 
-    add_arguments(commands.add_parser("bench", help="measure accuracy, latency, memory, scaling and a clean install [bench]"))
+    bench_help = "measure accuracy, latency, memory and scaling, and run the installed-package smoke test [bench]"
+    add_arguments(commands.add_parser("bench", help=bench_help))
     collab = commands.add_parser("collab", help="ogbl-collab validation-only negative (D1) [ogb]")
     collab.add_argument("--data", type=Path, default=Path("data/ogbl-collab.zip"))
     return p

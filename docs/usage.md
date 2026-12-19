@@ -14,9 +14,13 @@ Use `score` when you already have candidate pairs and `rank` when you want sugge
 
 Node IDs run from 0 to one less than the node count on their side or type. A query outside that range, including a negative ID, raises `ValueError`. `amethyst rank` and `amethyst explain` print the message and exit with status 2. In the Python API, typed and multiplex queries need a relation ID, and omitting it also raises `ValueError`. For multiplex graphs, an explicit `relations` list must cover every relation ID used by the edges. A listed relation may have no edges.
 
-If you pass `node_names` to `Graph.from_edges`, explanation terms carry the matching label. A node beyond the end of that list, such as one appended with `add_node`, has `name=None`. Your list is not modified.
+Node and relation IDs in queries and `add_node` must be whole numbers. Integral floats such as `3.0` are accepted, while `2.5`, NaN and infinity raise `ValueError` instead of being truncated. The result limits, `k` in `rank` and `top` in `explain`, take `None` for no limit or a non-negative whole number. `0` returns an empty list, and negative or fractional limits raise `ValueError`, as do `-k` and `--top` on the command line.
 
-The command line accepts headerless two-column edge lists or an `.npz` file containing an `edges` array. Specify the node count if the edge list omits isolated nodes.
+If you pass `node_names` to `Graph.from_edges`, explanation terms carry the matching label. A node beyond the end of that list, such as one appended with `add_node`, has `name=None`. Your list is not modified. To label the two sides separately, pass a `(left, right)` tuple or a `{"left": ..., "right": ...}` dictionary. In a typed graph, left names the head side and right the tail side. All relations share these lists, so side labels fit only graphs whose relations use the same pair of node types.
+
+Each explanation term has a `direction` that says whose analogues it lists: `h->t` for the head's and `t->h` for the tail's. Symmetrised relations return both. A typed query with `direction="head"` on a relation that is not symmetrised explains from the tail's side: its terms and `evidence` key are `t->h`, its analogue IDs belong to the tail type and, when the relation joins two types, their names come from the right-side list. `head`, `tail` and the pairs passed to `score` stay in `(head, tail)` order.
+
+The command line accepts headerless two-column edge lists or an `.npz` file containing an `edges` array. A text file ending in `.csv` is comma-separated, and any other text file is split on whitespace. A header, a third column such as a weight or relation ID, or a non-integer field is rejected with an error and exit status 2, so reduce the file to its two ID columns first. Specify the node count if the edge list omits isolated nodes.
 
 ```sh
 amethyst rank --edges edges.csv --num-nodes 6 --head 0 -k 3

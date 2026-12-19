@@ -25,6 +25,27 @@ from amethyst.presets import get_preset
 DIRECTIONS = ("tail", "head")
 
 
+def _as_int(value, what):
+    """int(value) that never truncates: 3, np.int64(3) and 3.0 pass; 2.5, NaN and inf raise ValueError."""
+    try:
+        number = int(value)
+        if isinstance(value, (str, bytes)) or number == value:
+            return number
+    except (ValueError, OverflowError):
+        pass
+    raise ValueError(f"{what} must be an integer, got {value!r}")
+
+
+def _as_limit(value, what):
+    """A result limit: None (no limit) or a non-negative integer. Negative values would slice from the end."""
+    if value is None:
+        return None
+    number = _as_int(value, what)
+    if number < 0:
+        raise ValueError(f"{what} must be non-negative or None, got {value!r}")
+    return number
+
+
 @dataclass
 class Channel:
     matrix: sp.csr_matrix      # left adjacency the index and pooling read
@@ -34,7 +55,7 @@ class Channel:
 
 @dataclass(frozen=True)
 class Term:
-    direction: str             # "h->t" | "t->h"
+    direction: str             # "h->t": analogues of the head; "t->h": analogues of the tail
     analogue: int
     name: object
     similarity: float          # S[query, analogue]
@@ -111,7 +132,7 @@ class LinkPredictor:
                 raise ValueError("direction='head' applies to typed graphs only")
         elif relation is None:
             raise ValueError(f"{self.graph.kind} graphs need a relation id")
-        relation = None if relation is None else int(relation)
+        relation = None if relation is None else _as_int(relation, "relation id")
         if self.graph.kind == "multiplex" and direction == "head":
             direction = "tail"  # undirected per relation
         tail = self._channels.get((relation, "tail"))
@@ -147,7 +168,7 @@ class LinkPredictor:
             return P[:, 0], P[:, 1], P[:, 2]
         if relation is None:
             raise ValueError(f"{self.graph.kind} graphs need (n, 3) pairs or relation=")
-        return P[:, 0], P[:, 1], np.full(len(P), int(relation))
+        return P[:, 0], P[:, 1], np.full(len(P), _as_int(relation, "relation id"))
 
     @staticmethod
     def _check_range(ids, size, what):
@@ -181,7 +202,7 @@ class LinkPredictor:
     def score_row(self, head, relation=None, direction="tail"):
         """Scores of `head` against every candidate (one full row): F[h, :] (+ F[:, h] when symmetrised)."""
         channel = self._channel(relation, direction)
-        head = int(head)
+        head = _as_int(head, "query id")
         self._check_range(np.array([head]), channel.matrix.shape[0], "query")
         row = pool_rows(channel.index, channel.matrix, np.array([head]), self.config)[0]
         if channel.sym:
@@ -189,8 +210,10 @@ class LinkPredictor:
         return row
 
     def rank(self, head, k=20, relation=None, exclude_known=True, direction="tail"):
-        """Top-k candidates for `head` as [(candidate, score)], score desc, ties broken by candidate id."""
+        """Top-k candidates for `head` as [(candidate, score)], score desc, ties broken by candidate id.
+        k=None returns every candidate; a negative or fractional k raises ValueError."""
         channel = self._channel(relation, direction)
+        head, k = _as_int(head, "query id"), _as_limit(k, "k")
         row = self.score_row(head, relation, direction)
         candidates = np.arange(len(row))
         keep = np.ones(len(row), dtype=bool)
@@ -198,9 +221,9 @@ class LinkPredictor:
             M = channel.matrix
             keep[M.indices[M.indptr[head]:M.indptr[head + 1]]] = False
         if self.graph.kind in ("uni", "multiplex") or self._same_type(relation):
-            keep[int(head)] = False  # never recommend the self-pair
+            keep[head] = False  # never recommend the self-pair
         candidates, row = candidates[keep], row[keep]
-        order = np.lexsort((candidates, -row.astype(F64)))[: (len(row) if k is None else int(k))]
+        order = np.lexsort((candidates, -row.astype(F64)))[:k]
         return [(int(candidates[i]), float(row[i])) for i in order]
 
     def _same_type(self, relation):
@@ -222,7 +245,7 @@ class LinkPredictor:
                 return None
         return names[node] if node < len(names) else None  # nodes added after construction may be unnamed
 
-    def _direction_terms(self, channel, query, target, label, deg):
+    def _direction_terms(self, channel, query, target, label, deg, side="left"):
         idx = channel.index
         lo, hi = idx.W.indptr[query], idx.W.indptr[query + 1]
         analogues = idx.W.indices[lo:hi].astype(np.int64)
@@ -234,7 +257,6 @@ class LinkPredictor:
         similarity = analogy.similarity_rows(M, np.array([query]), deg, self.config.sim,
                                              self.config.self_in_knn)[0] if len(analogues) else np.zeros(0)
         terms, silent = [], []
-        side = "left"
         for n, w, e in zip(analogues.tolist(), weights.tolist(), has_edge.tolist()):
             term = Term(label, n, self._name(n, side), float(similarity[n]), float(w), int(e),
                         float(np.float64(w) * e / np.float64(den)), is_self=(n == query))
@@ -251,23 +273,30 @@ class LinkPredictor:
         return terms, silent, evidence
 
     def explain(self, head, tail, relation=None, top=None, direction="tail"):
-        """Per-analogue decomposition of score(head, tail). Σ contributions == score (1e-6 rel f32, 1e-12 f64)."""
-        head, tail = int(head), int(tail)
+        """Per-analogue decomposition of score(head, tail). Σ contributions == score (1e-6 rel f32, 1e-12 f64).
+
+        direction="head" on a relation that is not symmetrised explains from the tail's analogues, so its terms and
+        evidence are labelled "t->h". top=None returns every supporting term."""
+        head, tail, top = _as_int(head, "head id"), _as_int(tail, "tail id"), _as_limit(top, "top")
         channel = self._channel(relation, direction)  # validates relation before int(relation) below
-        triple = [head, tail] if self.graph.kind in ("uni", "bi") else [head, tail, int(relation)]
+        relation = None if relation is None else int(relation)
+        triple = [head, tail] if self.graph.kind in ("uni", "bi") else [head, tail, relation]
         score = float(self.score(np.array([triple]), direction=direction)[0])
-        query, target = (head, tail) if direction == "tail" or channel.sym else (tail, head)
+        reverse = direction == "head" and not channel.sym
+        query, target = (tail, head) if reverse else (head, tail)
+        label = "t->h" if reverse else "h->t"
+        # reverse analogues are tail-type nodes: they take the right-side names when the relation crosses types
+        side = "right" if reverse and self.graph.kind == "typed" and not self._same_type(relation) else "left"
         deg = analogy.degrees(channel.matrix)
-        terms, silent, evidence = self._direction_terms(channel, query, target, "h->t", deg)
-        evidence = {"h->t": evidence}
+        terms, silent, evidence = self._direction_terms(channel, query, target, label, deg, side)
+        evidence = {label: evidence}
         if channel.sym:
             t2, s2, e2 = self._direction_terms(channel, target, query, "t->h", deg)
             terms += t2
             silent += s2
             evidence["t->h"] = e2
         terms.sort(key=lambda t: (-t.contribution, t.direction, t.analogue))
-        if top is not None:
-            terms = terms[: int(top)]
+        terms = terms[:top]
         return Explanation(head, tail, relation, direction, self.config.id, self.config.pool_dtype.name, score,
                            terms, silent, evidence)
 
@@ -382,7 +411,7 @@ class LinkPredictor:
         uni / multiplex: `node` == num_nodes. bi: side="left" (new row of A) or "right" (new column).
         typed: node_type names the type; every relation with that head type gains a row, tail type a column."""
         kind = self.graph.kind
-        node = int(node)
+        node = _as_int(node, "node id")
         grown = {}
         new_shapes = {}
         if kind in ("uni", "multiplex"):
