@@ -18,6 +18,17 @@ from amethyst.analogy import binary_csr, canonical
 from amethyst.presets import KINDS
 
 
+def _as_int(value, what):
+    """int(value) that never truncates: 3, np.int64(3) and 3.0 pass; 2.5, NaN and inf raise ValueError."""
+    try:
+        number = int(value)
+        if isinstance(value, (str, bytes)) or number == value:
+            return number
+    except (ValueError, OverflowError):
+        pass
+    raise ValueError(f"{what} must be an integer, got {value!r}")
+
+
 def _as_int_array(edges, width):
     edges = np.asarray(edges)
     if edges.size == 0:
@@ -56,25 +67,25 @@ class Graph:
             raise ValueError(f"kind must be one of {KINDS}, got {kind!r}")
         if kind == "uni":
             E = _as_int_array(edges, 2)
-            n = int(num_nodes) if num_nodes is not None else int(E.max()) + 1 if len(E) else 0
+            n = _as_int(num_nodes, "num_nodes") if num_nodes is not None else int(E.max()) + 1 if len(E) else 0
             if len(E) and E.max() >= n:
                 raise ValueError("edge id >= num_nodes")
             return cls(kind, n, node_names=node_names, adjacency={None: symmetric_csr(E[:, 0], E[:, 1], n)})
         if kind == "bi":
             E = _as_int_array(edges, 2)
-            n = int(num_nodes) if num_nodes is not None else int(E[:, 0].max()) + 1 if len(E) else 0
-            m = int(num_right) if num_right is not None else int(E[:, 1].max()) + 1 if len(E) else 0
+            n = _as_int(num_nodes, "num_nodes") if num_nodes is not None else int(E[:, 0].max()) + 1 if len(E) else 0
+            m = _as_int(num_right, "num_right") if num_right is not None else int(E[:, 1].max()) + 1 if len(E) else 0
             if len(E) and (E[:, 0].max() >= n or E[:, 1].max() >= m):
                 raise ValueError("edge id out of range for num_nodes / num_right")
             return cls(kind, n, num_right=m, node_names=node_names,
                        adjacency={None: binary_csr(E[:, 0], E[:, 1], (n, m))})
         E = _as_int_array(edges, 3)
         if kind == "multiplex":
-            n = int(num_nodes) if num_nodes is not None else int(E[:, :2].max()) + 1 if len(E) else 0
+            n = _as_int(num_nodes, "num_nodes") if num_nodes is not None else int(E[:, :2].max()) + 1 if len(E) else 0
             if len(E) and E[:, :2].max() >= n:
                 raise ValueError("edge id >= num_nodes")
             used = set(E[:, 2].tolist())
-            rels = sorted(used if relations is None else {int(r) for r in relations})
+            rels = sorted(used if relations is None else {_as_int(r, "relation id") for r in relations})
             unknown = used - set(rels)
             if unknown:
                 raise ValueError(f"edges use relations not in `relations`: {sorted(unknown)[:5]}")
@@ -86,8 +97,8 @@ class Graph:
         # typed
         if not isinstance(num_nodes, dict) or not isinstance(relations, dict):
             raise ValueError("typed graphs need num_nodes={type: count} and relations={relation: (head_type, tail_type)}")
-        counts = {str(t): int(c) for t, c in num_nodes.items()}
-        rels = {int(r): (str(h), str(t)) for r, (h, t) in relations.items()}
+        counts = {str(t): _as_int(c, f"num_nodes[{t!r}]") for t, c in num_nodes.items()}
+        rels = {_as_int(r, "relation id"): (str(h), str(t)) for r, (h, t) in relations.items()}
         adjacency = {}
         for r, (ht, tt) in rels.items():
             if ht not in counts or tt not in counts:
@@ -115,14 +126,15 @@ class Graph:
         if relation is None:
             raise ValueError(f"{self.kind} graphs need a relation id")
         try:
-            return self.adjacency[int(relation)]
+            return self.adjacency[_as_int(relation, "relation id")]
         except KeyError:
             raise ValueError(f"unknown relation {relation!r}") from None
 
     def is_same_type_symmetric(self, relation):
         """typed: head type == tail type and A_r == A_rᵀ exactly on the stored edges."""
-        ht, tt = self.relations[int(relation)]
-        A = self.adjacency[int(relation)]
+        relation = _as_int(relation, "relation id")
+        ht, tt = self.relations[relation]
+        A = self.adjacency[relation]
         return ht == tt and (A != A.T).nnz == 0
 
     def num_edges(self):

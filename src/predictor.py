@@ -19,21 +19,10 @@ import scipy.sparse as sp
 
 from amethyst import analogy
 from amethyst.analogy import F64, build_index, canonical, gather, pool_column, pool_rows, replace_rows
-from amethyst.graph import Graph, _as_int_array
+from amethyst.graph import Graph, _as_int, _as_int_array
 from amethyst.presets import get_preset
 
 DIRECTIONS = ("tail", "head")
-
-
-def _as_int(value, what):
-    """int(value) that never truncates: 3, np.int64(3) and 3.0 pass; 2.5, NaN and inf raise ValueError."""
-    try:
-        number = int(value)
-        if isinstance(value, (str, bytes)) or number == value:
-            return number
-    except (ValueError, OverflowError):
-        pass
-    raise ValueError(f"{what} must be an integer, got {value!r}")
 
 
 def _as_limit(value, what):

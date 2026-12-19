@@ -1,5 +1,7 @@
 """Regressions for graph construction, query validation, edge-list reading and explanation labels."""
 
+import zipfile
+
 import numpy as np
 import pytest
 
@@ -233,3 +235,120 @@ def test_cli_rejects_negative_limits(tmp_path, capsys, argv):
     assert stopped.value.code == 2
     out, err = capsys.readouterr()
     assert out == "" and "must be non-negative" in err and "Traceback" not in err
+
+
+@pytest.mark.parametrize("bad", [2.5, np.float32(2.5), float("nan"), float("inf")])
+def test_construction_never_truncates_counts_or_relation_ids(bad):
+    edges = [[0, 1]]
+    cases = [("num_nodes", lambda: am.Graph.from_edges(edges, bad)),
+             ("num_nodes", lambda: am.Graph.from_edges(edges, bad, kind="bi")),
+             ("num_right", lambda: am.Graph.from_edges(edges, 2, kind="bi", num_right=bad)),
+             ("num_nodes", lambda: am.Graph.from_edges([], bad, kind="multiplex")),
+             ("relation id", lambda: am.Graph.from_edges([], 2, kind="multiplex", relations=[bad])),
+             ("num_nodes", lambda: am.Graph.from_edges([], {"a": bad}, kind="typed", relations={})),
+             ("relation id", lambda: am.Graph.from_edges([], {"a": 2}, kind="typed", relations={bad: ("a", "a")}))]
+    for what, build in cases:
+        with pytest.raises(ValueError, match=f"{what}.*must be an integer"):
+            build()
+    multiplex = am.Graph.from_edges([[0, 1, 0]], kind="multiplex")
+    typed = am.Graph.from_edges([[0, 1, 0]], {"a": 2}, kind="typed", relations={0: ("a", "a")})
+    for query in (multiplex.matrix, typed.matrix, typed.is_same_type_symmetric):
+        with pytest.raises(ValueError, match="relation id must be an integer"):
+            query(bad)
+
+
+@pytest.mark.parametrize("cast", [int, float, np.int32, np.uint64, np.float64, np.array])
+def test_construction_accepts_whole_numbers(cast):
+    assert am.Graph.from_edges([[0, 1]], cast(3)).num_nodes == 3
+    bi = am.Graph.from_edges([[0, 1]], cast(3), kind="bi", num_right=cast(4))
+    assert (bi.num_nodes, bi.num_right) == (3, 4) and type(bi.num_right) is int
+    multiplex = am.Graph.from_edges([[0, 1, 1]], cast(3), kind="multiplex", relations=[cast(1)])
+    assert list(multiplex.relations) == [1] and multiplex.matrix(cast(1)).nnz == 2
+    key = 1 if cast is np.array else cast(1)  # arrays cannot be dict keys
+    typed = am.Graph.from_edges([[0, 1, 1]], {"a": cast(3)}, kind="typed", relations={key: ("a", "a")})
+    assert typed.num_nodes == {"a": 3} and typed.matrix(cast(1)).nnz == 1
+    assert not typed.is_same_type_symmetric(cast(1))
+
+
+@pytest.mark.parametrize("bad", [0.5, float("nan")])
+@pytest.mark.parametrize("kind", ["uni", "multiplex"])
+def test_fractional_edge_ids_are_rejected_on_build_and_update(kind, bad):
+    tail = [0] if kind == "multiplex" else []
+    with pytest.raises(ValueError, match="must be integers"):
+        am.Graph.from_edges([[bad, 1, *tail]], 3, kind=kind)
+    lp = am.LinkPredictor(am.Graph.from_edges([[0, 1, *tail]], 3, kind=kind))
+    for update in (lp.add_edges, lp.remove_edges):
+        with pytest.raises(ValueError, match="must be integers"):
+            update([[bad, 2, *tail]])
+
+
+NPZ_EDGES = np.array([[0, 1], [1, 2]])
+
+
+@pytest.mark.parametrize("wrap", [np.int64, np.float64, lambda n: np.array([n]), lambda n: np.array([[n]], dtype=float)],
+                         ids=["int", "float", "vector", "matrix"])
+def test_npz_counts_load_from_scalars_and_singleton_arrays(tmp_path, wrap):
+    path = tmp_path / "e.npz"
+    np.savez(path, edges=NPZ_EDGES, N=wrap(5))
+    assert load_graph(path, "uni").num_nodes == 5
+    assert load_graph(path, "uni", num_nodes=7).num_nodes == 7
+    np.savez(path, edges=NPZ_EDGES.astype(float), NG=wrap(4), N=wrap(9), ND=wrap(6))
+    graph = load_graph(path, "bi")
+    assert (graph.num_nodes, graph.num_right, graph.num_edges()) == (4, 6, 2)
+
+
+@pytest.mark.parametrize("empty", [np.empty((0, 2), dtype=np.int64), np.array([])])
+def test_empty_npz_graph_still_loads(tmp_path, empty):
+    path = tmp_path / "e.npz"
+    np.savez_compressed(path, edges=empty, N=3)
+    graph = load_graph(path, "uni")
+    assert (graph.num_nodes, graph.num_edges()) == (3, 0)
+
+
+def _assert_cli_rejects(path, capsys, message, *extra):
+    with pytest.raises(SystemExit) as stopped:
+        main(["rank", "--edges", str(path), "--head", "0", *extra])
+    assert stopped.value.code == 2
+    out, err = capsys.readouterr()
+    assert out == "" and message in err and "Traceback" not in err
+
+
+@pytest.mark.parametrize("arrays, message", [
+    ({"N": 3}, "no `edges` array"),
+    ({"edges": NPZ_EDGES.astype(str)}, "`edges` must be numeric"),
+    ({"edges": NPZ_EDGES + 0j}, "`edges` must be numeric"),
+    ({"edges": NPZ_EDGES.astype(object)}, "allow_pickle"),
+    ({"edges": NPZ_EDGES + 0.5}, "must be integers"),
+    ({"edges": NPZ_EDGES, "N": 3.5}, "`N` must be an integer"),
+    ({"edges": NPZ_EDGES, "NG": np.array([3.5])}, "`NG` must be an integer"),
+    ({"edges": NPZ_EDGES, "ND": np.nan}, "`ND` must be an integer"),
+    ({"edges": NPZ_EDGES, "N": "3"}, "`N` must be numeric"),
+    ({"edges": NPZ_EDGES, "N": np.array([3, 4])}, "`N` must hold one count"),
+    ({"edges": NPZ_EDGES, "N": np.array([], dtype=int)}, "`N` must hold one count"),
+    ({"edges": NPZ_EDGES[:0], "N": -1}, "`N` must be non-negative"),
+])
+def test_cli_rejects_malformed_npz_contents(tmp_path, capsys, arrays, message):
+    path = tmp_path / "e.npz"
+    np.savez(path, **arrays)
+    _assert_cli_rejects(path, capsys, message)
+
+
+@pytest.mark.parametrize("damage", ["empty", "text", "npy", "truncated", "corrupt", "bad-offset", "raw-member"])
+def test_cli_rejects_unreadable_npz(tmp_path, capsys, damage):
+    path = tmp_path / "e.npz"
+    np.savez_compressed(path, edges=np.arange(400).reshape(200, 2))
+    data = path.read_bytes()
+    if damage == "npy":
+        with path.open("wb") as stream:
+            np.save(stream, NPZ_EDGES)
+    elif damage == "raw-member":
+        with zipfile.ZipFile(path, "w") as archive:
+            archive.writestr("edges", b"0 1")
+    elif damage == "bad-offset":  # overstated central directory offset: the member seek lands before the file
+        offset = int.from_bytes(data[-6:-2], "little") + 1000
+        path.write_bytes(data[:-6] + offset.to_bytes(4, "little") + data[-2:])
+    else:
+        start = 30 + len("edges.npy") + 20  # inside the member's compressed stream
+        path.write_bytes({"empty": b"", "text": b"0 1\n", "truncated": data[:len(data) // 2],
+                          "corrupt": data[:start] + b"\xff" * 40 + data[start + 40:]}[damage])
+    _assert_cli_rejects(path, capsys, "e.npz")

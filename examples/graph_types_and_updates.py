@@ -37,7 +37,9 @@ def main():
             explanation = predictor.explain(0, 2, relation=0, direction=direction)
             assert explanation.terms and score > 0
             np.testing.assert_allclose([explanation.score, explanation.total()], score, rtol=1e-6)
-            # Head queries use the transposed relation. Their analogue IDs are tags, despite the h->t label.
+            # Head queries use the transposed relation: their terms are labelled t->h and the analogue IDs are tags.
+            label = "h->t" if direction == "tail" else "t->h"
+            assert set(explanation.evidence) == {label} == {term.direction for term in explanation.terms}
             assert {term.analogue for term in explanation.terms} == ({1} if direction == "tail" else {0, 1})
         print(f"{preset}: candidate item ids for tag 2 = {[candidate for candidate, _ in head_ranking]}")
 

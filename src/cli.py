@@ -9,6 +9,8 @@ import importlib
 import json
 import sys
 import warnings
+import zipfile
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -35,20 +37,56 @@ def missing_extra(extra):
     return None
 
 
+def _npz_array(archive, key):
+    array = np.asarray(archive[key])
+    if array.dtype.kind not in "biuf":
+        raise ValueError(f"`{key}` must be numeric, got dtype {array.dtype}")
+    return array
+
+
+def _npz_count(archive, key):
+    """A node count stored as a scalar or, in legacy archives, a singleton array such as [N] or [[N]]."""
+    from amethyst.graph import _as_int
+
+    array = _npz_array(archive, key)
+    if array.size != 1:
+        raise ValueError(f"`{key}` must hold one count, got shape {array.shape}")
+    count = _as_int(array.item(), f"`{key}`")
+    if count < 0:
+        raise ValueError(f"`{key}` must be non-negative, got {count}")
+    return count
+
+
+def _load_npz(path, num_nodes, num_right):
+    """(edges, num_nodes, num_right); counts already given take precedence over the archive's. A malformed archive
+    raises ValueError."""
+    try:
+        archive = np.load(path, allow_pickle=False)
+        if not isinstance(archive, np.lib.npyio.NpzFile):
+            raise ValueError("not an .npz archive")
+        with archive:
+            if "edges" not in archive:
+                raise ValueError("the archive has no `edges` array")
+            edges = _npz_array(archive, "edges")
+            key = "NG" if "NG" in archive else "N"
+            if num_nodes is None and key in archive:
+                num_nodes = _npz_count(archive, key)
+            if num_right is None and "ND" in archive:
+                num_right = _npz_count(archive, "ND")
+    except (ValueError, EOFError, OSError, RuntimeError, zipfile.BadZipFile, zlib.error) as error:  # OSError: bad offsets
+        raise ValueError(f"{path}: {error}") from None
+    return edges, num_nodes, num_right
+
+
 def load_graph(path, kind, num_nodes=None, num_right=None):
     """Edges from .npz (`edges`, plus N / NG,ND when present) or a headerless 2-column int text file (csv/tsv/space).
 
-    A text file with any other number of columns, or a non-integer field, raises ValueError."""
+    A malformed archive, a text file with any other number of columns, or a non-integer field, raises ValueError."""
     from amethyst.graph import Graph
 
     path = Path(path)
     if path.suffix == ".npz":
-        z = np.load(path, allow_pickle=False)
-        edges = z["edges"]
-        if num_nodes is None:
-            num_nodes = int(z["NG"]) if "NG" in z else int(z["N"]) if "N" in z else None
-        if num_right is None and "ND" in z:
-            num_right = int(z["ND"])
+        edges, num_nodes, num_right = _load_npz(path, num_nodes, num_right)
     else:
         delimiter = "," if path.suffix == ".csv" else None
         try:
