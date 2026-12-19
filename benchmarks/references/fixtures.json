@@ -1,0 +1,222 @@
+{
+ "uni_huri400": {
+  "sha256": "e4b19beb3dd006b2ea845d1f0b7154d09facbd890a704ae88fbd867c50203f99",
+  "bytes": 1734250,
+  "arrays": {
+   "N": [],
+   "edges": [
+    6702,
+    2
+   ],
+   "source_node_ids": [
+    400
+   ],
+   "F_default_q2k50": [
+    400,
+    400
+   ],
+   "Wrow_default_q2k50": [
+    20050
+   ],
+   "Wcol_default_q2k50": [
+    20050
+   ],
+   "Wval_default_q2k50": [
+    20050
+   ],
+   "meta_default_q2k50": [],
+   "F_default_q2k5_ties": [
+    400,
+    400
+   ],
+   "Wrow_default_q2k5_ties": [
+    2058
+   ],
+   "Wcol_default_q2k5_ties": [
+    2058
+   ],
+   "Wval_default_q2k5_ties": [
+    2058
+   ],
+   "meta_default_q2k5_ties": [],
+   "F_huri_legacy_q4k50": [
+    400,
+    400
+   ],
+   "Wrow_huri_legacy_q4k50": [
+    20050
+   ],
+   "Wcol_huri_legacy_q4k50": [
+    20050
+   ],
+   "Wval_huri_legacy_q4k50": [
+    20050
+   ],
+   "meta_huri_legacy_q4k50": [],
+   "F_cosmix_q10k20": [
+    400,
+    400
+   ],
+   "Wrow_cosmix_q10k20": [
+    8051
+   ],
+   "Wcol_cosmix_q10k20": [
+    8051
+   ],
+   "Wval_cosmix_q10k20": [
+    8051
+   ],
+   "meta_cosmix_q10k20": [],
+   "F_cosmix_q10k5_ties": [
+    400,
+    400
+   ],
+   "Wrow_cosmix_q10k5_ties": [
+    2052
+   ],
+   "Wcol_cosmix_q10k5_ties": [
+    2052
+   ],
+   "Wval_cosmix_q10k5_ties": [
+    2052
+   ],
+   "meta_cosmix_q10k5_ties": []
+  }
+ },
+ "uni_ddi400": {
+  "sha256": "856eb5f342d5f37b2685d041be12321e1bc6320ffa60a027b22ce4b113e5dedb",
+  "bytes": 1826430,
+  "arrays": {
+   "N": [],
+   "edges": [
+    62539,
+    2
+   ],
+   "source_node_ids": [
+    400
+   ],
+   "F_default_q2k50": [
+    400,
+    400
+   ],
+   "Wrow_default_q2k50": [
+    20047
+   ],
+   "Wcol_default_q2k50": [
+    20047
+   ],
+   "Wval_default_q2k50": [
+    20047
+   ],
+   "meta_default_q2k50": [],
+   "F_cosmix_q10k20": [
+    400,
+    400
+   ],
+   "Wrow_cosmix_q10k20": [
+    8042
+   ],
+   "Wcol_cosmix_q10k20": [
+    8042
+   ],
+   "Wval_cosmix_q10k20": [
+    8042
+   ],
+   "meta_cosmix_q10k20": [],
+   "F_jac_q8k20_legacy": [
+    400,
+    400
+   ],
+   "Wrow_jac_q8k20_legacy": [
+    8040
+   ],
+   "Wcol_jac_q8k20_legacy": [
+    8040
+   ],
+   "Wval_jac_q8k20_legacy": [
+    8040
+   ],
+   "meta_jac_q8k20_legacy": []
+  }
+ },
+ "bi_mirtar250x350": {
+  "sha256": "7e46a0b4e9f38ff5f2f668033ae17653ee61d1315b3fc237de27e387f1ecaeb0",
+  "bytes": 2449772,
+  "arrays": {
+   "NG": [],
+   "ND": [],
+   "edges": [
+    15357,
+    2
+   ],
+   "F_bipartite_auroc_f64_epsfree": [
+    250,
+    350
+   ],
+   "F_bipartite_topk_CW_f64": [
+    250,
+    350
+   ],
+   "F_default_q2k50_f32_eps": [
+    250,
+    350
+   ],
+   "F_legacy_mirtar_q12k10_f32_eps": [
+    250,
+    350
+   ],
+   "F_legacy_mirtar_q12k10_f64_epsfree": [
+    250,
+    350
+   ],
+   "AA_scores": [
+    250,
+    350
+   ],
+   "RA_scores": [
+    250,
+    350
+   ],
+   "CN_scores": [
+    250,
+    350
+   ],
+   "meta": []
+  }
+ },
+ "typed_synthetic2rel": {
+  "sha256": "a160a330e9a2e893ff8f512f098bb093f77674e446b3ba812ca3301e97f463ac",
+  "bytes": 1343371,
+  "arrays": {
+   "rel0_edges": [
+    15357,
+    2
+   ],
+   "rel0_shape": [
+    2
+   ],
+   "rel0_F_tail": [
+    250,
+    350
+   ],
+   "rel0_F_head_corruption": [
+    350,
+    250
+   ],
+   "rel1_edges": [
+    6702,
+    2
+   ],
+   "rel1_n": [],
+   "rel1_F_tail_nosym": [
+    400,
+    400
+   ],
+   "rel1_F_sym_lock_expr": [
+    400,
+    400
+   ],
+   "meta": []
+  }
+ }
+}
