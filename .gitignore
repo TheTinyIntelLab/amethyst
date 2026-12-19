@@ -15,8 +15,9 @@ env/
 .coverage
 htmlcov/
 
-# Data caches and downloads (nothing large is committed; tests/data/ is tracked)
+# Local datasets and benchmark inputs
 /data/
+/tests/data/
 cache/
 .cache/
 downloads/
@@ -35,14 +36,19 @@ _archive/
 # Generated results
 /benchmarks/results/
 /results/*
-!/results/README.md
-!/results/*-reproduction.json
 !/results/faers-input-manifest.json
 !/results/acceptance_expected.json
-!/results/study_recipe.json
-!/results/acceptance_runs/
-/results/acceptance_runs/*
-!/results/acceptance_runs/stages/
+/docs/verification/acceptance_report.md
+
+# LaTeX intermediates
+/paper/*.aux
+/paper/*.bbl
+/paper/*.blg
+/paper/*.fdb_latexmk
+/paper/*.fls
+/paper/*.log
+/paper/*.out
+/paper/*.synctex.gz
 
 # OS
 Thumbs.db

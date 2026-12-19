@@ -1,0 +1,12 @@
+include CITATION.cff CONTRIBUTING.md requirements-acceptance.txt
+include benchmarks/README.md benchmarks/replay.py benchmarks/run_benchmarks.py
+include benchmarks/reference_results/i7-14700K/results.csv
+include benchmarks/references/fixtures.json benchmarks/references/golden.sha256
+include paper/arxiv.sty paper/main.tex paper/main.pdf paper/references.bib
+include images/architecture.png images/benchmark-results.png
+include results/acceptance_expected.json results/faers-input-manifest.json
+include tools/download_data.py
+include scripts/build_faers.py scripts/build_faers_asof.py scripts/fetch_benchmarks.py scripts/fetch_faers.py
+recursive-include docs *.md
+recursive-include examples *.py
+recursive-include preregistrations *.locked.md *.sha256
