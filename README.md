@@ -12,16 +12,27 @@
   <a href="#use">Usage</a> &middot;
   <a href="#install">Quick start</a> &middot;
   <a href="#results">Results</a> &middot;
+  <a href="paper/main.pdf">Paper</a> &middot;
   <a href="benchmarks/README.md">Reproduce</a> &middot;
   <a href="#license">License</a> &middot;
   <a href="#citation">Citation</a>
 </p>
 
-Amethyst uses similar examples to score candidate graph links, estimate molecular properties and rank adverse-event signals. The graph models learn zero parameters and expose the neighbours that contributed to each score. Molecular and signal models use their own training inputs.
+Amethyst ranks missing graph links by looking for nodes with similar sets of neighbours. If several analogues already link to a candidate, that candidate moves up the list. The graph scorer learns zero parameters and can show which neighbours contributed to a score.
+
+<img src="images/architecture.png" alt="Three scoring paths. Graph edges build an analogue index for link ranking and explanations. Labelled molecules supply reference scores for property prediction. Adverse-event features and labels train gradient-boosted trees for signal scoring." width="100%">
 
 ## How it works
 
-A graph predictor indexes the nodes most similar to each query node, then scores candidates from the links those neighbours have. The predictor stores the graph and its index, and supported presets can break a score into individual contributions. Molecular readers use similarities to labelled training molecules. The adverse-event reader fits gradient-boosted trees on supplied features.
+The graph scorer measures neighbourhood overlap, weights the closest analogues and pools their existing edges. On an undirected graph, it adds the evidence in both directions. On a typed graph, it uses the requested relation and direction. The `default` preset weights Jaccard overlap and uses up to 50 analogues per node, keeping ties at the cutoff.
+
+The index is built from the edges you supply. If the graph changes, `add_node`, `add_edges` and `remove_edges` update the index. The [preprint](paper/main.pdf) gives the scoring equations and evaluation protocol.
+
+| Input | Interface | Output |
+| --- | --- | --- |
+| Undirected, bipartite, multiplex or typed edges | `LinkPredictor` | Candidate rankings and, on supported presets, per-neighbour score contributions |
+| Labelled molecules | `PropertyPredictor` | Predictions for a specific property or assay |
+| An adverse-event feature matrix and labels | `SignalModel` | Reporting-signal scores from fitted gradient-boosted trees |
 
 ## Install
 
@@ -53,14 +64,34 @@ Use `PropertyPredictor` with labelled training molecules and `SignalModel` with 
 
 ## Results
 
-| Benchmark | Metric | Amethyst | Published comparison |
-| --- | --- | ---: | ---: |
-| OGB DDI | Hits@20 | 0.688 | 0.9972 HyperFusion |
-| OGB BioKG | MRR | 0.804 | 0.9618 RelEns |
-| OGB Collab | Hits@50 | 0.6202 | 0.7129 HyperFusion |
-| TDC hERG | AUROC | 0.894 | 0.880 MapLight + GNN |
+![Grouped bar chart comparing Amethyst and Adamic–Adar. DDI Hits@20 is 0.688 versus 0.186, HuRI AUROC is 0.889 versus 0.771, and TWOSIDES AUROC is 0.961 versus 0.917.](images/benchmark-results.png)
 
-These are recorded results and published reference scores. The hERG result has strict replay discrepancies and has not been submitted. The [benchmark report](docs/benchmarks.md) covers local baselines and evaluation conditions. The [reproduction guide](benchmarks/README.md) shows how to rerun the benchmarks and which inputs each stage needs.
+The largest gain shown is on DDI. The zero-parameter preset scored **0.688 Hits@20** against **0.186** for Adamic–Adar on the same official split. The DDI index and graph used **18 MB** in the reference run. HuRI and TWOSIDES show smaller gains over Adamic–Adar on the project's own edge splits. Those rows report mean AUROC over five splits.
+
+The frontier column lists the published leader where the benchmark has a comparable leaderboard. For project splits, the local baseline gives the direct comparison.
+
+| Benchmark | Metric | Amethyst | Frontier model or same-split baseline |
+| --- | --- | ---: | --- |
+| OGB DDI | Hits@20 | 0.688 | [HyperFusion](https://ogb.stanford.edu/docs/leader_linkprop/#ogbl-ddi) 0.9972 |
+| OGB BioKG | MRR | 0.804 | [RelEns](https://ogb.stanford.edu/docs/leader_linkprop/#ogbl-biokg) 0.9618 |
+| OGB Collab | Hits@50 | 0.6202 | [HyperFusion](https://ogb.stanford.edu/docs/leader_linkprop/#ogbl-collab) 0.7129 |
+| TDC hERG | AUROC | 0.894 | [MapLight + GNN](https://tdcommons.ai/benchmark/admet_group/20herg/) 0.880 |
+| HuRI | AUROC | 0.889 | Adamic–Adar 0.771 locally. No verified frontier score on this split. |
+| TWOSIDES | AUROC | 0.961 | Adamic–Adar 0.917 locally. No verified frontier score on this split. |
+| FAERS kir3 FULL | AUPRC | 0.171 | Logistic regression 0.124 locally. No verified frontier score for this setup. |
+
+The published OGB references lead on DDI, BioKG and Collab. The hERG score is an unsubmitted result with a known strict replay discrepancy. The [benchmark report](docs/benchmarks.md) includes all 22 TDC endpoints, dataset splits, memory measurements and replay caveats.
+
+## Reproduce a benchmark
+
+The synthetic scaling benchmark needs no dataset. It records the environment, query latency and memory as it varies graph size.
+
+```sh
+python -m pip install -e ".[bench]"
+amethyst bench --suite scaling --tier offline --quick
+```
+
+For official DDI, BioKG and TDC results, follow the [reproduction guide](benchmarks/README.md). It lists the inputs, commands and archived checks each stage needs.
 
 ## Limitations
 
@@ -75,8 +106,8 @@ Graph scores rank candidates and can exceed 1. Isolated nodes provide no link ev
 
 ## License
 
-Amethyst's original code is licensed under [MIT](LICENSE). Data and fitted artifacts are subject to their source terms, as described in the [files guide](docs/artifacts.md).
+Amethyst's original code is licensed under [Apache 2.0](LICENSE). Source terms still apply to [data and fitted artifacts](docs/artifacts.md).
 
 ## Citation
 
-Use [CITATION.cff](CITATION.cff) to cite Amethyst. Cite the source studies and datasets for any external inputs you use.
+Use [CITATION.cff](CITATION.cff) to cite the software. The draft paper is available as a [PDF](paper/main.pdf) with [LaTeX source](paper/main.tex) and [references](paper/references.bib). Cite the source datasets for external inputs you use.
