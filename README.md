@@ -95,7 +95,7 @@ python -m pip install -e ".[bench]"
 amethyst bench --suite scaling --tier offline --quick
 ```
 
-For official DDI, BioKG and TDC results, follow the [reproduction guide](benchmarks/README.md). It lists the inputs, commands and archived checks each stage needs.
+For official DDI, BioKG and TDC results, follow the [reproduction guide](benchmarks/README.md). It lists the inputs, commands and archived checks each stage needs. The [claim-to-evidence index](paper/evidence.md) shows which preprint figures replay, which miss their strict tolerance and which rest on archived records.
 
 ## Limitations
 
@@ -105,6 +105,7 @@ Graph scores rank candidates and can exceed 1. Isolated nodes provide no link ev
 
 - [Usage](docs/usage.md) covers installation, presets, prediction and verification.
 - [`benchmarks/`](benchmarks) contains the runners, reference CSV and reproduction guide.
+- [Claim-to-evidence index](paper/evidence.md) maps the preprint's benchmark claims to protocols, records and replay status.
 - [Data and artifacts](docs/artifacts.md) describes what ships and which inputs you need to supply.
 - [`src/`](src), [`examples/`](examples) and [`tests/`](tests) contain the implementation, examples and tests.
 

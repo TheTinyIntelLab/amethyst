@@ -359,10 +359,10 @@ LR baseline not converged & converged LR 0.1253 / 0.1314 / 0.0591 / 0.0624 & STA
 
 \section{Resource accounting and reproduction audit}\label{app:resources}
 \begin{table}[ht]\centering\small
-\caption{Historical CPU timing, a loaded single thread. Graph methods have zero learned parameters and all numeric sizes include graph plus index where the dossier recorded them. NR denotes a missing paired size, not zero bytes. These timings are separate from the reference run in the main table.}
+\caption{Historical CPU timing, a loaded single thread. Graph methods have zero learned parameters and all numeric sizes include graph plus index where the dossier recorded them. NR denotes a missing paired size, not zero bytes. These timings are separate from the reference run in the main table. The historical DDI size is omitted because we could not confirm which preset it measured.}
 \begin{tabular}{@{}lrrrr@{}}\toprule
 Graph & Graph + index (MB) & Amethyst ms & AA ms & AA MB\\\midrule
-DDI & $17.1+1.9$ & 10.8 & .7 & \nr\\
+DDI & \nr & 10.8 & .7 & \nr\\
 HuRI & $.8+3.1$ & 1.24 & .12 & \nr\\
 TWOSIDES & $1.0+.3$ & .45 & .19 & \nr\\
 DisGeNET & $.4+3.7$ & .07 & .20 & \nr\\

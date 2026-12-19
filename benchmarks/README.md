@@ -1,6 +1,6 @@
 # Reproduce the benchmarks
 
-Use a separate output directory for each run so you can trace its scores to the inputs and settings. The locked protocols and reference results stay in the checkout. The [preprint](../paper/main.pdf) explains how the main comparisons were constructed.
+Use a separate output directory for each run so you can trace its scores to the inputs and settings. The locked protocols and reference results stay in the checkout. The [preprint](../paper/main.pdf) explains how the main comparisons were constructed, and the [claim-to-evidence index](../paper/evidence.md) lists the protocol, record and replay status for each headline claim.
 
 ## Run without datasets
 

@@ -14,7 +14,7 @@
 \maketitle
 
 \begin{abstract}
-Amethyst ranks a proposed link by finding nodes that resemble a query node, then looking for the proposed target among their observed neighbours. The graph predictor stores a sparse adjacency and an analogue index. It fits zero parameters and stored a 17.1 MB graph plus a 1.9 MB index on the official OGB DDI split. A fixed default beat Adamic--Adar in seven of seven registered graph comparisons. The task-specific DDI preset reached 0.688 Hits@20 against 0.186 for Adamic--Adar, and the full BioKG preset reached 0.804 MRR against 0.683 for resource allocation. Trained leaderboard systems scored higher. Amethyst lost on dense co-authorship and on DisGeNET when candidates were ranked separately for each query. We also report small molecular readers and a retrospective adverse-event signal model. A timing audit found that the original adverse-event features admitted later follow-ups. After rebuilding those features as of the prediction cutoffs, the boosted reader still outscored its registered logistic baseline on all four evaluated slices. The reproduction record distinguishes exact matches, tolerated differences and unresolved strict failures.
+Amethyst ranks a proposed link by finding nodes that resemble a query node, then looking for the proposed target among their observed neighbours. The graph predictor stores a sparse adjacency and an analogue index. It fits zero parameters. In the reference run on the official OGB DDI split, the tuned DDI preset stored a 17.1 MB adjacency and a 0.92 MB index. A fixed default beat Adamic--Adar in seven of seven registered graph comparisons. The task-specific DDI preset reached 0.688 Hits@20 against 0.186 for Adamic--Adar, and the full BioKG preset reached 0.804 MRR against 0.683 for resource allocation. Trained leaderboard systems scored higher. Amethyst lost on dense co-authorship and on DisGeNET when candidates were ranked separately for each query. We also report small molecular readers and a retrospective adverse-event signal model. A timing audit found that the original adverse-event features admitted later follow-ups. After rebuilding those features as of the prediction cutoffs, the boosted reader still outscored its registered logistic baseline on all four evaluated slices. The reproduction record distinguishes exact matches, tolerated differences and unresolved strict failures.
 \end{abstract}
 \keywords{link prediction \and evidence compilation \and Non-Axiomatic Logic \and reproducibility}
 
@@ -59,12 +59,12 @@ TDC uses the fixed scaffold test, with the default train/validation split for se
 \section{Graph results}
 \begin{table}[ht]
 \centering\small
-\caption{Selected graph results and resource measurements. Each row follows the original graph protocol. The graph scorers learn zero parameters and retain the reported state. MB counts graph and maintained index on the reference run. The historical timing run used a loaded CPU, with no paired state sizes for the baselines. NR means not recorded under the same measurement. Timing is a single CPU thread and can vary by build.}
+\caption{Selected graph results and resource measurements. Each row follows the original graph protocol. The graph scorers learn zero parameters and retain the reported state. MB counts the graph adjacency and maintained index in the reference run, and the DDI figure is for the tuned DDI preset. Times come from a separate historical run on a loaded CPU. NR means not recorded under the same measurement. Timing is a single CPU thread and can vary by build.}
 \begin{tabular}{@{}llrrr@{}}
 \toprule
 Dataset and split & Method & Score & MB & ms/query\\
 \midrule
-OGB DDI test, Hits@20 & Amethyst DDI & .688034 & $17.1+1.9$ & 10.8\\
+OGB DDI test, Hits@20 & Amethyst DDI preset & .688034 & $17.1+0.92$ & 10.8\\
  & Adamic--Adar & .186075 & \nr & .7\\
 Full BioKG test, MRR & Typed Amethyst & .804 & \nr & \nr\\
  & Resource allocation & .683 & \nr & \nr\\
@@ -123,7 +123,7 @@ The research-side fresh clone matched all 26 selected locked checks exactly. Its
 
 The Linux AVX-512 reference replay matched 80 of 80 archived prediction arrays across eight TDC tasks. Changing threads or forcing different kernels moved hERG rankings by fractions of a pair flip and reproduced part of the DisGeNET drift. Other deviations remain incompletely explained. Figure and table scores should be compared with the specified tolerances and reference inputs, rather than silently recalibrating those tolerances per machine.
 
-The repository includes the benchmark runners, checksum-locked protocols, dependency pins and scalar references. A private research handoff supplies fixture arrays and a recovered builder that recreated the 1,105-drug knowledge base byte for byte. The local audit matched the archived quarterly source hashes. Replay on cached feature matrices passed the recorded Signal tolerances, while full end-to-end reconstruction remains a separate check. The project does not have a documented reason for selecting the six knowledge-base endpoints. The appendix lists the external artifacts and the known gaps.
+The repository includes the benchmark runners, checksum-locked protocols, dependency pins and scalar references. A private research handoff supplies fixture arrays and a recovered builder that recreated the 1,105-drug knowledge base byte for byte. The local audit matched the archived quarterly source hashes. Replay on cached feature matrices passed the recorded Signal tolerances, while full end-to-end reconstruction remains a separate check. The project does not have a documented reason for selecting the six knowledge-base endpoints. The appendix lists the external artifacts and the known gaps. A \href{https://github.com/TheTinyIntelLab/amethyst/blob/main/paper/evidence.md}{claim-to-evidence index} maps the headline results to their protocols, recorded values and replay status.
 
 \section{Conclusion}
 A similarity index is a useful baseline when a graph has comparable neighbourhoods and the evidence behind a score matters. It explained every term of the supported predictions and could update exactly without refitting. The results also show where that design stops helping: co-authorship, sparse bipartite queries, query-level DisGeNET ranking and several small molecular tests. The audits changed the interpretation of the results more than any extra model component did. In particular, shared negatives changed the DDI uncertainty, and report dates changed the Signal evaluation. Those distinctions belong with the reported numbers.
