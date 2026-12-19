@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use Amethyst, please cite this software."
+title: "Amethyst"
+type: software
+authors:
+  - family-names: Prakash
+    given-names: Arjun Vijay
+repository-code: https://github.com/TheTinyIntelLab/amethyst
+license: MIT
+keywords:
+  - Non-Axiomatic Logic
+  - evidence compilation
+  - editable knowledge base

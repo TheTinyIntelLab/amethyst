@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amethyst"
+version = "1.0.0rc1"
+description = "Non-Axiomatic Logic evidence compilers: 0-parameter analogy link prediction"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Arjun Vijay Prakash"}]
+# Core = numpy + scipy only (ENGINEERING_SPEC §7). No torch, pandas or sklearn in `import amethyst`.
+dependencies = ["numpy>=1.26", "scipy>=1.11"]
+
+[project.optional-dependencies]
+# OGB split loading and the official Evaluator (A1, A12-A15). Install torch from the CPU index:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+ogb = ["ogb==1.3.6", "torch>=2"]
+# TDC loaders, fingerprints and the TINY stackers (B-series). requests is an undeclared import of PyTDC 0.3.6.
+# torch: the B-series kernels keep torch's float32 pow so the locked TDC numbers stay bit-faithful.
+tdc = ["torch>=2", "PyTDC==0.3.6", "rdkit>=2023.9.5", "scikit-learn>=1.3", "pandas>=2", "requests>=2.31"]
+# FAERS future-signal reader (C-series) and the TDC graph loaders used by the slow lane.
+signal = ["scikit-learn>=1.3", "pandas>=2", "pyarrow>=14"]
+# Signal plus torch: rebuilding the as-of FAERS features (scripts/build_faers_asof.py).
+signal-build = ["amethyst[signal]", "torch>=2"]
+# Legacy ngta_ki strand (editable KB reader, FAERS replay). Not extended; kept working.
+legacy = ["torch>=2", "pandas>=2", "pyarrow>=14", "scikit-learn>=1.3", "statsmodels>=0.14"]
+# psutil: idle check, peak memory and CPU pinning in `amethyst bench`.
+bench = ["psutil>=5.9"]
+dev = ["pytest>=8", "ruff>=0.11", "build>=1", "twine>=5"]
+
+[project.scripts]
+amethyst = "amethyst.cli:main"
+
+[tool.setuptools]
+packages = ["amethyst", "amethyst.tasks"]
+
+[tool.setuptools.package-dir]
+amethyst = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-rs -m 'not slow'"
+markers = [
+    "slow: needs downloaded benchmark data (A-, B-, D-series); run with -m slow",
+    "signal: needs the [signal] extra (C-series also marked slow)",
+    "ogb: needs the [ogb] extra",
+    "tdc: needs the [tdc] extra",
+    "legacy: needs the [legacy] extra (torch)",
+]
+
+[tool.ruff]
+extend-exclude = ["data", "results", "benchmarks/results"]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.lint]
+# Pinned here so CI and local runs agree regardless of any user-level ruff config.
+select = ["E", "F", "W", "I", "B"]
+ignore = ["B905"]  # zip(strict=) is not used; lengths are checked where they matter
+
+[tool.ruff.lint.per-file-ignores]
+"tools/download_data.py" = ["E401", "E501", "E701", "E702", "I001"]  # verbatim copy of the research tool
+"src/compilers.py" = ["B007"]  # legacy ngta_ki strand, kept byte-for-byte in behaviour
+
+[tool.ruff.lint.isort]
+known-first-party = ["amethyst", "conftest", "verdict_ledger"]

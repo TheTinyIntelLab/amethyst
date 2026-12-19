@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.npy binary
+*.npz binary
+*.parquet binary
+*.sha256 text eol=lf
+# Byte checksums: these files must reach every checkout exactly as committed.
+preregistrations/** -text
+tests/data/** -text
+results/*-reproduction.json -text

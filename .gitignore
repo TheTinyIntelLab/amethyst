@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+/amethyst-*/
+.venv*/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Data caches and downloads (nothing large is committed; tests/data/ is tracked)
+/data/
+cache/
+.cache/
+downloads/
+raw/
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.parquet.tmp
+
+# Local archives and scratch
+_handoff/
+_archive/
+.heavy.lock
+
+# Generated results
+/benchmarks/results/
+/results/*
+!/results/README.md
+!/results/*-reproduction.json
+!/results/faers-input-manifest.json
+!/results/acceptance_expected.json
+!/results/study_recipe.json
+!/results/acceptance_runs/
+/results/acceptance_runs/*
+!/results/acceptance_runs/stages/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
