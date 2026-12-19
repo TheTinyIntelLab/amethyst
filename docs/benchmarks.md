@@ -30,6 +30,43 @@ For `amethyst-ddi` on ogbl-ddi, the retained arrays are 18,043,188 bytes. The [r
 
 ³ A converged refit of the logistic regression in the table scores 0.125<!--lr:kir3 FULL-->. No interval was computed for that refit.
 
+## Matched tuned graph presets
+
+The published `legacy-huri` and `legacy-twosides` presets were replayed on the same five splits as A16. On each split, all three scorers used the same graph, test positives and sampled negatives. The replay used the existing settings throughout. The default and Adamic–Adar AUROCs matched all ten pairs of locked A16 values within tolerance.
+
+| Split seed | HuRI tuned AUROC | TWOSIDES tuned AUROC |
+| ---: | ---: | ---: |
+| 1 | 0.888486 | 0.966049 |
+| 2 | 0.891231 | 0.962548 |
+| 3 | 0.890197 | 0.962491 |
+| 4 | 0.885286 | 0.965204 |
+| 5 | 0.892335 | 0.961346 |
+| Mean ± sample SD | 0.889507 ± 0.002752 | 0.963528 ± 0.001997 |
+
+To recompute the comparison, install `.[tdc]`, put the HuRI and TWOSIDES tables under `data/tdc` as described in the [benchmark guide](../benchmarks/README.md), and run this Python from the checkout. `AMETHYST_DATA` can point to a different dataset root.
+
+```python
+from statistics import mean, stdev
+
+from amethyst.acceptance import eval_pairs, metric_values
+from amethyst.datasets import graph_split, load_tdc_graph, random_negatives, to_graph
+from amethyst.predictor import LinkPredictor
+
+for name in ("huri", "twosides"):
+    data = load_tdc_graph(name)
+    results = {method: [] for method in ("default", f"legacy-{name}", "AA")}
+    for seed in range(1, 6):
+        edges, positives, _ = graph_split(data, "test", seed)
+        graph = to_graph(data, edges)
+        negatives = random_negatives(data, 5 * len(positives), data["seed"] + 1000 * seed)
+        for method, values in results.items():
+            scorer = method if method == "AA" else LinkPredictor(graph, method)
+            scores = eval_pairs(scorer, graph, positives, negatives)
+            values.append(metric_values(*scores, data["K"])["auroc"])
+    for method, values in results.items():
+        print(name, method, values, mean(values), stdev(values))
+```
+
 ## Published comparisons
 
 The Amethyst Collab score has no verified comparison with the published scores, because its split has not been matched to the one behind them. Do not read that row as a head-to-head comparison.

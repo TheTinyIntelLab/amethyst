@@ -80,12 +80,12 @@ Each row runs Amethyst and Adamic–Adar on the same inputs, split and metric.
 | Dataset and metric | Amethyst `default` | Amethyst tuned | Adamic–Adar |
 | --- | ---: | ---: | ---: |
 | OGB DDI, Hits@20 | 0.573216 | 0.688034 (`amethyst-ddi`) | 0.186075 |
-| HuRI*, AUROC | 0.889 | not reported | 0.771 |
-| TWOSIDES*, AUROC | 0.961 | not reported | 0.917 |
+| HuRI*, AUROC | 0.889410 | 0.889507 (`legacy-huri`) | 0.771360 |
+| TWOSIDES*, AUROC | 0.961365 | 0.963528 (`legacy-twosides`) | 0.917047 |
 
-![Amethyst and Adamic–Adar on the same inputs. On OGB DDI Hits@20 the default preset scores 0.573216, the tuned DDI preset 0.688034 and Adamic–Adar 0.186075. The default also leads on HuRI and TWOSIDES AUROC.](images/benchmark-results.svg)
+![Matched default, tuned and Adamic–Adar scores for DDI, HuRI and TWOSIDES. Exact values are in the table above.](images/benchmark-results.svg)
 
-\* Means over five project splits. No verified frontier score on these splits.
+\* Means over five project splits. The tuned presets were fixed before this rerun. See the [per-split scores and replay](docs/benchmarks.md#matched-tuned-graph-presets). No verified frontier score on these splits.
 
 In the reference run the tuned DDI preset retained 18 MB of graph and index arrays, and the process that built them peaked at about 386 MB resident. The [benchmark report](docs/benchmarks.md) includes all 22 TDC endpoints, dataset splits, memory measurements and replay caveats.
 

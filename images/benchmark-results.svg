@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="284" viewBox="0 0 960 284" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="324" viewBox="0 0 960 324" role="img" aria-labelledby="title desc">
   <title id="title">Matched local comparisons with Adamic–Adar</title>
-  <desc id="desc">Each dataset compares Amethyst with Adamic–Adar on the same inputs. DDI Hits@20 is 0.688 for the tuned preset, 0.573 for the default preset and 0.186 for Adamic–Adar. HuRI AUROC is 0.889 for the default and 0.771 for Adamic–Adar. TWOSIDES AUROC is 0.961 and 0.917.</desc>
-  <rect width="960" height="284" rx="16" fill="#faf7ff"/>
+  <desc id="desc">On matched inputs, the tuned, default and Adamic–Adar scores are 0.688, 0.573 and 0.186 for DDI Hits@20; 0.890, 0.889 and 0.771 for HuRI AUROC; and 0.964, 0.961 and 0.917 for TWOSIDES AUROC.</desc>
+  <rect width="960" height="324" rx="16" fill="#faf7ff"/>
   <g fill="#28223b" font-family="system-ui,Segoe UI,sans-serif">
     <text x="24" y="37" font-size="22" font-weight="700">Matched local comparisons with Adamic–Adar</text>
     <text x="24" y="79" font-size="14" font-weight="700">DDI, Hits@20</text>
@@ -18,23 +18,31 @@
     <rect x="280" y="108" width="107.92" height="12" rx="3" fill="#625c77"/>
     <text x="928" y="119" font-size="13" font-weight="650" text-anchor="end">0.186</text>
     <text x="24" y="155" font-size="14" font-weight="700">HuRI*, AUROC</text>
-    <text x="268" y="155" font-size="13" font-weight="400" text-anchor="end">default</text>
+    <text x="268" y="155" font-size="13" font-weight="400" text-anchor="end">tuned</text>
     <rect x="280" y="144" width="580" height="12" rx="3" fill="#f0ebf8"/>
-    <rect x="280" y="144" width="515.62" height="12" rx="3" fill="#b6a1ed"/>
-    <text x="928" y="155" font-size="13" font-weight="650" text-anchor="end">0.889</text>
-    <text x="268" y="175" font-size="13" font-weight="400" text-anchor="end">Adamic–Adar</text>
+    <rect x="280" y="144" width="515.91" height="12" rx="3" fill="#7c62c4"/>
+    <text x="928" y="155" font-size="13" font-weight="650" text-anchor="end">0.890</text>
+    <text x="268" y="175" font-size="13" font-weight="400" text-anchor="end">default</text>
     <rect x="280" y="164" width="580" height="12" rx="3" fill="#f0ebf8"/>
-    <rect x="280" y="164" width="447.18" height="12" rx="3" fill="#625c77"/>
-    <text x="928" y="175" font-size="13" font-weight="650" text-anchor="end">0.771</text>
-    <text x="24" y="211" font-size="14" font-weight="700">TWOSIDES*, AUROC</text>
-    <text x="268" y="211" font-size="13" font-weight="400" text-anchor="end">default</text>
-    <rect x="280" y="200" width="580" height="12" rx="3" fill="#f0ebf8"/>
-    <rect x="280" y="200" width="557.38" height="12" rx="3" fill="#b6a1ed"/>
-    <text x="928" y="211" font-size="13" font-weight="650" text-anchor="end">0.961</text>
-    <text x="268" y="231" font-size="13" font-weight="400" text-anchor="end">Adamic–Adar</text>
+    <rect x="280" y="164" width="515.86" height="12" rx="3" fill="#b6a1ed"/>
+    <text x="928" y="175" font-size="13" font-weight="650" text-anchor="end">0.889</text>
+    <text x="268" y="195" font-size="13" font-weight="400" text-anchor="end">Adamic–Adar</text>
+    <rect x="280" y="184" width="580" height="12" rx="3" fill="#f0ebf8"/>
+    <rect x="280" y="184" width="447.39" height="12" rx="3" fill="#625c77"/>
+    <text x="928" y="195" font-size="13" font-weight="650" text-anchor="end">0.771</text>
+    <text x="24" y="231" font-size="14" font-weight="700">TWOSIDES*, AUROC</text>
+    <text x="268" y="231" font-size="13" font-weight="400" text-anchor="end">tuned</text>
     <rect x="280" y="220" width="580" height="12" rx="3" fill="#f0ebf8"/>
-    <rect x="280" y="220" width="531.86" height="12" rx="3" fill="#625c77"/>
-    <text x="928" y="231" font-size="13" font-weight="650" text-anchor="end">0.917</text>
-    <text x="24" y="266" font-size="13" font-weight="400" fill="#544968">Official DDI split. * Means over five project splits. “tuned” is the amethyst-ddi preset.</text>
+    <rect x="280" y="220" width="558.85" height="12" rx="3" fill="#7c62c4"/>
+    <text x="928" y="231" font-size="13" font-weight="650" text-anchor="end">0.964</text>
+    <text x="268" y="251" font-size="13" font-weight="400" text-anchor="end">default</text>
+    <rect x="280" y="240" width="580" height="12" rx="3" fill="#f0ebf8"/>
+    <rect x="280" y="240" width="557.59" height="12" rx="3" fill="#b6a1ed"/>
+    <text x="928" y="251" font-size="13" font-weight="650" text-anchor="end">0.961</text>
+    <text x="268" y="271" font-size="13" font-weight="400" text-anchor="end">Adamic–Adar</text>
+    <rect x="280" y="260" width="580" height="12" rx="3" fill="#f0ebf8"/>
+    <rect x="280" y="260" width="531.89" height="12" rx="3" fill="#625c77"/>
+    <text x="928" y="271" font-size="13" font-weight="650" text-anchor="end">0.917</text>
+    <text x="24" y="306" font-size="13" font-weight="400" fill="#544968">Official DDI split. * Means over five project splits, with a fixed tuned preset for each dataset.</text>
   </g>
 </svg>
