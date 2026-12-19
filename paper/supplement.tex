@@ -137,10 +137,10 @@ Resource Allocation & 0 & 0.062267 & 0.07246\\
 {\footnotesize\setlength{\tabcolsep}{3pt}
 
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.075\linewidth}>{\raggedright\arraybackslash}p{0.075\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}@{}}
-\caption{Per-graph tuned results, under their named locks. The DrugBank row uses the original negative sampler. The typed BioKG slice omits the function relations.}\\
-\toprule Graph (domain, structure) & Config & Metric & Amethyst & AA & Diff [95\% CI] & Lock\\ \midrule
+\caption{Per-graph tuned results, under their named locks. The DrugBank row uses the original negative sampler. The typed BioKG slice omits the function relations. Archived differences and intervals are as recorded. The TWOSIDES, HuRI, DisGeNET and miRTarBase locks specify paired bootstraps, but their scripts and interval output are not public, so the source of each central value is unverified. Public replay scores give point differences of $+.1267$ (HuRI AUROC), $+.0815$ (DisGeNET Hits@20) and $+.3589$ (miRTarBase Hits@20).}\\
+\toprule Graph (domain, structure) & Config & Metric & Amethyst & AA & Archived diff [95\% CI] & Lock\\ \midrule
 \endfirsthead
-\toprule Graph (domain, structure) & Config & Metric & Amethyst & AA & Diff [95\% CI] & Lock\\ \midrule
+\toprule Graph (domain, structure) & Config & Metric & Amethyst & AA & Archived diff [95\% CI] & Lock\\ \midrule
 \endhead
 TWOSIDES (drug--drug, dense, density 0.306) & J q8 k50 & AUROC & 0.9630 & 0.9178 & +0.0452 [+0.0414, +0.0492] & CONF-TWOSIDES\\
  &  & Hits@50 & 0.5394 & 0.4055 &  & \\
@@ -226,7 +226,7 @@ dili & AUROC & MULTI\_\allowbreak{}avg4\_\allowbreak{}q8 (0) & 0.8953 \ensuremat
 {\footnotesize\setlength{\tabcolsep}{3pt}
 
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.41\linewidth}@{}}
-\caption{TDC board snapshot, 27 November 2026 cite{tdcboard}. Ranks are descriptive placements of recorded scores, with no submission. Published and Amethyst runtime, memory and parameters are NR where unavailable in this snapshot. These are CONF-TDC2 values, so the later adopted recipes can differ.}\\
+\caption{TDC board snapshot, 27 November 2026 \cite{tdcboard}. Ranks are descriptive placements of recorded scores, with no submission. Published and Amethyst runtime, memory and parameters are NR where unavailable in this snapshot. These are CONF-TDC2 values, so the later adopted recipes can differ.}\\
 \toprule Task & CONF-TDC2 value & Rank & Official top (snapshot)\\ \midrule
 \endfirsthead
 \toprule Task & CONF-TDC2 value & Rank & Official top (snapshot)\\ \midrule

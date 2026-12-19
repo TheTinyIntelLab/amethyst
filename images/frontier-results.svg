@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-labelledby="title desc">
   <title id="title">Amethyst vs. the top two published models</title>
-  <desc id="desc">Four charts show Amethyst and the first two leaderboard entries on the same named benchmark and metric. Exact values are shown next to each bar and in the README table.</desc>
-  <rect width="960" height="420" rx="16" fill="#faf7ff"/>
+  <desc id="desc">Four charts show Amethyst and the first two leaderboard entries on the same named benchmark and metric. Values are shown next to each bar and in the README table. The Amethyst Collab value is an archived private-split result with no public replay.</desc>
+  <rect width="960" height="440" rx="16" fill="#faf7ff"/>
   <g fill="#28223b" font-family="system-ui,Segoe UI,sans-serif">
     <text x="24" y="37" font-size="24" font-weight="700">Amethyst vs. the top two published models</text>
     <text x="24" y="61" font-size="14" fill="#544968">Read each panel on its own. Bars run from 0 to 1 and higher is better.</text>
@@ -41,7 +41,7 @@
     <text x="39" y="284" font-size="13" font-weight="650">Amethyst</text>
     <rect x="167" y="274" width="226" height="12" rx="3" fill="#f0ebf8"/>
     <rect x="167" y="274" width="140.17" height="12" rx="3" fill="#b6a1ed"/>
-    <text x="455" y="284" text-anchor="end" font-size="13" font-weight="650">0.6202</text>
+    <text x="455" y="284" text-anchor="end" font-size="13" font-weight="650">0.6202†</text>
     <text x="39" y="309" font-size="13" font-weight="400">HyperFusion</text>
     <rect x="167" y="299" width="226" height="12" rx="3" fill="#f0ebf8"/>
     <rect x="167" y="299" width="161.12" height="12" rx="3" fill="#504374"/>
@@ -65,7 +65,8 @@
     <rect x="633" y="324" width="226" height="12" rx="3" fill="#f0ebf8"/>
     <rect x="633" y="324" width="197.75" height="12" rx="3" fill="#8b80ab"/>
     <text x="921" y="334" text-anchor="end" font-size="13" font-weight="650">0.875</text>
-    <text x="24" y="388" font-size="13" fill="#544968">OGB and TDC leaderboard scores are published references. The submissions were not rerun together.</text>
-    <text x="24" y="406" font-size="13" fill="#544968">Amethyst hERG is unsubmitted and has a strict replay discrepancy.</text>
+    <text x="24" y="388" font-size="13" fill="#544968">OGB and TDC leaderboard scores are published references, not rerun. The README lists recorded snapshot dates.</text>
+    <text x="24" y="406" font-size="13" fill="#544968">† Collab: archived private-split result. No public replay or verified match to the leaders' split.</text>
+    <text x="24" y="424" font-size="13" fill="#544968">Amethyst hERG is unsubmitted and has a strict replay discrepancy.</text>
   </g>
 </svg>

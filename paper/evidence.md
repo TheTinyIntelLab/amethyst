@@ -78,7 +78,7 @@ The following claims about these comparisons are archived only:
 | Tuned DrugBank AUROC 0.9808, MRR 0.8109 | CONF-DRUGBANK, file not in this checkout | A17 `legacy-drugbank AUROC`, `legacy-drugbank MRR (t33u rank rule)` | Exact | [`legacy`](#project-graph-stages) |
 | Tuned BioKG slice lock, MRR 0.7428 | [CONF-BIOKG] | None for 0.7428 | Archived only | None |
 | Later rerun of the tuned slice, MRR 0.743155 | [CONF-BIOKG] | A17 `legacy-biokg slice MRR` | Exact. The gap from 0.7428 is unexplained | [`biokg-legacy`](#biokg-stages) |
-| Confidence intervals for the tuned gains | Per-graph locks | None | Archived only | None |
+| Confidence intervals and central differences for the tuned gains | Per-graph locks | None | Archived only. HuRI, DisGeNET Hits@20 and miRTarBase Hits@20 are archived as +0.1270, +0.0813, +0.3588, while A17 minus the A16 seed-0 Adamic-Adar score gives +0.1267, +0.0815, +0.3589. The checkout does not show how the archived central values were computed | None |
 | Untruncated AUROC: DisGeNET 0.899029, miRTarBase 0.966252 | [CONF-BIPFIX] | A10 and A10b `auroc` | Exact | [`graphs`](#project-graph-stages) |
 | Confidence-weighted Hits@20: 0.507810, 0.470882 | [CONF-CONFW] | A11 and A11b `hits20` | Exact | [`graphs`](#project-graph-stages) |
 | Adamic-Adar AUROC on the two bipartite graphs | [CONF-BIPFIX] | None | Archived only | None |
@@ -143,13 +143,15 @@ The converged logistic refit (0.1253, 0.1314, 0.0591, 0.0624) and the size of th
 | Tuned DDI preset state: 17.1 MB adjacency plus 0.92 MB index | CSV `memory` rows for `ogbl-ddi`, `amethyst-ddi` | Matches the reference run: 17,103,648 and 922,472 bytes, plus 17,068 bytes of row sums, 18,043,188 in total. The `default` preset is a different state, with a 1,919,296-byte index and 19,040,012 in total. A historical 17.1 MB plus 1.9 MB figure has no confirmed preset, so the preprint no longer reports it |
 | Loaded-CPU timings, such as 10.8 ms per DDI query | Historical run | Archived only. CSV latencies come from a different run |
 | Research fresh clone matched 26 of 26 checks | Research audit | Archived only. Its Signal check used the earlier features |
-| 35 strict-failure rows over 28 distinct measurements | Acceptance rows in the CSV | The counts match. Amended causes: 23 hardware noise, 3 reference kernel, 2 unresolved |
-| Windows build: 334 exact, 12 within tolerance, one informational | Build audit | Archived only as distinct-measurement totals |
+| 35 strict-failure rows, 28 unique numerical pairs | Acceptance rows in the CSV | The counts match. Amended causes by unique pair: 23 hardware noise, 3 reference kernel, 2 unresolved |
+| Windows build: 334 exact, 12 within tolerance, one informational, counted as unique numerical pairs | Build audit and acceptance rows in the CSV | The CSV gives the same totals. The build audit itself is archived only |
 | Linux AVX-512 matched 80 of 80 prediction arrays | Reference environment record | Archived only. Private inputs |
+
+A unique numerical pair is one (expected, computed) value pair, as `distinct` in [`acceptance.py`](../src/acceptance.py) groups them. Separate measurements with identical values merge. Rows lacking a numerical pair count by identifier. These totals are therefore not counts of separate measurements.
 
 ## Published leaderboard figures
 
-HyperFusion 0.9972 on DDI and RelEns 0.9618 on BioKG are from the OGB board fetched 4 December 2026. MapLight + GNN 0.880 on hERG and the TDC rank table are from the 27 November 2026 snapshot. These are outside observations. No competitor was rerun on matched inputs, so none of them has a replay status. The matched comparisons in this index are the local baselines computed on the same inputs.
+HyperFusion 0.9972 on DDI and RelEns 0.9618 on BioKG are from the OGB board fetched 4 December 2026. MapLight + GNN 0.880 on hERG and the TDC rank table are from the 27 November 2026 snapshot. The [benchmark report](../docs/benchmarks.md#published-comparisons) gives the dates for the repository's comparison tables, including those with no recorded date. These are outside observations. No competitor was rerun on matched inputs, so none of them has a replay status. The matched comparisons in this index are the local baselines computed on the same inputs.
 
 ## Figures outside the preprint
 

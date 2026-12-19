@@ -1,6 +1,6 @@
 # Benchmarks
 
-The reference latency is for one prediction or query on a single Intel Core i7-14700K thread. Memory includes the stored reference state and index. The random-split graph tasks use seeds 1?5 for accuracy and seed 0 for timing. The official splits and FAERS windows were reused during development. The [preprint](../paper/main.pdf) explains the scoring rule and evaluation protocols.
+The reference latency is for one prediction or query on a single Intel Core i7-14700K thread. Memory includes the stored reference state and index. The random-split graph tasks use seeds 1–5 for accuracy and seed 0 for timing. The official splits and FAERS windows were reused during development. The [preprint](../paper/main.pdf) explains the scoring rule and evaluation protocols.
 
 ## Recorded results
 
@@ -18,13 +18,13 @@ The reference latency is for one prediction or query on a single Intel Core i7-1
 | FAERS, kir3 FULL² | `amethyst-signal` | 18,300<!--bench:signal;GBM;params--> tree nodes | 1.0<!--bench:signal;GBM;memory total;/1e6--> | 1.01<!--bench:signal;GBM;median_ms--> | AUPRC | 0.171<!--C1:GBM AUPRC--> | 0.124<!--C1:LR AUPRC--> LR³ | difference [0.043<!--C1:low-->, 0.052<!--C1:high-->] |
 <!-- results:end -->
 
-AA is Adamic?Adar, RA is resource allocation and LR is logistic regression.
+AA is Adamic–Adar, RA is resource allocation and LR is logistic regression.
 
-? The BioKG resource-allocation baseline has a strict replay discrepancy: 0.6831057072 recorded versus 0.6831046343 recomputed. Both values round to 0.683. DrugBank's negative sampler could include known edges stored in reverse order, so the reported AUROC depends on a flawed evaluation protocol.
+¹ The BioKG resource-allocation baseline has a strict replay discrepancy: 0.6831057072 recorded versus 0.6831046343 recomputed. Both values round to 0.683. DrugBank's negative sampler could include known edges stored in reverse order, so the reported AUROC depends on a flawed evaluation protocol.
 
-? The hERG mean and standard deviation have strict replay discrepancies. The FAERS interval in the table is against early-stopped logistic regression. A separate comparison on the reused test set measured a 0.047 AUPRC gain over converged L2 logistic regression with a pointwise 95% interval of [0.042, 0.052]. No blind FAERS test is available.
+² The hERG mean and standard deviation have strict replay discrepancies. The FAERS interval in the table is against early-stopped logistic regression. A separate comparison on the reused test set measured a 0.047 AUPRC gain over converged L2 logistic regression with a pointwise 95% interval of [0.042, 0.052]. No blind FAERS test is available.
 
-? A converged refit of the logistic regression in the table scores 0.125<!--lr:kir3 FULL-->. No interval was computed for that refit.
+³ A converged refit of the logistic regression in the table scores 0.125<!--lr:kir3 FULL-->. No interval was computed for that refit.
 
 ## Published comparisons
 
@@ -32,14 +32,16 @@ AA is Adamic?Adar, RA is resource allocation and LR is logistic regression.
 | --- | --- | ---: | --- | --- |
 | ogbl-ddi | Hits@20 | 0.688<!--A1:Hits@20 test--> | HyperFusion 0.9972 | ELGNN 0.9777 |
 | ogbl-biokg | MRR | 0.804<!--A14:MRR--> | RelEns 0.9618 | ComplEx² 0.8583 |
-| ogbl-collab | Hits@50 | 0.6202 | HyperFusion 0.7129 | GIDN@YITU 0.7096 |
+| ogbl-collab | Hits@50 | 0.6202† | HyperFusion 0.7129 | GIDN@YITU 0.7096 |
 | hERG | AUROC | 0.894<!--B1:hERG TINY4 AUROC mean s1-5--> | MapLight + GNN 0.880 | CFA 0.875 |
 
-The two published models per task are the top entries on the [OGB link prediction leaderboards](https://ogb.stanford.edu/docs/leader_linkprop/) and [TDC hERG leaderboard](https://tdcommons.ai/benchmark/admet_group/20herg/). Competitors were not rerun under matched conditions. The numerical hERG lead is unsubmitted and carries the replay caveat above. Across 21 scaffold-resplit comparisons with tuned conventional models, Amethyst had zero wins, six losses and 15 underpowered comparisons.
+† Archived result from a later temporal study with private inputs and its own sealed split ledger. No public stage reproduces it, and this checkout does not show that its split matches the one behind the published Collab scores.
+
+The published columns give reference values for two leading models per task from the [OGB link prediction leaderboards](https://ogb.stanford.edu/docs/leader_linkprop/) and [TDC hERG leaderboard](https://tdcommons.ai/benchmark/admet_group/20herg/). Open the boards for current standings. Snapshot dates recorded in this checkout are 4 December 2026 for HyperFusion on DDI and RelEns on BioKG, 2 December for HyperFusion on Collab and 27 November for MapLight + GNN on hERG. No retrieval date is recorded for ELGNN, ComplEx², GIDN@YITU or CFA. Competitors were not rerun under matched conditions. The numerical hERG lead is unsubmitted and carries the replay caveat above. Across 21 scaffold-resplit comparisons with tuned conventional models, Amethyst had zero wins, six losses and 15 underpowered comparisons.
 
 ## TDC ADMET leaderboard references
 
-Amethyst values are the recorded scaffold-test means. The published columns use the project's 2026-12-12 leaderboard snapshot. Open a task link for its current standings. MAE is lower-is-better. AUROC, AUPRC and Spearman are higher-is-better.
+Amethyst values are the recorded scaffold-test means. The published columns use the project's 2026-12-12 leaderboard snapshot. The preprint's rank table cites the earlier 27 November 2026 snapshot, with the same top model and score for each task. Open a task link for its current standings. MAE is lower-is-better. AUROC, AUPRC and Spearman are higher-is-better.
 
 | Task | Metric | Amethyst | Published frontier model | Published score |
 | --- | --- | ---: | --- | ---: |
@@ -70,10 +72,10 @@ Amethyst values are the recorded scaffold-test means. The published columns use 
 
 | Evaluation | Same-protocol comparator available |
 | --- | --- |
-| HuRI, TWOSIDES, DrugBank and miRTarBase | Adamic?Adar |
-| DisGeNET, global ranking | Adamic?Adar |
+| HuRI, TWOSIDES, DrugBank and miRTarBase | Adamic–Adar |
+| DisGeNET, global ranking | Adamic–Adar |
 | FAERS kir3 FULL | Logistic regression |
 
 ## Verification
 
-The recorded acceptance checks contain 35 strict failures across 28 distinct measurements. Fresh independent acceptance has yet to be established. The tests and examples provided with the code exercise the interfaces on generated inputs.
+The recorded acceptance checks contain 35 strict-failure rows, or 28 unique numerical pairs. Rows with the same expected and computed values count once, so 28 is not a count of separate measurements. Fresh independent acceptance has yet to be established. The tests and examples provided with the code exercise the interfaces on generated inputs.
