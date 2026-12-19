@@ -1,221 +1,40 @@
-<?xml version="1.0" encoding="utf-8" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
-  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="648pt" height="212.4pt" viewBox="0 0 648 212.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
- <title>Link prediction against a local baseline</title>
- <metadata>
-  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-   <cc:Work>
-    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:title>Link prediction against a local baseline</dc:title>
-    <dc:format>image/svg+xml</dc:format>
-    <dc:creator>
-     <cc:Agent>
-      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
-     </cc:Agent>
-    </dc:creator>
-   </cc:Work>
-  </rdf:RDF>
- </metadata>
- <defs>
-  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
- </defs>
- <g id="figure_1">
-  <g id="patch_1">
-   <path d="M 0 212.4 
-L 648 212.4 
-L 648 0 
-L 0 0 
-z
-" style="fill: #faf7ff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="284" viewBox="0 0 960 284" role="img" aria-labelledby="title desc">
+  <title id="title">Matched local comparisons with Adamic–Adar</title>
+  <desc id="desc">Each dataset compares Amethyst with Adamic–Adar on the same inputs. DDI Hits@20 is 0.688 for the tuned preset, 0.573 for the default preset and 0.186 for Adamic–Adar. HuRI AUROC is 0.889 for the default and 0.771 for Adamic–Adar. TWOSIDES AUROC is 0.961 and 0.917.</desc>
+  <rect width="960" height="284" rx="16" fill="#faf7ff"/>
+  <g fill="#28223b" font-family="system-ui,Segoe UI,sans-serif">
+    <text x="24" y="37" font-size="22" font-weight="700">Matched local comparisons with Adamic–Adar</text>
+    <text x="24" y="79" font-size="14" font-weight="700">DDI, Hits@20</text>
+    <text x="268" y="79" font-size="13" font-weight="400" text-anchor="end">tuned</text>
+    <rect x="280" y="68" width="580" height="12" rx="3" fill="#f0ebf8"/>
+    <rect x="280" y="68" width="399.06" height="12" rx="3" fill="#7c62c4"/>
+    <text x="928" y="79" font-size="13" font-weight="650" text-anchor="end">0.688</text>
+    <text x="268" y="99" font-size="13" font-weight="400" text-anchor="end">default</text>
+    <rect x="280" y="88" width="580" height="12" rx="3" fill="#f0ebf8"/>
+    <rect x="280" y="88" width="332.47" height="12" rx="3" fill="#b6a1ed"/>
+    <text x="928" y="99" font-size="13" font-weight="650" text-anchor="end">0.573</text>
+    <text x="268" y="119" font-size="13" font-weight="400" text-anchor="end">Adamic–Adar</text>
+    <rect x="280" y="108" width="580" height="12" rx="3" fill="#f0ebf8"/>
+    <rect x="280" y="108" width="107.92" height="12" rx="3" fill="#625c77"/>
+    <text x="928" y="119" font-size="13" font-weight="650" text-anchor="end">0.186</text>
+    <text x="24" y="155" font-size="14" font-weight="700">HuRI*, AUROC</text>
+    <text x="268" y="155" font-size="13" font-weight="400" text-anchor="end">default</text>
+    <rect x="280" y="144" width="580" height="12" rx="3" fill="#f0ebf8"/>
+    <rect x="280" y="144" width="515.62" height="12" rx="3" fill="#b6a1ed"/>
+    <text x="928" y="155" font-size="13" font-weight="650" text-anchor="end">0.889</text>
+    <text x="268" y="175" font-size="13" font-weight="400" text-anchor="end">Adamic–Adar</text>
+    <rect x="280" y="164" width="580" height="12" rx="3" fill="#f0ebf8"/>
+    <rect x="280" y="164" width="447.18" height="12" rx="3" fill="#625c77"/>
+    <text x="928" y="175" font-size="13" font-weight="650" text-anchor="end">0.771</text>
+    <text x="24" y="211" font-size="14" font-weight="700">TWOSIDES*, AUROC</text>
+    <text x="268" y="211" font-size="13" font-weight="400" text-anchor="end">default</text>
+    <rect x="280" y="200" width="580" height="12" rx="3" fill="#f0ebf8"/>
+    <rect x="280" y="200" width="557.38" height="12" rx="3" fill="#b6a1ed"/>
+    <text x="928" y="211" font-size="13" font-weight="650" text-anchor="end">0.961</text>
+    <text x="268" y="231" font-size="13" font-weight="400" text-anchor="end">Adamic–Adar</text>
+    <rect x="280" y="220" width="580" height="12" rx="3" fill="#f0ebf8"/>
+    <rect x="280" y="220" width="531.86" height="12" rx="3" fill="#625c77"/>
+    <text x="928" y="231" font-size="13" font-weight="650" text-anchor="end">0.917</text>
+    <text x="24" y="266" font-size="13" font-weight="400" fill="#544968">Official DDI split. * Means over five project splits. “tuned” is the amethyst-ddi preset.</text>
   </g>
-  <g id="axes_1">
-   <g id="patch_2">
-    <path d="M 152.28 172.044 
-L 609.12 172.044 
-L 609.12 46.728 
-L 152.28 46.728 
-z
-" style="fill: #faf7ff"/>
-   </g>
-   <g id="matplotlib.axis_1">
-    <g id="xtick_1">
-     <g id="line2d_1">
-      <path d="M 152.28 172.044 
-L 152.28 46.728 
-" clip-path="url(#p622c358cde)" style="fill: none; stroke: #e6ddf3; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_2"/>
-     <g id="text_1">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #28223b" x="152.28" y="183.142438" transform="rotate(-0 152.28 183.142438)">0.00</text>
-     </g>
-    </g>
-    <g id="xtick_2">
-     <g id="line2d_3">
-      <path d="M 266.49 172.044 
-L 266.49 46.728 
-" clip-path="url(#p622c358cde)" style="fill: none; stroke: #e6ddf3; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_4"/>
-     <g id="text_2">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #28223b" x="266.49" y="183.142438" transform="rotate(-0 266.49 183.142438)">0.25</text>
-     </g>
-    </g>
-    <g id="xtick_3">
-     <g id="line2d_5">
-      <path d="M 380.7 172.044 
-L 380.7 46.728 
-" clip-path="url(#p622c358cde)" style="fill: none; stroke: #e6ddf3; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_6"/>
-     <g id="text_3">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #28223b" x="380.7" y="183.142438" transform="rotate(-0 380.7 183.142438)">0.50</text>
-     </g>
-    </g>
-    <g id="xtick_4">
-     <g id="line2d_7">
-      <path d="M 494.91 172.044 
-L 494.91 46.728 
-" clip-path="url(#p622c358cde)" style="fill: none; stroke: #e6ddf3; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_8"/>
-     <g id="text_4">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #28223b" x="494.91" y="183.142438" transform="rotate(-0 494.91 183.142438)">0.75</text>
-     </g>
-    </g>
-    <g id="xtick_5">
-     <g id="line2d_9">
-      <path d="M 609.12 172.044 
-L 609.12 46.728 
-" clip-path="url(#p622c358cde)" style="fill: none; stroke: #e6ddf3; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_10"/>
-     <g id="text_5">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #28223b" x="609.12" y="183.142438" transform="rotate(-0 609.12 183.142438)">1.00</text>
-     </g>
-    </g>
-   </g>
-   <g id="matplotlib.axis_2">
-    <g id="ytick_1">
-     <g id="line2d_11"/>
-     <g id="text_6">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #28223b" x="148.78" y="68.856956" transform="rotate(-0 148.78 68.856956)">DDI / Hits@20</text>
-     </g>
-    </g>
-    <g id="ytick_2">
-     <g id="line2d_12"/>
-     <g id="text_7">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #28223b" x="148.78" y="113.185219" transform="rotate(-0 148.78 113.185219)">HuRI* / AUROC</text>
-     </g>
-    </g>
-    <g id="ytick_3">
-     <g id="line2d_13"/>
-     <g id="text_8">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #28223b" x="148.78" y="157.513482" transform="rotate(-0 148.78 157.513482)">TWOSIDES* / AUROC</text>
-     </g>
-    </g>
-   </g>
-   <g id="patch_3">
-    <path d="M 152.28 63.506248 
-L 466.58592 63.506248 
-L 466.58592 52.424182 
-L 152.28 52.424182 
-z
-" clip-path="url(#p622c358cde)" style="fill: #b6a1ed"/>
-   </g>
-   <g id="patch_4">
-    <path d="M 152.28 77.691292 
-L 237.25224 77.691292 
-L 237.25224 66.609226 
-L 152.28 66.609226 
-z
-" clip-path="url(#p622c358cde)" style="fill: #625c77"/>
-   </g>
-   <g id="patch_5">
-    <path d="M 152.28 107.834511 
-L 558.41076 107.834511 
-L 558.41076 96.752445 
-L 152.28 96.752445 
-z
-" clip-path="url(#p622c358cde)" style="fill: #b6a1ed"/>
-   </g>
-   <g id="patch_6">
-    <path d="M 152.28 122.019555 
-L 504.50364 122.019555 
-L 504.50364 110.937489 
-L 152.28 110.937489 
-z
-" clip-path="url(#p622c358cde)" style="fill: #625c77"/>
-   </g>
-   <g id="patch_7">
-    <path d="M 152.28 152.162774 
-L 591.30324 152.162774 
-L 591.30324 141.080708 
-L 152.28 141.080708 
-z
-" clip-path="url(#p622c358cde)" style="fill: #b6a1ed"/>
-   </g>
-   <g id="patch_8">
-    <path d="M 152.28 166.347818 
-L 571.20228 166.347818 
-L 571.20228 155.265752 
-L 152.28 155.265752 
-z
-" clip-path="url(#p622c358cde)" style="fill: #625c77"/>
-   </g>
-   <g id="text_9">
-    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #28223b" x="458.81964" y="60.448652" transform="rotate(-0 458.81964 60.448652)">0.688</text>
-   </g>
-   <g id="text_10">
-    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #ffffff" x="229.48596" y="74.633696" transform="rotate(-0 229.48596 74.633696)">0.186</text>
-   </g>
-   <g id="text_11">
-    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #28223b" x="550.64448" y="104.776915" transform="rotate(-0 550.64448 104.776915)">0.889</text>
-   </g>
-   <g id="text_12">
-    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #ffffff" x="496.73736" y="118.96196" transform="rotate(-0 496.73736 118.96196)">0.771</text>
-   </g>
-   <g id="text_13">
-    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #28223b" x="583.53696" y="149.105179" transform="rotate(-0 583.53696 149.105179)">0.961</text>
-   </g>
-   <g id="text_14">
-    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #ffffff" x="563.436" y="163.290223" transform="rotate(-0 563.436 163.290223)">0.917</text>
-   </g>
-   <g id="legend_1">
-    <g id="patch_9">
-     <path d="M 410.666875 33.141993 
-L 430.666875 33.141993 
-L 430.666875 26.141993 
-L 410.666875 26.141993 
-z
-" style="fill: #b6a1ed"/>
-    </g>
-    <g id="text_15">
-     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #28223b" x="438.666875" y="33.141993" transform="rotate(-0 438.666875 33.141993)">Amethyst</text>
-    </g>
-    <g id="patch_10">
-     <path d="M 506.7075 33.141993 
-L 526.7075 33.141993 
-L 526.7075 26.141993 
-L 506.7075 26.141993 
-z
-" style="fill: #625c77"/>
-    </g>
-    <g id="text_16">
-     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #28223b" x="534.7075" y="33.141993" transform="rotate(-0 534.7075 33.141993)">Adamic–Adar</text>
-    </g>
-   </g>
-  </g>
-  <g id="text_17">
-   <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #28223b" x="35.64" y="21.24" transform="rotate(-0 35.64 21.24)">Link prediction against a local baseline</text>
-  </g>
-  <g id="text_18">
-   <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #574d6b" x="152.28" y="201.78" transform="rotate(-0 152.28 201.78)">Official DDI split. HuRI and TWOSIDES show means over five project splits.</text>
-  </g>
- </g>
- <defs>
-  <clipPath id="p622c358cde">
-   <rect x="152.28" y="46.728" width="456.84" height="125.316"/>
-  </clipPath>
- </defs>
 </svg>

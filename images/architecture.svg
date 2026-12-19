@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="380" viewBox="0 0 840 380" role="img" aria-labelledby="title desc">
   <title id="title">How Amethyst scores a missing link and measures accuracy</title>
-  <desc id="desc">In the quick-start graph, node 1 shares two of three neighbours with node 0, so it gets squared Jaccard weight 4/9 and votes for node 4. In reverse, nodes 2 and 3 each receive weight 1/9 and both vote for node 0. Each direction contributes about 1.0 after normalization. Their sum ranks node 4 first at 2.0. On OGB DDI, the graph contains training edges only. A test link is a hit if its score beats the twentieth-highest official negative score. Amethyst's hit rate is 0.688.</desc>
+  <desc id="desc">In the quick-start graph, node 1 shares two of three neighbours with node 0, so it gets squared Jaccard weight 4/9 and votes for node 4. In reverse, nodes 2 and 3 each receive weight 1/9 and both vote for node 0. Each direction contributes about 1.0 after normalization. Their sum ranks node 4 first at 2.0. On OGB DDI, the graph contains training edges only. A test link is a hit if its score beats the twentieth-highest official negative score. The recorded hit rate is 0.573216 for the default preset, which this example uses, and 0.688034 for the tuned amethyst-ddi preset.</desc>
   <style>
     text{font-family:system-ui,Segoe UI,sans-serif;fill:#281f39}
     .heading{font-size:15px;font-weight:700}.body{font-size:14px}.sub{font-size:13px;fill:#544665}
@@ -46,5 +46,5 @@
   <rect class="card" x="22" y="292" width="796" height="72" rx="10"/>
   <text x="38" y="316" class="heading">5. Measure Hits@20 on OGB DDI</text>
   <text x="38" y="337" class="body">Build from training edges. A test link is a hit if it beats the 20th-highest official negative score.</text>
-  <text x="38" y="355" class="sub" font-weight="700">Hits ÷ test links = 0.688 in the recorded run.</text>
+  <text x="38" y="355" class="sub" font-weight="700">Recorded Hits ÷ test links: 0.573216 with the default preset used here, 0.688034 with tuned amethyst-ddi.</text>
 </svg>

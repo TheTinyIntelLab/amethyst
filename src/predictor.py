@@ -262,10 +262,16 @@ class LinkPredictor:
         return terms, silent, evidence
 
     def explain(self, head, tail, relation=None, top=None, direction="tail"):
-        """Per-analogue decomposition of score(head, tail). Σ contributions == score (1e-6 rel f32, 1e-12 f64).
+        """Per-analogue decomposition of score(head, tail), a similarity-weighted neighbour vote.
+
+        With top=None (the default), terms holds every supporting analogue and their contributions sum to score within
+        a relative tolerance of 1e-6 (float32) or 1e-12 (float64). top=n returns only the n largest terms. score is
+        still the complete score, so total(), which adds up the returned terms, can be smaller. top does not cut
+        considered_but_silent (retained analogues without the edge) or evidence. The w in each evidence entry is the
+        pooling denominator, which includes the preset's epsilon or, under confidence-weighted pooling, an added 1.
 
         direction="head" on a relation that is not symmetrised explains from the tail's analogues, so its terms and
-        evidence are labelled "t->h". top=None returns every supporting term."""
+        evidence are labelled "t->h"."""
         head, tail, top = _as_int(head, "head id"), _as_int(tail, "tail id"), _as_limit(top, "top")
         channel = self._channel(relation, direction)  # validates relation before int(relation) below
         relation = None if relation is None else int(relation)

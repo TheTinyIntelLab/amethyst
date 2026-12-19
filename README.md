@@ -29,6 +29,8 @@ Amethyst ranks missing graph links by looking for nodes with similar sets of nei
 
 The graph scorer measures neighbourhood overlap, weights the closest analogues and pools their existing edges. On an undirected graph, it adds the evidence in both directions. On a typed graph, it uses the requested relation and direction. The `default` preset weights Jaccard overlap and uses up to 50 analogues per node, keeping ties at the cutoff.
 
+The scoring rule is standard similarity-weighted neighbour voting, and Amethyst does not claim it as new. `explain` splits the vote into one term per analogue, so you can see which neighbours supplied it. That split reports the score and does not change it. The Non-Axiomatic Logic reading calls the same totals positive and total evidence, and it motivates the confidence-weighted bipartite variant, `w+ / (w + 1)`. The graph results do not show that they need the logic.
+
 The index is built from the edges you supply. If the graph changes, `add_node`, `add_edges` and `remove_edges` update the index. The [preprint](paper/main.pdf) gives the scoring equations and evaluation protocol.
 
 | Input | Interface | Output |
@@ -63,34 +65,49 @@ explanation = predictor.explain(0, 4, top=3)
 print(explanation.score, [(term.analogue, term.contribution) for term in explanation.terms])
 ```
 
+With the default `top=None`, `explain` returns every supporting term, and their contributions add up to the score within floating-point tolerance. A limit such as `top=3` shortens the list only. The score still counts every term.
+
+The example uses the `default` preset. On the official OGB DDI split that preset recorded 0.573216 Hits@20, and the tuned `amethyst-ddi` preset recorded 0.688034.
+
 Use `PropertyPredictor` with labelled training molecules and `SignalModel` with an adverse-event feature matrix and labels. The [usage guide](docs/usage.md) covers how to build and fit predictors with your own inputs.
 
 ## Results
 
-The Amethyst Collab score below, 0.6202, is archived, and its split has no verified match to the one behind the published Collab scores. Do not read it as a head-to-head comparison.
+### Matched local comparisons
 
-![Amethyst and the top two published models on OGB DDI, BioKG and TDC hERG. The OGB Collab panel charts only the two published models and lists Amethyst's archived score separately, with its split match unverified. Scores and source links follow in the table.](images/frontier-results.svg)
+Each row runs Amethyst and Adamic–Adar on the same inputs, split and metric.
+
+| Dataset and metric | Amethyst `default` | Amethyst tuned | Adamic–Adar |
+| --- | ---: | ---: | ---: |
+| OGB DDI, Hits@20 | 0.573216 | 0.688034 (`amethyst-ddi`) | 0.186075 |
+| HuRI*, AUROC | 0.889 | not reported | 0.771 |
+| TWOSIDES*, AUROC | 0.961 | not reported | 0.917 |
+
+![Amethyst and Adamic–Adar on the same inputs. On OGB DDI Hits@20 the default preset scores 0.573216, the tuned DDI preset 0.688034 and Adamic–Adar 0.186075. The default also leads on HuRI and TWOSIDES AUROC.](images/benchmark-results.svg)
+
+\* Means over five project splits. No verified frontier score on these splits.
+
+The tuned DDI preset's graph and index used 18 MB in the reference run. The [benchmark report](docs/benchmarks.md) includes all 22 TDC endpoints, dataset splits, memory measurements and replay caveats.
+
+### Published leaderboard references
+
+These scores come from public leaderboards and were not rerun beside Amethyst. They show the distance to trained models and are not matched comparisons. The Amethyst Collab score, 0.6202, is archived, and its split has no verified match to the one behind the published Collab scores.
+
+![Published reference scores for OGB DDI, BioKG and Collab, not matched runs. DDI shows Amethyst's tuned and default presets, BioKG shows Amethyst's typed scorer, and Amethyst's archived Collab score is listed separately because its split match is unverified.](images/frontier-results.svg)
 
 | Benchmark | Metric | Amethyst | Published #1 | Published #2 |
 | --- | --- | ---: | --- | --- |
-| [OGB DDI](https://ogb.stanford.edu/docs/leader_linkprop/#ogbl-ddi) | Hits@20 | 0.688 | HyperFusion 0.9972 | ELGNN 0.9777 |
+| [OGB DDI](https://ogb.stanford.edu/docs/leader_linkprop/#ogbl-ddi) | Hits@20 | 0.688034 tuned, 0.573216 default | HyperFusion 0.9972 | ELGNN 0.9777 |
 | [OGB BioKG](https://ogb.stanford.edu/docs/leader_linkprop/#ogbl-biokg) | MRR | 0.804 | RelEns 0.9618 | ComplEx² 0.8583 |
 | [OGB Collab](https://ogb.stanford.edu/docs/leader_linkprop/#ogbl-collab) | Hits@50 | 0.6202† (split match unverified) | HyperFusion 0.7129 | GIDN@YITU 0.7096 |
-| [TDC hERG](https://tdcommons.ai/benchmark/admet_group/20herg/) | AUROC | 0.894 | MapLight + GNN 0.880 | CFA 0.875 |
 
 † Archived result from a later temporal study with private inputs and its own sealed split ledger. The public `d1` and `d2` stages do not reproduce it.
 
-The published scores are higher than Amethyst's on DDI and BioKG. The published Collab scores are also higher than 0.6202, subject to the unverified split match. Amethyst's hERG score is numerically higher than the two published references, but it is unsubmitted and missed its strict replay tolerance.
+The published scores are higher than Amethyst's on DDI and BioKG. The published Collab scores are also higher than 0.6202, subject to the unverified split match. This checkout records snapshot dates for HyperFusion on DDI and RelEns on BioKG (4 December 2026) and HyperFusion on Collab (2 December). It records no retrieval date for ELGNN, ComplEx² or GIDN@YITU.
 
-The published numbers are reference values from the linked leaderboards, evaluated separately from Amethyst. This checkout records snapshot dates for HyperFusion on DDI and RelEns on BioKG (4 December 2026), HyperFusion on Collab (2 December) and MapLight + GNN on hERG (27 November). It records no retrieval date for ELGNN, ComplEx², GIDN@YITU or CFA.
+### Molecular note: TDC hERG
 
-### Results against local baselines
-
-![DDI, HuRI* and TWOSIDES* compared with Adamic–Adar on the same inputs.](images/benchmark-results.svg)
-
-\* No verified frontier score on this split.
-
-On the official DDI split, the zero-parameter preset scored **0.688 Hits@20** against **0.186** for Adamic–Adar. The DDI index and graph used **18 MB** in the reference run. The [benchmark report](docs/benchmarks.md) includes all 22 TDC endpoints, dataset splits, memory measurements and replay caveats.
+`amethyst-tox` recorded a five-seed mean of 0.894 AUROC on hERG, with five fitted parameters and a labelled reference store. That is numerically above [the board's](https://tdcommons.ai/benchmark/admet_group/20herg/) MapLight + GNN (0.880, snapshot of 27 November 2026) and CFA (0.875, no recorded retrieval date). Do not read it as a leaderboard placement. An earlier study had already scored this fixed scaffold test before this recipe was locked, although the recipe was selected on validation splits. Nothing was submitted and no competitor was rerun. The mean also missed strict replay, with 0.894168 replayed against 0.894138 recorded and a tolerance of 2e-6.
 
 ## Reproduce a benchmark
 
