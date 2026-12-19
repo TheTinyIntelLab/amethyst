@@ -144,7 +144,7 @@ The converged logistic refit (0.1253, 0.1314, 0.0591, 0.0624) and the size of th
 | Loaded-CPU timings, such as 10.8 ms per DDI query | Historical run | Archived only. CSV latencies come from a different run |
 | Research fresh clone matched 26 of 26 checks | Research audit | Archived only. Its Signal check used the earlier features |
 | 35 strict-failure rows, 28 unique numerical pairs | The 466 [historical audit rows](#count-the-historical-audit-rows) in the CSV | The counts match. Amended causes by unique pair: 23 hardware noise, 3 reference kernel, 2 unresolved |
-| Windows build: 334 exact, 12 within tolerance, one informational, counted as unique numerical pairs | Build audit and the same 466 rows | The CSV gives the same totals. The build audit itself is archived only |
+| Windows build: 334 exact, 12 within tolerance, one informational, over 372 unique numerical pairs and 3 unpaired rows | Build audit and the same 466 rows | The CSV gives the same totals. The build audit itself is archived only |
 | Linux AVX-512 matched 80 of 80 prediction arrays | Reference environment record | Archived only. Private inputs |
 
 A unique numerical pair is one (expected, computed) value pair, as `distinct` in [`acceptance.py`](../src/acceptance.py) groups them. Rows lacking a numerical pair count by identifier. The first row with a pair sets its verdict, even when a later row applies another criterion to the same numbers. This happens twice in `d4`: the degree-matched and structural rows fail the strict value check, and their sign and four-decimal checks pass. The unique totals keep the failures. These totals are therefore not counts of separate measurements.
@@ -167,12 +167,15 @@ for r in rows:
     key = (float(r["expected"]), float(r["value"])) if paired else (r["source"], r["metric"], r["method"])
     unique.setdefault(key, r)  # the first row sets the verdict
 
-for name, part in (("rows", rows), ("unique", unique.values())):
+paired = [r for r in unique.values() if r["expected"] and r["value"]]
+unpaired = [r for r in unique.values() if not (r["expected"] and r["value"])]
+
+for name, part in (("rows", rows), ("unique", unique.values()), ("paired", paired), ("unpaired", unpaired)):
     for column in ("verdict", "amended"):
         print(name, len(part), column, dict(Counter(r[column] for r in part)))
 ```
 
-It reports 466 rows with 35 `FAIL`, and 375 unique entries: 334 `EXACT`, 12 `PASS_TOL`, one `INFO` and 28 `FAIL`. In the `amended` column those 28 split into 23 `HW_NOISE`, 3 `REF_ISA` and 2 `FAIL`.
+It reports 466 rows with 35 `FAIL`, and 375 unique entries: 334 `EXACT`, 12 `PASS_TOL`, one `INFO` and 28 `FAIL`. Of the 375, 372 are numerical pairs (332 `EXACT`, 12 `PASS_TOL`, 28 `FAIL`) and 3 are unpaired rows (2 `EXACT`, one `INFO`). In the `amended` column the 28 failures split into 23 `HW_NOISE`, 3 `REF_ISA` and 2 `FAIL`.
 
 ## Published leaderboard figures
 
