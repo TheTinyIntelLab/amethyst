@@ -8,8 +8,8 @@ version = "1.0.0rc1"
 description = "Non-Axiomatic Logic evidence compilers: 0-parameter analogy link prediction"
 readme = "README.md"
 requires-python = ">=3.10"
-license = "MIT"
-license-files = ["LICENSE"]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 authors = [{name = "Arjun Vijay Prakash"}]
 # Core = numpy + scipy only (ENGINEERING_SPEC §7). No torch, pandas or sklearn in `import amethyst`.
 dependencies = ["numpy>=1.26", "scipy>=1.11"]

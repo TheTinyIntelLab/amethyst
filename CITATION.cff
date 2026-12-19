@@ -6,7 +6,7 @@ authors:
   - family-names: Prakash
     given-names: Arjun Vijay
 repository-code: https://github.com/TheTinyIntelLab/amethyst
-license: MIT
+license: Apache-2.0
 keywords:
   - Non-Axiomatic Logic
   - evidence compilation
