@@ -1,7 +1,7 @@
 <div align="center">
   <!-- Logo slot: <img src="images/logo.png" width="160" alt="Amethyst logo" /> -->
   <h1>Amethyst</h1>
-  <p>Interpretable analogy models for graphs, molecules and adverse-event signals</p>
+  <p>Rank missing links in a graph, and see which neighbours voted for each one</p>
 </div>
 
 <div align="center">
@@ -21,17 +21,17 @@
 
 <p align="center"><a href="paper/main.pdf">Read the research preprint</a></p>
 
-Amethyst ranks missing graph links by looking for nodes with similar sets of neighbours. If several analogues already link to a candidate, that candidate moves up the list. The graph scorer learns zero parameters and can show which neighbours contributed to a score.
+Say two drugs interact with nearly the same set of other drugs, and one of them also interacts with a third. That third drug is worth checking for the other one. Amethyst ranks missing links in a graph this way. The graph scorer has no learned parameters, and on supported presets you can ask it which neighbours a score came from. The package also has small readers for molecular properties and adverse-event reports.
 
-<img src="images/architecture.svg" alt="A worked prediction shows how squared Jaccard weights become normalized votes and rank node 4 first for node 0 at 2.0. The final panel explains how the official DDI split turns scores into Hits at 20." width="100%">
+<img src="images/architecture.svg" alt="A six-node example worked by hand. Squared Jaccard weights become normalized votes, and node 4 ranks first for node 0 at 2.0. The last panel shows how Hits at 20 is measured on the official DDI split." width="100%">
 
 ## How it works
 
-The graph scorer measures neighbourhood overlap, weights the closest analogues and pools their existing edges. On an undirected graph, it adds the evidence in both directions. On a typed graph, it uses the requested relation and direction. The `default` preset weights Jaccard overlap and uses up to 50 analogues per node, keeping ties at the cutoff.
+For each node, the scorer finds the nodes whose neighbourhoods overlap with it most (its analogues) and lets them vote with the edges they already have. Closer analogues get heavier votes. On an undirected graph it adds the votes from both ends of the link. On a typed graph you pick the relation and direction. The `default` preset squares the Jaccard overlap and keeps up to 50 analogues per node, plus any ties at the cutoff.
 
-The scoring rule is standard similarity-weighted neighbour voting, and Amethyst does not claim it as new. `explain` splits the vote into one term per analogue, so you can see which neighbours supplied it. That split reports the score and does not change it. The Non-Axiomatic Logic reading calls the same totals positive and total evidence, and it motivates the confidence-weighted bipartite variant, `w+ / (w + 1)`. The graph results do not show that they need the logic.
+This is standard similarity-weighted neighbour voting, and we don't claim it as new. `explain` breaks a score into one term per analogue without changing it. The project grew out of work on Non-Axiomatic Logic, which would call the votes for a link positive evidence and all the votes together total evidence. That reading gave us the confidence-weighted bipartite variant, `w+ / (w + 1)`. Nothing in the graph results shows that they need the logic.
 
-The index is built from the edges you supply. If the graph changes, `add_node`, `add_edges` and `remove_edges` update the index. The [preprint](paper/main.pdf) gives the scoring equations and evaluation protocol.
+The index comes from the edges you supply, so there is nothing to retrain when the graph changes. `add_node`, `add_edges` and `remove_edges` update it in place. The [preprint](paper/main.pdf) gives the scoring equations and evaluation protocol.
 
 | Input | Interface | Output |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ The core uses NumPy and SciPy. Install `.[tdc]` for molecular properties, `.[sig
 
 ## Use
 
-This example uses a made-up graph and runs offline.
+Here is the graph from the picture above. It runs offline.
 
 <!-- test:run -->
 ```python
@@ -69,13 +69,13 @@ With the default `top=None`, `explain` returns every supporting term, and their 
 
 The example uses the `default` preset. On the official OGB DDI split that preset recorded 0.573216 Hits@20, and the tuned `amethyst-ddi` preset recorded 0.688034.
 
-Use `PropertyPredictor` with labelled training molecules and `SignalModel` with an adverse-event feature matrix and labels. The [usage guide](docs/usage.md) covers how to build and fit predictors with your own inputs.
+For molecules, fit `PropertyPredictor` on your labelled training set. For adverse events, `SignalModel` takes a feature matrix and labels. The [usage guide](docs/usage.md) covers both with your own inputs.
 
 ## Results
 
 ### Matched local comparisons
 
-Each row runs Amethyst and Adamic–Adar on the same inputs, split and metric.
+Adamic–Adar is the baseline to beat here: also untrained, also computed from shared neighbours. Each row runs both methods on the same inputs, split and metric.
 
 | Dataset and metric | Amethyst `default` | Amethyst tuned | Adamic–Adar |
 | --- | ---: | ---: | ---: |
@@ -91,7 +91,7 @@ In the reference run the tuned DDI preset retained 18 MB of graph and index arra
 
 ### Published leaderboard references
 
-These scores come from public leaderboards and were not rerun beside Amethyst. They show the distance to trained models and are not matched comparisons. The Amethyst Collab score, 0.6202, has no verified comparison with the published Collab scores. A [fresh replay](docs/collab-default-replay.md) from the checksummed official archive reproduces it, on a test year that was reused during development.
+Trained models score higher. The published leaders are ahead of Amethyst on DDI and BioKG, and their Collab scores are above 0.6202 too, though we haven't verified that the Collab splits match. These numbers come from public leaderboards. We did not rerun them beside Amethyst, so they are not matched comparisons. A [fresh replay](docs/collab-default-replay.md) from the checksummed official archive reproduces our 0.6202, on a test year we had already used during development.
 
 ![Published reference scores for OGB DDI, BioKG and Collab, not matched runs. DDI shows Amethyst's tuned and default presets, BioKG shows Amethyst's typed scorer, and Amethyst's Collab score is listed separately because it has no verified comparison with the published scores.](images/frontier-results.svg)
 
@@ -103,15 +103,15 @@ These scores come from public leaderboards and were not rerun beside Amethyst. T
 
 † Recorded by a later temporal study and [replayed from the official archive](docs/collab-default-replay.md). The `d1` and `d2` stages do not compute it.
 
-The published scores are higher than Amethyst's on DDI and BioKG. The published Collab scores are also higher than 0.6202, subject to the unverified split match. This checkout records snapshot dates for HyperFusion on DDI and RelEns on BioKG (4 December 2026) and HyperFusion on Collab (2 December). It records no retrieval date for ELGNN, ComplEx² or GIDN@YITU.
+This checkout records snapshot dates for HyperFusion on DDI and RelEns on BioKG (4 December 2026) and HyperFusion on Collab (2 December). It records no retrieval date for ELGNN, ComplEx² or GIDN@YITU.
 
 ### Molecular note: TDC hERG
 
-`amethyst-tox` recorded a five-seed mean of 0.894 AUROC on hERG, with five fitted parameters and a labelled reference store. That is numerically above [the board's](https://tdcommons.ai/benchmark/admet_group/20herg/) MapLight + GNN (0.880, snapshot of 27 November 2026) and CFA (0.875, no recorded retrieval date). Do not read it as a leaderboard placement. An earlier study had already scored this fixed scaffold test before this recipe was locked, although the recipe was selected on validation splits. Nothing was submitted and no competitor was rerun. The mean also missed strict replay, with 0.894168 replayed against 0.894138 recorded and a tolerance of 2e-6.
+`amethyst-tox` recorded a five-seed mean of 0.894 AUROC on hERG, with five fitted parameters and a labelled reference store. That is numerically above [the board's](https://tdcommons.ai/benchmark/admet_group/20herg/) MapLight + GNN (0.880, snapshot of 27 November 2026) and CFA (0.875, no recorded retrieval date). Please don't read it as a leaderboard placement. An earlier study of ours had already scored this fixed scaffold test before the recipe was locked, although the recipe was selected on validation splits. Nothing was submitted and no competitor was rerun. The mean also missed strict replay, with 0.894168 replayed against 0.894138 recorded and a tolerance of 2e-6.
 
 ## Reproduce a benchmark
 
-The synthetic scaling benchmark needs no dataset. It records the environment, query latency and memory as it varies graph size.
+Start with the synthetic scaling benchmark, which needs no dataset. It varies the graph size and records query latency, memory and the environment.
 
 ```sh
 python -m pip install -e ".[bench]"
@@ -122,7 +122,9 @@ For official DDI, BioKG and TDC results, follow the [reproduction guide](benchma
 
 ## Limitations
 
-Graph scores rank candidates and can exceed 1. Isolated nodes provide no link evidence. Public test sets were reused during development, and comparisons with published leaderboard results were not controlled head-to-head runs. Adverse-event signals do not establish causation. Amethyst is research software for use outside clinical and regulatory decisions.
+A graph score is for ranking. It can exceed 1, so don't treat it as a probability. A node with no edges gives the scorer nothing to work with. We reused public test sets during development, and the leaderboard comparisons are not controlled head-to-head runs. On the Collab test year, the default preset does not beat Adamic–Adar.
+
+An adverse-event signal does not mean the drug caused the event. Amethyst is research software. Do not use it to make clinical or regulatory decisions.
 
 ## Documentation and repository
 

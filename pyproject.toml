@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "amethyst"
 version = "1.0.0rc1"
-description = "Non-Axiomatic Logic evidence compilers: 0-parameter analogy link prediction"
+description = "Zero-parameter graph link prediction by neighbour voting, with per-neighbour explanations"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"

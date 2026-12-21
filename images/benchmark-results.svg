@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="324" viewBox="0 0 960 324" role="img" aria-labelledby="title desc">
-  <title id="title">Matched local comparisons with Adamic–Adar</title>
+  <title id="title">Amethyst and Adamic–Adar on the same inputs and splits</title>
   <desc id="desc">On matched inputs, the tuned, default and Adamic–Adar scores are 0.688, 0.573 and 0.186 for DDI Hits@20; 0.890, 0.889 and 0.771 for HuRI AUROC; and 0.964, 0.961 and 0.917 for TWOSIDES AUROC.</desc>
   <rect width="960" height="324" rx="16" fill="#faf7ff"/>
   <g fill="#28223b" font-family="system-ui,Segoe UI,sans-serif">
-    <text x="24" y="37" font-size="22" font-weight="700">Matched local comparisons with Adamic–Adar</text>
+    <text x="24" y="37" font-size="22" font-weight="700">Amethyst and Adamic–Adar on the same inputs and splits</text>
     <text x="24" y="79" font-size="14" font-weight="700">DDI, Hits@20</text>
     <text x="268" y="79" font-size="13" font-weight="400" text-anchor="end">tuned</text>
     <rect x="280" y="68" width="580" height="12" rx="3" fill="#f0ebf8"/>
@@ -43,6 +43,6 @@
     <rect x="280" y="260" width="580" height="12" rx="3" fill="#f0ebf8"/>
     <rect x="280" y="260" width="531.89" height="12" rx="3" fill="#625c77"/>
     <text x="928" y="271" font-size="13" font-weight="650" text-anchor="end">0.917</text>
-    <text x="24" y="306" font-size="13" font-weight="400" fill="#544968">Official DDI split. * Means over five project splits, with a fixed tuned preset for each dataset.</text>
+    <text x="24" y="306" font-size="13" font-weight="400" fill="#544968">DDI uses the official split. * Mean of our five splits, with one tuned preset per dataset, fixed before this rerun.</text>
   </g>
 </svg>

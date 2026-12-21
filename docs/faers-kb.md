@@ -1,6 +1,6 @@
 # The FAERS knowledge base
 
-The adverse-event Signal study reads a file named `realkb.json`. This repository does not distribute it. This page says what the study takes from it, how to rebuild it, how to check the result and what still cannot be reproduced.
+The adverse-event Signal study reads a file named `realkb.json`. We don't distribute that file, but you can rebuild it from public label snapshots and ATC codes. The one catch is the ATC codes: a fresh fetch can differ from our archived copy, and then the file will too. The steps are below, along with what still cannot be reproduced.
 
 ## What the study reads
 

@@ -1,6 +1,8 @@
 # Benchmarks
 
-The reference latency is for one prediction or query on a single Intel Core i7-14700K thread. Memory counts the stored reference state and index, not the memory of the running process. A graph query is one full score row. The random-split graph tasks use seeds 1–5 for accuracy and seed 0 for timing. The official splits and FAERS windows were reused during development. The [preprint](../paper/main.pdf) explains the scoring rule and evaluation protocols.
+Amethyst beats Adamic–Adar or resource allocation on every graph row below, and it trails the published leaders on DDI and BioKG. We reused the official splits and FAERS windows during development, so those rows are not blind tests.
+
+The reference latency is for one prediction or query on a single Intel Core i7-14700K thread. Memory counts the stored reference state and index. The running process uses more. A graph query is one full score row. The random-split graph tasks use seeds 1–5 for accuracy and seed 0 for timing. The [preprint](../paper/main.pdf) explains the scoring rule and evaluation protocols.
 
 ## Recorded results
 
@@ -69,7 +71,7 @@ for name in ("huri", "twosides"):
 
 ## Published comparisons
 
-The Amethyst Collab score has no verified comparison with the published scores, because its split has not been matched to the one behind them. Do not read that row as a head-to-head comparison.
+We have not matched the Amethyst Collab split to the one behind the published scores, so don't read that row as a head-to-head comparison.
 
 | Task | Metric | Amethyst | Published #1 | Published #2 |
 | --- | --- | ---: | --- | --- |
@@ -123,4 +125,4 @@ Amethyst values are the recorded scaffold-test means. The published columns use 
 
 ## Verification
 
-The recorded acceptance checks contain 35 strict-failure rows, or 28 unique numerical pairs. Rows with the same expected and computed values count once and take the first row's verdict, so 28 is not a count of separate measurements. The [claim-to-evidence index](../paper/evidence.md#count-the-historical-audit-rows) shows how to reproduce both counts from the CSV. Fresh independent acceptance has yet to be established. The tests and examples provided with the code exercise the interfaces on generated inputs.
+The recorded acceptance checks contain 35 strict-failure rows, or 28 unique numerical pairs. Rows with the same expected and computed values count once and take the first row's verdict, so 28 is not a count of separate measurements. The [claim-to-evidence index](../paper/evidence.md#count-the-historical-audit-rows) shows how to reproduce both counts from the CSV. Nobody outside the project has independently accepted these results yet. The tests and examples provided with the code exercise the interfaces on generated inputs.

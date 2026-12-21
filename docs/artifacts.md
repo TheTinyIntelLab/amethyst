@@ -1,10 +1,10 @@
 # Data and artifacts
 
-Build graph indexes and fit predictors locally. Graph indexes depend on the edges you supply. A fitted molecular store can contain training fingerprints and labels, so give it the same access controls as the training data.
+You build graph indexes and fit predictors on your own machine. Be careful with a fitted molecular store: it can contain training fingerprints and labels, so give it the same access controls as the training data.
 
-The shared tree includes benchmark runners, the original locked protocols and their checksums, dependency pins, and scalar reference results. Virtual environments, installation caches, raw runs and research fixtures stay local. Two miRTarBase-derived fixtures have no redistribution grant on record. Follow the [reproduction guide](../benchmarks/README.md) to obtain provider inputs and rerun evaluations. [OGB datasets](https://ogb.stanford.edu/docs/linkprop/), [TDC benchmarks](https://tdcommons.ai/benchmark/admet_group/overview/), [FDA adverse-event data](https://fis.fda.gov/extensions/fpd-qde-faers/fpd-qde-faers.html).
+The shared tree includes benchmark runners, the original locked protocols and their checksums, dependency pins, and scalar reference results. Virtual environments, installation caches, raw runs and research fixtures stay local. Two miRTarBase-derived fixtures have no redistribution grant on record. Follow the [reproduction guide](../benchmarks/README.md) to obtain provider inputs and rerun evaluations. The data itself comes from [OGB](https://ogb.stanford.edu/docs/linkprop/), [TDC](https://tdcommons.ai/benchmark/admet_group/overview/) and the [FDA](https://fis.fda.gov/extensions/fpd-qde-faers/fpd-qde-faers.html).
 
-The Apache license covers Amethyst's original code. Check the terms of each external input before sharing data or fitted artifacts. [Apache 2.0](../LICENSE).
+The [Apache 2.0 license](../LICENSE) covers Amethyst's original code only. Check the terms of each external input before you share data or fitted artifacts.
 
 ## Build a distribution
 

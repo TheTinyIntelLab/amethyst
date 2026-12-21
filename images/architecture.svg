@@ -7,12 +7,12 @@
     .card{fill:#fff;stroke:#d9c9f5}.violet{fill:#eee5fa}
   </style>
   <rect width="840" height="380" rx="16" fill="#faf7ff"/>
-  <text x="22" y="33" font-size="23" font-weight="750">From observed edges to a benchmark result</text>
-  <text x="818" y="32" class="sub" text-anchor="end">Worked quick-start example</text>
+  <text x="22" y="33" font-size="23" font-weight="750">Should node 0 link to node 4?</text>
+  <text x="818" y="32" class="sub" text-anchor="end">The quick-start graph, worked by hand</text>
 
   <rect class="card" x="22" y="51" width="391" height="123" rx="10"/>
   <rect class="card" x="427" y="51" width="391" height="123" rx="10"/>
-  <text x="38" y="76" class="heading">1. Start with the observed graph</text>
+  <text x="38" y="76" class="heading">1. Start with the edges you have</text>
   <path d="M60 120L120 99L180 120L120 141L60 120M180 120H357" fill="none" stroke="#9b85c9" stroke-width="2"/>
   <path d="M180 120h88" stroke="#6945a6" stroke-width="3"/>
   <path d="M61 112C83 79 223 81 267 111" fill="none" stroke="#8261bd" stroke-width="1.6" stroke-dasharray="4 3"/>
@@ -24,27 +24,27 @@
     <text x="60" y="120">0</text><text x="120" y="99">2</text><text x="120" y="141">3</text>
     <text x="180" y="120">1</text><text x="268" y="120">4</text><text x="357" y="120">5</text>
   </g>
-  <text x="38" y="162" class="sub">Dashed edge: should node 0 link to node 4?</text>
+  <text x="38" y="162" class="sub">The dashed edge is the one in question.</text>
 
-  <text x="443" y="76" class="heading">2. Weight nodes with similar neighbours</text>
+  <text x="443" y="76" class="heading">2. Find nodes with similar neighbours</text>
   <text x="443" y="100" class="body">Node 0 has {2, 3}. Node 1 has {2, 3, 4}.</text>
   <text x="443" y="122" class="body">Jaccard = shared / distinct = 2/3.</text>
-  <text x="443" y="144" class="body" font-weight="650">Square it to give node 1 weight 4/9.</text>
-  <text x="443" y="162" class="sub">For the reverse query, nodes 2 and 3 each weigh 1/9.</text>
+  <text x="443" y="144" class="body" font-weight="650">Square it, and node 1 gets weight 4/9.</text>
+  <text x="443" y="162" class="sub">Going the other way, nodes 2 and 3 each weigh 1/9.</text>
 
   <rect class="card" x="22" y="184" width="482" height="98" rx="10"/>
   <rect class="violet" x="518" y="184" width="300" height="98" rx="10"/>
-  <text x="38" y="209" class="heading">3. Pool votes in both directions</text>
+  <text x="38" y="209" class="heading">3. Let them vote, from both ends</text>
   <text x="38" y="232" class="body">0 → 4: node 1 links to 4. (4/9) ÷ (4/9) ≈ 1.0.</text>
   <text x="38" y="252" class="body">4 → 0: nodes 2 and 3 link to 0. (2/9) ÷ (2/9) ≈ 1.0.</text>
-  <text x="38" y="272" class="sub">Each fraction is voting weight ÷ total retained weight.</text>
-  <text x="534" y="209" class="heading">4. Rank candidate links</text>
+  <text x="38" y="272" class="sub">Each fraction is the weight that voted yes ÷ all the weight kept.</text>
+  <text x="534" y="209" class="heading">4. Rank the candidates</text>
   <text x="534" y="232" class="body" font-weight="650">Node 4 ranks first: 1.0 + 1.0 = 2.0.</text>
   <text x="534" y="253" class="body">Nodes 1 and 5 tie at 0.0.</text>
-  <text x="534" y="272" class="sub">Observed links are excluded.</text>
+  <text x="534" y="272" class="sub">Links already in the graph are left out.</text>
 
   <rect class="card" x="22" y="292" width="796" height="72" rx="10"/>
-  <text x="38" y="316" class="heading">5. Measure Hits@20 on OGB DDI</text>
-  <text x="38" y="337" class="body">Build from training edges. A test link is a hit if it beats the 20th-highest official negative score.</text>
-  <text x="38" y="355" class="sub" font-weight="700">Recorded Hits ÷ test links: 0.573216 with the default preset used here, 0.688034 with tuned amethyst-ddi.</text>
+  <text x="38" y="316" class="heading">5. Do the same on a real benchmark: OGB DDI, Hits@20</text>
+  <text x="38" y="337" class="body">Use training edges only. A test link is a hit if it beats the 20th-highest official negative score.</text>
+  <text x="38" y="355" class="sub" font-weight="700">Recorded share of test links that hit: 0.573216 with the default used here, 0.688034 with tuned amethyst-ddi.</text>
 </svg>

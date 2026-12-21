@@ -8,6 +8,7 @@ authors:
 repository-code: https://github.com/TheTinyIntelLab/amethyst
 license: Apache-2.0
 keywords:
+  - link prediction
   - Non-Axiomatic Logic
   - evidence compilation
   - editable knowledge base

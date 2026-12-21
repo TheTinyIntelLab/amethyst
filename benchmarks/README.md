@@ -1,6 +1,6 @@
 # Reproduce the benchmarks
 
-Use a separate output directory for each run so you can trace its scores to the inputs and settings. The locked protocols and reference results stay in the checkout. The [preprint](../paper/main.pdf) explains how the main comparisons were constructed, and the [claim-to-evidence index](../paper/evidence.md) lists the protocol, record and replay status for each headline claim.
+The scaling benchmark runs with no downloads, so try that first. Everything after it needs data. Give each run its own output directory so you can trace its scores to the inputs and settings. The [preprint](../paper/main.pdf) explains how the main comparisons were constructed, and the [claim-to-evidence index](../paper/evidence.md) lists the protocol, record and replay status for each headline claim.
 
 ## Run without datasets
 
@@ -55,7 +55,7 @@ To check DDI on an official split without the archived per-score arrays, run `am
 - The archived golden checks and original offline accuracy, latency and memory suites require the research fixtures and score arrays. If you have authorized copies, set `AMETHYST_REFERENCE_DATA` to the directory containing `fixtures/` and `golden/`, then run `amethyst verify --offline` or `amethyst bench --tier offline`. Verify the file identities against the [fixture manifest](references/fixtures.json) and [golden checksums](references/golden.sha256) before replaying the archive. Fresh official-data runs and synthetic scaling have their own entry points above.
 - The [FAERS knowledge-base guide](../docs/faers-kb.md) links the builder and lists the pinned inputs. The archived ATC mapping stays private, and a fresh RxClass fetch can produce different mappings. All 19 local quarterly FAERS archives matched the [input manifest](../results/faers-input-manifest.json). Matrix reconstruction and model replay are separate checks.
 - The `d1` and `d2` stages replay the original Collab analogy variants. The 0.6202 default-preset score and its joint-bootstrap contrasts came from a later temporal study with its own sealed split ledger. `python tools/replay_collab_default.py` computes them again from the official archive (see the [replay notes](../docs/collab-default-replay.md)). The 21-task scaffold-resplit comparison used a separate set of fits and predictions from the earlier CONF-TDC3 fixed-test results. The original records of both later studies stay in the research checkout.
-- Published leaderboard scores are outside observations. The [benchmark report](../docs/benchmarks.md) records the comparison context. An independent rerun would require each competitor's implementation and matching evaluation inputs.
+- We copied the published leaderboard scores from the boards and did not rerun them. The [benchmark report](../docs/benchmarks.md) records the comparison context. An independent rerun would require each competitor's implementation and matching evaluation inputs.
 
 ## Use the private research handoff
 

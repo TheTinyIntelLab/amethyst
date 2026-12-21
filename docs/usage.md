@@ -11,7 +11,7 @@ Install from the repository checkout with `python -m pip install -e .`. The grap
 | Labelled molecules | `PropertyPredictor` | `amethyst-admet`, `amethyst-tox` |
 | Adverse-event features and labels | `SignalModel` | `amethyst-signal` |
 
-Use `score` when you already have candidate pairs and `rank` when you want suggestions for one node. On supported presets, `explain` shows which analogues contributed to a score. When the input graph changes, `add_node`, `add_edges` and `remove_edges` refresh the affected index rows. The default `exact=True` also repairs rows that earlier `exact=False` calls left out of date, so the result matches a fresh rebuild. `exact=False` is approximate and can miss affected rows.
+If you already have candidate pairs, call `score`. If you want suggestions for one node, call `rank`. On supported presets, `explain` shows which analogues contributed to a score. When the input graph changes, `add_node`, `add_edges` and `remove_edges` refresh the affected index rows. The default `exact=True` also repairs rows that earlier `exact=False` calls left out of date, so the result matches a fresh rebuild. `exact=False` is approximate and can miss affected rows.
 
 The score behind `explain` is a standard similarity-weighted neighbour vote. With the default `top=None`, `terms` lists every supporting analogue and `total()` matches `score` within a relative tolerance of 1e-6 for float32 presets or 1e-12 for float64 presets. `top=n` returns only the `n` largest terms. `score` stays complete, so `total()` can then be smaller. `amethyst explain` returns at most 10 terms unless you raise `--top`, and the `sum_of_terms` field in its JSON output covers only those returned.
 
@@ -45,6 +45,6 @@ amethyst rank --edges edges.csv --num-nodes 6 --head 0 -k 3
 amethyst explain --edges edges.csv --num-nodes 6 --head 0 --tail 4
 ```
 
-Install `.[tdc]` for molecular properties or `.[signal]` for the adverse-event reader. Supply your own permitted training inputs. The molecular reader keeps training fingerprints and labels. The signal reader requires the same feature definitions at training and prediction time. For the historical Signal evaluation, see the [private handoff instructions](../benchmarks/README.md#use-the-private-research-handoff).
+Install `.[tdc]` for molecular properties or `.[signal]` for the adverse-event reader. You bring the training data, and you need permission to use it. The molecular reader keeps training fingerprints and labels. The signal reader requires the same feature definitions at training and prediction time. For the historical Signal evaluation, see the [private handoff instructions](../benchmarks/README.md#use-the-private-research-handoff).
 
 For local changes, install `.[dev]` and run `python -m pytest`. The [reproduction guide](../benchmarks/README.md) lists the benchmark commands, datasets and archive dependencies.

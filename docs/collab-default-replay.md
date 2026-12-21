@@ -25,7 +25,7 @@ The [tool](../tools/replay_collab_default.py) checks the SHA-256 of the three sp
 | Jaccard | 0.5953 | 0.4905 to 0.6564 | +0.0250 [-0.0252, +0.1178], underpowered |
 | Degree product | 0.1009 | 0.0865 to 0.1178 | +0.5194 [+0.4965, +0.5480], win |
 
-The default does not beat Adamic-Adar or resource allocation here. The test year was used during development and by earlier studies, so read a match as a replication on a reused test set. The verdicts use Holm correction over the five comparisons with 1,500 draws at seed 2550.
+The default does not beat Adamic-Adar or resource allocation here. We had already used this test year during development and in earlier studies, so a match tells you the number replicates. It is not a fresh test. The verdicts use Holm correction over the five comparisons with 1,500 draws at seed 2550.
 
 ## Where the value was recorded
 

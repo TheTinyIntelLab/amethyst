@@ -9,7 +9,7 @@ A separate comparison used pooled resplits across 21 tasks and seeds 11–15. Th
 | Official fixed test | 1 | 4 | 16 |
 | Pooled resplits | 0 | 6 | 15 |
 
-Those counts come from re-scoring previously saved predictions. The check used the existing fits. The split memberships and prediction bundles needed to independently reproduce that check are outside this release.
+Those counts come from re-scoring saved predictions, with no model refitted. You cannot repeat that check from this release, because it does not include the split memberships or prediction bundles.
 
 ## Regenerate positional indices from existing memberships
 

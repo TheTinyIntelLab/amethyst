@@ -1,6 +1,6 @@
 # Claim-to-evidence index
 
-This index maps the headline benchmark claims in the [preprint](main.tex) and its [supplement](supplement.tex) to a locked protocol, a recorded metric and, where one exists, a replay stage. It indexes existing results. No new evaluation was run to write it.
+This index maps the headline benchmark claims in the [preprint](main.tex) and its [supplement](supplement.tex) to a locked protocol, a recorded metric and, where one exists, a replay stage. Use it to check whether a number in the paper replays, misses its strict tolerance or rests on an archived record. We ran no new evaluation to write it.
 
 ## How to read the tables
 
@@ -183,7 +183,7 @@ It reports 466 rows with 35 `FAIL`, and 375 unique entries: 334 `EXACT`, 12 `PAS
 
 ## Published leaderboard figures
 
-HyperFusion 0.9972 on DDI and RelEns 0.9618 on BioKG are from the OGB board fetched 4 December 2026. MapLight + GNN 0.880 on hERG and the TDC rank table are from the 27 November 2026 snapshot. The [benchmark report](../docs/benchmarks.md#published-comparisons) gives the dates for the repository's comparison tables, including those with no recorded date. These are outside observations. No competitor was rerun on matched inputs, so none of them has a replay status. The matched comparisons in this index are the local baselines computed on the same inputs.
+HyperFusion 0.9972 on DDI and RelEns 0.9618 on BioKG are from the OGB board fetched 4 December 2026. MapLight + GNN 0.880 on hERG and the TDC rank table are from the 27 November 2026 snapshot. The [benchmark report](../docs/benchmarks.md#published-comparisons) gives the dates for the repository's comparison tables, including those with no recorded date. We did not rerun any competitor on matched inputs, so none of them has a replay status. The matched comparisons in this index are the local baselines computed on the same inputs.
 
 ## Figures outside the preprint
 
