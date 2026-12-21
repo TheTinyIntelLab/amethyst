@@ -12,7 +12,7 @@ from amethyst.presets import PRESETS as PRESETS
 from amethyst.presets import TASK_PRESETS as TASK_PRESETS
 from amethyst.presets import Preset as Preset
 
-__version__ = "1.0.0rc1"
+__version__ = "1.0.0"
 __all__ = ["PRESETS", "TASK_PRESETS", "Explanation", "Graph", "LinkPredictor", "Preset", "PropertyPredictor",
            "SignalModel", "EditableKB", "Hierarchy", "InterfaceRiskModel", "KB"]
 

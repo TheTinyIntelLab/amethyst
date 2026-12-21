@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "amethyst"
-version = "1.0.0rc1"
+version = "1.0.0"
 description = "Zero-parameter graph link prediction by neighbour voting, with per-neighbour explanations"
 readme = "README.md"
 requires-python = ">=3.10"

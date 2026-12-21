@@ -6,8 +6,9 @@
 
 <div align="center">
   <a href="https://thetinyintelligencelab.vercel.app/"><img src="images/lab_badge.svg" alt="Website: The Tiny Intelligence Lab" /></a>
+  <a href="#install"><img src="images/version_badge.svg" alt="Version 1.0.0" /></a>
   <a href="#install"><img src="images/python_badge.svg" alt="Python 3.10 or newer" /></a>
-  <a href="paper/main.pdf"><img src="images/paper_badge.svg" alt="Research preprint draft" /></a>
+  <a href="paper/main.pdf"><img src="images/paper_badge.svg" alt="Research preprint" /></a>
   <a href="LICENSE"><img src="images/license_badge.svg" alt="Code license: Apache 2.0" /></a>
 </div>
 
@@ -124,6 +125,8 @@ For official DDI, BioKG and TDC results, follow the [reproduction guide](benchma
 
 A graph score is for ranking. It can exceed 1, so don't treat it as a probability. A node with no edges gives the scorer nothing to work with. We reused public test sets during development, and the leaderboard comparisons are not controlled head-to-head runs. On the Collab test year, the default preset does not beat Adamic–Adar.
 
+Version 1.0.0 ships with some replay gaps. In the recorded strict replay, 28 unique numerical pairs missed their tolerance. Hardware noise or CPU kernel differences account for 26, and two are unresolved. A rebuild of the adverse-event features from raw reports has not matched the archived ones either. The [claim-to-evidence index](paper/evidence.md#resources-and-reproduction-counts) has the details.
+
 An adverse-event signal does not mean the drug caused the event. Amethyst is research software. Do not use it to make clinical or regulatory decisions.
 
 ## Documentation and repository
@@ -140,4 +143,4 @@ Amethyst's original code is licensed under [Apache 2.0](LICENSE). Source terms s
 
 ## Citation
 
-Use [CITATION.cff](CITATION.cff) to cite the software. The draft paper is available as a [PDF](paper/main.pdf) with [LaTeX source](paper/main.tex) and [references](paper/references.bib). Cite the source datasets for external inputs you use.
+Use [CITATION.cff](CITATION.cff) to cite the software. The preprint is available as a [PDF](paper/main.pdf) with [LaTeX source](paper/main.tex) and [references](paper/references.bib). Cite the source datasets for external inputs you use.
