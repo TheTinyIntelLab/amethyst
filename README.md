@@ -1,5 +1,4 @@
 <div align="center">
-  <!-- Logo slot: <img src="images/logo.png" width="160" alt="Amethyst logo" /> -->
   <h1>Amethyst</h1>
   <p>Rank missing links in a graph, and see which neighbours voted for each one</p>
 </div>
@@ -42,7 +41,14 @@ The index comes from the edges you supply, so there is nothing to retrain when t
 
 ## Install
 
-Use Python 3.10 or newer. From the checkout:
+Use Python 3.10 or newer. If you have the release wheel, install it from the directory where you downloaded it:
+
+```sh
+python -m pip install ./amethyst-1.0.0-py3-none-any.whl
+amethyst --version
+```
+
+For development, install from the checkout:
 
 ```sh
 python -m pip install -e .
@@ -119,13 +125,13 @@ python -m pip install -e ".[bench]"
 amethyst bench --suite scaling --tier offline --quick
 ```
 
-For official DDI, BioKG and TDC results, follow the [reproduction guide](benchmarks/README.md). It lists the inputs, commands and archived checks each stage needs. The [claim-to-evidence index](paper/evidence.md) shows which preprint figures replay, which miss their strict tolerance and which rest on archived records.
+For official DDI, BioKG and TDC results, follow the [reproduction guide](benchmarks/README.md). It lists the inputs, commands and replay status.
 
 ## Limitations
 
 A graph score is for ranking. It can exceed 1, so don't treat it as a probability. A node with no edges gives the scorer nothing to work with. We reused public test sets during development, and the leaderboard comparisons are not controlled head-to-head runs. On the Collab test year, the default preset does not beat Adamic–Adar.
 
-Version 1.0.0 ships with some replay gaps. In the recorded strict replay, 28 unique numerical pairs missed their tolerance. Hardware noise or CPU kernel differences account for 26, and two are unresolved. A rebuild of the adverse-event features from raw reports has not matched the archived ones either. The [claim-to-evidence index](paper/evidence.md#resources-and-reproduction-counts) has the details.
+The historical Windows audit recorded 28 distinct numerical pairs outside strict tolerance. With the release code on Linux AVX-512, 64 of 80 TDC prediction arrays matched bit-for-bit and all 80 scores matched at published precision. The Windows hepatocyte seed-5 difference did not recur on Linux. On the full Collab validation split, Hits@50 was 0.6301 for Adamic?Adar, 0.5978 for analogy voting and 0.5938 for Jaccard. Adamic?Adar and Jaccard matched exactly, and the locked ordering held. The Windows FAERS rebuild passed all 12 replay checks within tolerance. See the [replay status](benchmarks/README.md#replay-status) for details.
 
 An adverse-event signal does not mean the drug caused the event. Amethyst is research software. Do not use it to make clinical or regulatory decisions.
 
@@ -133,13 +139,11 @@ An adverse-event signal does not mean the drug caused the event. Amethyst is res
 
 - [Usage](docs/usage.md) covers installation, presets, prediction and verification.
 - [`benchmarks/`](benchmarks) contains the runners, reference CSV and reproduction guide.
-- [Claim-to-evidence index](paper/evidence.md) maps the preprint's benchmark claims to protocols, records and replay status.
-- [Data and artifacts](docs/artifacts.md) describes what ships and which inputs you need to supply.
 - [`src/`](src), [`examples/`](examples) and [`tests/`](tests) contain the implementation, examples and tests.
 
 ## License
 
-Amethyst's original code is licensed under [Apache 2.0](LICENSE). Source terms still apply to [data and fitted artifacts](docs/artifacts.md).
+Amethyst's original code is licensed under [Apache 2.0](LICENSE). Source terms still apply to [data and fitted artifacts](benchmarks/README.md#data-and-redistribution).
 
 ## Citation
 
