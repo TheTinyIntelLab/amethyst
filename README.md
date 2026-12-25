@@ -43,7 +43,7 @@ The index comes from the edges you supply, so there is nothing to retrain when t
 
 ## Install
 
-Use Python 3.10 or newer. If you have the release wheel, install it from the directory where you downloaded it:
+Use Python 3.10 or newer. Download the wheel from the [v1 release](https://github.com/TheTinyIntelLab/amethyst/releases/tag/v1.0.0) or from [Hugging Face](https://huggingface.co/TheTinyIntelLab/amethyst), then install it from the directory where you saved it:
 
 ```sh
 python -m pip install ./amethyst-1.0.0-py3-none-any.whl
