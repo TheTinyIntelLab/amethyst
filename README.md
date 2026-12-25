@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="images/logo.png" width="160" alt="Amethyst logo" />
   <h1>Amethyst</h1>
   <p>Rank missing links in a graph, and see which neighbours voted for each one</p>
 </div>
@@ -131,7 +132,7 @@ For official DDI, BioKG and TDC results, follow the [reproduction guide](benchma
 
 A graph score is for ranking. It can exceed 1, so don't treat it as a probability. A node with no edges gives the scorer nothing to work with. We reused public test sets during development, and the leaderboard comparisons are not controlled head-to-head runs. On the Collab test year, the default preset does not beat Adamic–Adar.
 
-The historical Windows audit recorded 28 distinct numerical pairs outside strict tolerance. With the release code on Linux AVX-512, 64 of 80 TDC prediction arrays matched bit-for-bit and all 80 scores matched at published precision. The Windows hepatocyte seed-5 difference did not recur on Linux. On the full Collab validation split, Hits@50 was 0.6301 for Adamic?Adar, 0.5978 for analogy voting and 0.5938 for Jaccard. Adamic?Adar and Jaccard matched exactly, and the locked ordering held. The Windows FAERS rebuild passed all 12 replay checks within tolerance. See the [replay status](benchmarks/README.md#replay-status) for details.
+The historical Windows audit recorded 28 distinct numerical pairs outside strict tolerance. With the release code on Linux AVX-512, 64 of 80 TDC prediction arrays matched bit-for-bit and all 80 scores matched at published precision. The Windows hepatocyte seed-5 difference did not recur on Linux. On the full Collab validation split, Hits@50 was 0.6301 for Adamic–Adar, 0.5978 for analogy voting and 0.5938 for Jaccard. Adamic–Adar and Jaccard matched exactly, and the locked ordering held. The Windows FAERS rebuild passed all 12 replay checks within tolerance. See the [replay status](benchmarks/README.md#replay-status) for details.
 
 An adverse-event signal does not mean the drug caused the event. Amethyst is research software. Do not use it to make clinical or regulatory decisions.
 

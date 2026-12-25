@@ -83,7 +83,7 @@ The 16 differing arrays all came from the old arms. Each of the five seeds for A
 
 ### Collab D1 full validation split
 
-The full-split Hits@50 values were 0.6301 for Adamic?Adar, 0.5978 for analogy voting and 0.5938 for Jaccard. The Adamic?Adar and Jaccard values matched the lock exactly, and the locked full-split ordering held. The small validation subsample replay scored 0.6025 and remains a strict mismatch in the historical ledger.
+The full-split Hits@50 values were 0.6301 for Adamic–Adar, 0.5978 for analogy voting and 0.5938 for Jaccard. The Adamic–Adar and Jaccard values matched the lock exactly, and the locked full-split ordering held. The small validation subsample replay scored 0.6025 and remains a strict mismatch in the historical ledger.
 
 ### FAERS and archived-only results
 

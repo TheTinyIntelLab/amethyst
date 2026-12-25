@@ -3,7 +3,7 @@ include benchmarks/README.md benchmarks/replay.py benchmarks/run_benchmarks.py
 include benchmarks/reference_results/i7-14700K/results.csv
 include benchmarks/references/fixtures.json benchmarks/references/golden.sha256 benchmarks/references/collab_default.json
 include paper/arxiv.sty paper/arxiv.LICENSE.txt paper/main.tex paper/main.pdf paper/references.bib paper/supplement.tex
-include images/architecture.svg images/benchmark-results.svg images/frontier-results.svg
+include images/logo.png images/architecture.svg images/benchmark-results.svg images/frontier-results.svg
 include images/lab_badge.svg images/license_badge.svg images/paper_badge.svg images/python_badge.svg images/version_badge.svg
 include results/acceptance_expected.json results/faers-input-manifest.json
 include tools/check_reference_data.py tools/download_data.py tools/regenerate_split_indices.py tools/replay_collab_default.py
