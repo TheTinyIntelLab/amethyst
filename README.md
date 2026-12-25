@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="#use">Models</a> &middot;
+  <a href="https://huggingface.co/TheTinyIntelLab/amethyst">Hugging Face</a> &middot;
   <a href="#results">Evaluation</a> &middot;
   <a href="#install">Quick start</a> &middot;
   <a href="#license">License</a> &middot;
